@@ -46,15 +46,15 @@ export default function About() {
           <div className="ast rev">
             <div className="sb">
               <div className="sbn">{config.googleRatingCount || config.avis.length}</div>
-              <div><h4>Avis Google {config.googleRating ? `${config.googleRating}/5` : ''}</h4><p>{config.googleRatingNote || 'Note relevée sur la fiche Google.'} AlloVoisin : {config.allovoisinRating}/5, {config.allovoisinCount} avis.</p></div>
+              <div><h3>Avis Google {config.googleRating ? `${config.googleRating}/5` : ''}</h3><p>{config.googleRatingNote || 'Note relevée sur la fiche Google.'} AlloVoisin : {config.allovoisinRating}/5, {config.allovoisinCount} avis.</p></div>
             </div>
             <div className="sb">
               <div className="sbn">{config.communes.length}+</div>
-              <div><h4>Communes couvertes</h4><p>Toute la Sarthe — de {config.ville} à Le Mans et les {config.communes.length} communes.</p></div>
+              <div><h3>Communes couvertes</h3><p>Toute la Sarthe — de {config.ville} à Le Mans et les {config.communes.length} communes.</p></div>
             </div>
             <div className="sb">
               <div className="sbn">{config.services.length}+</div>
-              <div><h4>Types de services</h4><p>PC, Mac, téléphones, tablettes, sites internet, apps mobiles.</p></div>
+              <div><h3>Types de services</h3><p>PC, Mac, téléphones, tablettes, sites internet, apps mobiles.</p></div>
             </div>
             <div style={{ padding: 20, background: 'rgba(43,255,154,.05)', border: '1px solid rgba(43,255,154,.18)', borderRadius: 14 }}>
               <p style={{ color: 'var(--g)', fontSize: '.85rem', fontWeight: 700, marginBottom: 6 }}>

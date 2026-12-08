@@ -2084,7 +2084,7 @@ h2 .g { color:var(--g); }
   color: #040b14;
   background: linear-gradient(135deg, var(--c), var(--g));
 }
-.engagements__steps h4 {
+.engagements__steps h3 {
   margin: 0 0 6px;
   color: #fff;
   font-size: 0.95rem;
@@ -2364,7 +2364,7 @@ h3 { font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:700;color:var(
 .av-item:hover::before { transform:scaleY(1); }
 .aico { font-size:1.4rem;width:48px;height:48px;flex-shrink:0;background:rgba(43,255,154,.08);border:1px solid rgba(43,255,154,.2);border-radius:12px;display:flex;align-items:center;justify-content:center;transition:box-shadow .3s; }
 .av-item:hover .aico { box-shadow:var(--glow-g); }
-.av-txt h4 { font-family:'Orbitron',sans-serif;font-size:.88rem;font-weight:700;color:var(--g);margin-bottom:6px; }
+.av-txt h3 { font-family:'Orbitron',sans-serif;font-size:.88rem;font-weight:700;color:var(--g);margin-bottom:6px; }
 .av-txt p { color:var(--dim);font-size:.88rem; }
 .qc { background:rgba(5,14,28,.8);border:1px solid rgba(0,207,255,.15);border-radius:24px;padding:44px;backdrop-filter:blur(24px);position:relative;overflow:hidden; }
 .qc::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top right,rgba(0,207,255,.06),transparent 60%); }
@@ -2390,7 +2390,7 @@ h3 { font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:700;color:var(
 .sb { padding:24px 28px;background:rgba(5,14,28,.7);border:1px solid rgba(0,207,255,.1);border-radius:16px;display:flex;align-items:flex-start;gap:20px;transition:all .3s; }
 .sb:hover { border-color:rgba(0,207,255,.3);transform:translateX(6px); }
 .sbn { font-family:'Orbitron',sans-serif;font-size:2.2rem;font-weight:900;color:var(--c);text-shadow:var(--glow);line-height:1;flex-shrink:0; }
-.sb h4 { color:#fff;font-weight:600;margin-bottom:4px; }
+.sb h3 { color:#fff;font-weight:600;margin-bottom:4px; }
 .sb p { color:var(--dim);font-size:.85rem; }
 
 /* ?? ZONE ?? */
@@ -2862,7 +2862,7 @@ footer {
   background: rgba(0, 207, 255, 0.1);
   color: var(--c);
 }
-.fcol h4 {
+.fcol h3 {
   font-family: 'Orbitron', sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
@@ -3536,7 +3536,7 @@ nav, footer, #aurora, #bgc, #cursor, #cring, #prog, #btt {
     font-size: 1.2rem !important;
     flex-shrink: 0 !important;
   }
-  .av-txt h4 { font-size: .82rem !important; margin-bottom: 3px !important; }
+  .av-txt h3 { font-size: .82rem !important; margin-bottom: 3px !important; }
   .av-txt p  { font-size: .8rem !important; }
   /* Quote card */
   .qc { padding: 22px 16px !important; }
@@ -3553,7 +3553,7 @@ nav, footer, #aurora, #bgc, #cursor, #cring, #prog, #btt {
   /* Stats boxes */
   .sb { padding: 14px 16px !important; gap: 14px !important; }
   .sbn { font-size: 1.4rem !important; }
-  .sb h4 { font-size: .85rem !important; }
+  .sb h3 { font-size: .85rem !important; }
   .sb p  { font-size: .78rem !important; }
   /* Contact blocks */
   .cbl { padding: 12px 14px !important; gap: 12px !important; }
@@ -3569,7 +3569,7 @@ nav, footer, #aurora, #bgc, #cursor, #cring, #prog, #btt {
   }
   /* Footer */
   .fb p { font-size: .82rem !important; }
-  .fcol h4 { font-size: .68rem !important; margin-bottom: 10px !important; }
+  .fcol h3 { font-size: .68rem !important; margin-bottom: 10px !important; }
   .fcol li { margin-bottom: 7px !important; }
   .fcol a { font-size: .82rem !important; }
 }

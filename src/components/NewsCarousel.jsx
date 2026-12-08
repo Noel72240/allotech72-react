@@ -115,10 +115,10 @@ export default function NewsCarousel({ title = 'Les nouveautés Allotech72', sli
             {count > 1 ? (
               <>
                 <button type="button" className="news-arrow prev" onClick={() => goTo(index - 1)} aria-label="Nouveauté précédente">
-                  ‹
+                  <span aria-hidden="true">‹</span>
                 </button>
                 <button type="button" className="news-arrow next" onClick={() => goTo(index + 1)} aria-label="Nouveauté suivante">
-                  ›
+                  <span aria-hidden="true">›</span>
                 </button>
               </>
             ) : null}

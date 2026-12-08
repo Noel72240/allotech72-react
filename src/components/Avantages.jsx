@@ -25,7 +25,7 @@ export default function Avantages() {
                 <div key={i} className="av-item rev">
                   <div className="aico">{a.ico}</div>
                   <div className="av-txt">
-                    <h4>{a.titre}</h4>
+                    <h3>{a.titre}</h3>
                     <p>{a.desc}</p>
                   </div>
                 </div>

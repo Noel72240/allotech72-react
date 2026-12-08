@@ -34,7 +34,7 @@ export default function Engagements() {
                 <li key={s.n}>
                   <span className="engagements__n">{s.n}</span>
                   <div>
-                    <h4>{s.titre}</h4>
+                    <h3>{s.titre}</h3>
                     <p>{s.desc}</p>
                   </div>
                 </li>

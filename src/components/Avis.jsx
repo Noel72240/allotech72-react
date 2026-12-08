@@ -123,13 +123,13 @@ export default function Avis() {
         </div>
 
         <div className="cnav rev">
-          <button className="cbtn" type="button" aria-label="Avis précédent" onClick={() => go(slide - 1)}>◀</button>
+          <button className="cbtn" type="button" aria-label="Avis précédent" onClick={() => go(slide - 1)}><span aria-hidden="true">◀</span></button>
           <div className="cdots">
             {Array.from({ length: total }).map((_, i) => (
               <div key={i} className={`cdot${i === slide ? ' active' : ''}`} onClick={() => go(i)} />
             ))}
           </div>
-          <button className="cbtn" type="button" aria-label="Avis suivant" onClick={() => go((slide + 1) % total)}>▶</button>
+          <button className="cbtn" type="button" aria-label="Avis suivant" onClick={() => go((slide + 1) % total)}><span aria-hidden="true">▶</span></button>
         </div>
 
         <div className="avis-more rev">
