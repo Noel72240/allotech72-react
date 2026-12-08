@@ -844,6 +844,10 @@ h1 { font-family:'Orbitron',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-wei
 .bo:hover { border-color:var(--c);background:rgba(0,207,255,.08);color:#fff; }
 
 /* Focus visible (accessibilit?) */
+#btt, .cbtn, .adam-fab, .quote-sim__suggestions button {
+  min-width: 44px;
+  min-height: 44px;
+}
 :where(a, button, [role="button"], input, textarea, select):focus-visible {
   outline: 2px solid rgba(0, 207, 255, 0.7);
   outline-offset: 3px;
@@ -2758,7 +2762,7 @@ h3 { font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:700;color:var(
 .cbl { display:flex;align-items:flex-start;gap:16px;padding:20px;background:rgba(5,14,28,.7);border:1px solid rgba(0,207,255,.1);border-radius:14px;backdrop-filter:blur(16px);transition:all .3s; }
 .cbl:hover { border-color:rgba(0,207,255,.3);transform:translateX(4px); }
 .cico { font-size:1.2rem;width:42px;height:42px;flex-shrink:0;background:rgba(0,207,255,.08);border-radius:10px;display:flex;align-items:center;justify-content:center; }
-.cbl h4 { color:var(--c);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px; }
+.cbl h3 { color:var(--c);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px; }
 .cbl p, .cbl a { color:var(--tx);font-size:.9rem;text-decoration:none; }
 .cbl a:hover { color:var(--c); }
 .tva { padding:16px 20px;background:rgba(43,255,154,.05);border:1px solid rgba(43,255,154,.15);border-radius:12px; }
@@ -3554,7 +3558,7 @@ nav, footer, #aurora, #bgc, #cursor, #cring, #prog, #btt {
   /* Contact blocks */
   .cbl { padding: 12px 14px !important; gap: 12px !important; }
   .cico { width: 36px !important; height: 36px !important; font-size: 1rem !important; }
-  .cbl h4 { font-size: .68rem !important; }
+  .cbl h3 { font-size: .68rem !important; }
   .cbl p, .cbl a { font-size: .85rem !important; }
   /* Carousel avis */
   .cnav { margin-top: 20px !important; }
@@ -4637,8 +4641,8 @@ a.seo-aside-link--compact {
   line-height: 1;
 }
 .news-dot {
-  width: 10px;
-  height: 10px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: 1px solid rgba(0, 207, 255, 0.4);
   background: transparent;

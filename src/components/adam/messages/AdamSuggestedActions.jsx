@@ -13,7 +13,14 @@ function keepDraft(event, action, messages) {
     source: 'adam',
     message: `Prédiagnostic Adam\n\n${transcript}\n\nLe créneau d’intervention reste à confirmer par Noël.`,
   })
-  window.location.assign(action.value.includes('prendre-rdv') ? '/prendre-rdv' : '/#contact')
+  window.dispatchEvent(new Event('at72-quote-draft'))
+  const target = action.value.includes('prendre-rdv') ? '/prendre-rdv' : '/#contact'
+  if (window.location.pathname === '/' && target === '/#contact') {
+    window.history.replaceState(null, '', '/#contact')
+    document.getElementById('contact')?.scrollIntoView()
+    return
+  }
+  window.location.assign(target)
 }
 
 function ActionIcon({ type }) {

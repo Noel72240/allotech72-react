@@ -9,7 +9,7 @@ export default function AdamFab({ open, onToggle, name }) {
       type="button"
       className={`adam-fab ${open ? 'adam-fab--open' : ''}`}
       onClick={onToggle}
-      aria-label={open ? 'Fermer Adam' : 'Ouvrir Adam, assistant Allotech72'}
+      aria-label={open ? 'Fermer Adam' : 'Adam en ligne, ouvrir l’assistant Allotech72'}
       aria-expanded={open}
     >
       {open ? (

@@ -28,9 +28,9 @@ export default function Modals() {
     <>
       {/* ════ MENTIONS LÉGALES ════ */}
       <div className="modal-ov" id="m-legal" onClick={e => { if (e.target === e.currentTarget) closeModal('m-legal') }}>
-        <div className="modal-box">
-          <button className="modal-x" onClick={() => closeModal('m-legal')}>✕</button>
-          <h2>📋 Mentions Légales</h2>
+        <div className="modal-box" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+          <button className="modal-x" type="button" aria-label="Fermer les mentions légales" onClick={() => closeModal('m-legal')}>✕</button>
+          <h2 id="legal-title">📋 Mentions Légales</h2>
 
           <h3>1. Éditeur du site</h3>
           <p>
@@ -118,9 +118,9 @@ export default function Modals() {
 
       {/* ════ POLITIQUE DE CONFIDENTIALITÉ (RGPD / CNIL) ════ */}
       <div className="modal-ov" id="m-conf" onClick={e => { if (e.target === e.currentTarget) closeModal('m-conf') }}>
-        <div className="modal-box">
-          <button className="modal-x" onClick={() => closeModal('m-conf')}>✕</button>
-          <h2>🔒 Politique de Confidentialité & Cookies</h2>
+        <div className="modal-box" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+          <button className="modal-x" type="button" aria-label="Fermer la politique de confidentialité" onClick={() => closeModal('m-conf')}>✕</button>
+          <h2 id="privacy-title">🔒 Politique de Confidentialité & Cookies</h2>
           <p style={{ color: 'var(--g)', fontSize: '.8rem', background: 'rgba(43,255,154,0.07)', border: '1px solid rgba(43,255,154,0.2)', borderRadius: 8, padding: '8px 14px', marginBottom: 8 }}>
             Conforme au RGPD (Règlement UE 2016/679) et aux recommandations de la CNIL
           </p>
@@ -272,9 +272,9 @@ export default function Modals() {
 
       {/* ════ CGV — BOUTIQUE EN LIGNE ════ */}
       <div className="modal-ov" id="m-cgv" onClick={e => { if (e.target === e.currentTarget) closeModal('m-cgv') }}>
-        <div className="modal-box">
-          <button className="modal-x" onClick={() => closeModal('m-cgv')}>✕</button>
-          <h2>🛒 Conditions Générales de Vente</h2>
+        <div className="modal-box" role="dialog" aria-modal="true" aria-labelledby="cgv-title">
+          <button className="modal-x" type="button" aria-label="Fermer les conditions de vente" onClick={() => closeModal('m-cgv')}>✕</button>
+          <h2 id="cgv-title">🛒 Conditions Générales de Vente</h2>
           <p style={{ color: 'var(--dim)', fontSize: '.85rem', marginBottom: 16 }}>
             Applicables aux achats sur la boutique en ligne {config.siteUrl}/boutique — {fullName()} – {config.brand}
           </p>

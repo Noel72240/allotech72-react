@@ -7,20 +7,21 @@ function isExternal(url) {
   return /^https?:\/\//i.test(url || '')
 }
 
-function SlideMedia({ slide, children }) {
+function SlideMedia({ slide, active, children }) {
   const href = slide?.link?.trim()
+  const tabIndex = active ? undefined : -1
   if (!href) return <div className="news-slide-inner">{children}</div>
 
   if (isExternal(href)) {
     return (
-      <a className="news-slide-inner" href={href} target="_blank" rel="noopener noreferrer">
+      <a className="news-slide-inner" href={href} target="_blank" rel="noopener noreferrer" tabIndex={tabIndex}>
         {children}
       </a>
     )
   }
 
   return (
-    <Link className="news-slide-inner" to={href}>
+    <Link className="news-slide-inner" to={href} tabIndex={tabIndex}>
       {children}
     </Link>
   )
@@ -69,7 +70,8 @@ export default function NewsCarousel({ title = 'Les nouveautés Allotech72', sli
   }, [count])
 
   useEffect(() => {
-    if (count <= 1 || paused) return undefined
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (count <= 1 || paused || reduce) return undefined
     const id = setInterval(() => setIndex(i => (i + 1) % count), AUTO_MS)
     return () => clearInterval(id)
   }, [count, paused])
@@ -98,7 +100,7 @@ export default function NewsCarousel({ title = 'Les nouveautés Allotech72', sli
             <div className="news-track" style={{ transform: `translateX(-${index * 100}%)` }}>
               {list.map((slide, i) => (
                 <div key={`${slide.image}-${i}`} className={`news-slide${i === index ? ' is-active' : ''}`} aria-hidden={i !== index}>
-                  <SlideMedia slide={slide}>
+                  <SlideMedia slide={slide} active={i === index}>
                     <img
                       src={slide.image}
                       alt={slide.title || slide.text || 'Nouveauté Allotech72'}

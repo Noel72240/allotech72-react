@@ -11,9 +11,21 @@ export default function Contact({
   const [state, handleSubmit] = useForm(config.formspreeId)
   const isRdv = variant === 'rdv'
   const { hash } = useLocation()
-  const [draft] = useState(() => readQuoteDraft())
+  const [draft, setDraft] = useState(() => readQuoteDraft())
   const [commune, setCommune] = useState(draft?.commune || '')
   const [message, setMessage] = useState(draft?.message || '')
+
+  useEffect(() => {
+    const apply = () => {
+      const next = readQuoteDraft()
+      if (!next) return
+      setDraft(next)
+      if (next.commune) setCommune(next.commune)
+      if (next.message) setMessage(next.message)
+    }
+    window.addEventListener('at72-quote-draft', apply)
+    return () => window.removeEventListener('at72-quote-draft', apply)
+  }, [])
 
   useEffect(() => {
     if (hash !== '#contact') return undefined
@@ -48,7 +60,7 @@ export default function Contact({
             <div className="cbl">
               <div className="cico">📞</div>
               <div>
-                <h4>Téléphone</h4>
+                <h3>Téléphone</h3>
                 <a href={`tel:${config.telBrut}`}>{config.telephone}</a>
                 <p style={{ fontSize: '.78rem', color: 'var(--dim)', marginTop: 3 }}>Appel ou SMS — rappel rapide</p>
               </div>
@@ -56,14 +68,14 @@ export default function Contact({
             <div className="cbl">
               <div className="cico">📍</div>
               <div>
-                <h4>Adresse</h4>
+                <h3>Adresse</h3>
                 <p>{config.adresse}<br />{config.codePostal} {config.ville}</p>
               </div>
             </div>
             <div className="cbl">
               <div className="cico">⏰</div>
               <div>
-                <h4>Pour me joindre</h4>
+                <h3>Pour me joindre</h3>
                 <p>{config.horaires}</p>
                 <p style={{ fontSize: '.78rem', color: 'var(--dim)', marginTop: 3 }}>
                   {config.delai}. Le créneau d’intervention est confirmé au rappel.
@@ -74,7 +86,7 @@ export default function Contact({
               <div className="cbl">
                 <div className="cico">🔐</div>
                 <div>
-                  <h4>Espace client + Adam</h4>
+                  <h3>Espace client + Adam</h3>
                   <a
                     href={config.portalRegister}
                     target="_blank"
@@ -92,7 +104,7 @@ export default function Contact({
               <div className="cbl">
                 <div className="cico">📘</div>
                 <div>
-                  <h4>Réseaux sociaux</h4>
+                  <h3>Réseaux sociaux</h3>
                   <a href={config.facebook} target="_blank" rel="noopener">
                     Suivez {config.brand} sur Facebook
                   </a>
@@ -126,36 +138,36 @@ export default function Contact({
 
                 <div className="f-row">
                   <div className="fg">
-                    <label>Nom *</label>
-                    <input type="text" name="nom" placeholder="Votre nom" required />
+                    <label htmlFor="contact-nom">Nom *</label>
+                    <input id="contact-nom" type="text" name="nom" placeholder="Votre nom" required />
                     <ValidationError prefix="Nom" field="nom" errors={state.errors} />
                   </div>
                   <div className="fg">
-                    <label>Prénom *</label>
-                    <input type="text" name="prenom" placeholder="Votre prénom" required />
+                    <label htmlFor="contact-prenom">Prénom *</label>
+                    <input id="contact-prenom" type="text" name="prenom" placeholder="Votre prénom" required />
                     <ValidationError prefix="Prénom" field="prenom" errors={state.errors} />
                   </div>
                 </div>
 
                 <div className="fg">
-                  <label>Email *</label>
-                  <input type="email" name="email" placeholder="votre@email.fr" required />
+                  <label htmlFor="contact-email">Email *</label>
+                  <input id="contact-email" type="email" name="email" placeholder="votre@email.fr" required />
                   <ValidationError prefix="Email" field="email" errors={state.errors} />
                 </div>
 
                 <div className="fg">
-                  <label>Téléphone{isRdv ? ' *' : ''}</label>
-                  <input type="tel" name="telephone" placeholder="06 XX XX XX XX" required={isRdv} />
+                  <label htmlFor="contact-telephone">Téléphone{isRdv ? ' *' : ''}</label>
+                  <input id="contact-telephone" type="tel" name="telephone" placeholder="06 XX XX XX XX" required={isRdv} />
                 </div>
 
                 <div className="fg">
-                  <label>Commune</label>
-                  <input type="text" name="commune" placeholder="Le Mans, Lombron…" value={commune} onChange={(e) => setCommune(e.target.value)} />
+                  <label htmlFor="contact-commune">Commune</label>
+                  <input id="contact-commune" type="text" name="commune" placeholder="Le Mans, Lombron…" value={commune} onChange={(e) => setCommune(e.target.value)} />
                 </div>
 
                 <div className="fg">
-                  <label>Type de problème</label>
-                  <select name="type">
+                  <label htmlFor="contact-type">Type de problème</label>
+                  <select id="contact-type" name="type">
                     <option value="">Choisir...</option>
                     {config.formOptions.map((o, i) => (
                       <option key={i} value={o}>{o}</option>
@@ -165,12 +177,12 @@ export default function Contact({
 
                 <div className="f-row">
                   <div className="fg">
-                    <label>Date souhaitée</label>
-                    <input type="date" name="date_souhaitee" />
+                    <label htmlFor="contact-date">Date souhaitée</label>
+                    <input id="contact-date" type="date" name="date_souhaitee" />
                   </div>
                   <div className="fg">
-                    <label>Créneau</label>
-                    <select name="creneau">
+                    <label htmlFor="contact-creneau">Créneau</label>
+                    <select id="contact-creneau" name="creneau">
                       <option value="">Indifférent</option>
                       <option value="Matin">Matin</option>
                       <option value="Après-midi">Après-midi</option>
@@ -180,8 +192,8 @@ export default function Contact({
                 </div>
 
                 <div className="fg">
-                  <label>Urgence</label>
-                  <select name="urgence" defaultValue="Normal">
+                  <label htmlFor="contact-urgence">Urgence</label>
+                  <select id="contact-urgence" name="urgence" defaultValue="Normal">
                     <option value="Normal">Normal</option>
                     <option value="Urgent">Urgent</option>
                     <option value="Critique">Critique</option>
@@ -189,7 +201,7 @@ export default function Contact({
                 </div>
 
                 <div className="fg">
-                  <label>Votre message *</label>
+                  <label htmlFor="contact-message">Votre message *</label>
                   <textarea id="contact-message" name="message" placeholder="Exemple : mon PC ralentit, ou mon téléphone ne charge plus…" required value={message} onChange={(e) => setMessage(e.target.value)} />
                   <ValidationError prefix="Message" field="message" errors={state.errors} />
                 </div>
