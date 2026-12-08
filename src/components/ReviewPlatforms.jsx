@@ -35,7 +35,7 @@ export default function ReviewPlatforms() {
       )}
       {alloRating && alloCount && config.allovoisin && (
         <article className="review-platform">
-          <h3>AlloVoisin</h3>
+          <h3>AlloVoisins</h3>
           <p className="review-platform__score">
             {alloRating}/5 · {alloCount} avis
           </p>
@@ -44,11 +44,24 @@ export default function ReviewPlatforms() {
           )}
           <div className="review-platform__acts">
             <a href={config.allovoisin} target="_blank" rel="noopener noreferrer">
-              Voir le profil
+              Consulter les avis
             </a>
           </div>
         </article>
       )}
+      {config.facebook && (
+        <article className="review-platform">
+          <h3>Facebook</h3>
+          <p className="review-platform__note">Nombre total non confirmé. Aucun texte du site n’est étiqueté Facebook.</p>
+          <div className="review-platform__acts">
+            <a href={config.facebook} target="_blank" rel="noopener noreferrer">Consulter la page</a>
+          </div>
+        </article>
+      )}
+      <article className="review-platform">
+        <h3>Pages Jaunes</h3>
+        <p className="review-platform__note">Nombre total non confirmé. Le lien de la fiche n’est pas encore renseigné.</p>
+      </article>
     </div>
   )
 }

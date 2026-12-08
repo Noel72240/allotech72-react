@@ -6764,6 +6764,49 @@ button.bm {
   color: var(--c);
   font-weight: 700;
 }
+.review-board__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+.review-board__filters button {
+  border: 1px solid rgba(0, 207, 255, 0.28);
+  background: transparent;
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.review-board__filters button.is-active {
+  background: #00cfff;
+  color: #0d0f1b;
+  border-color: #00cfff;
+}
+.review-board__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.review-board__card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.review-board__note,
+.review-board__count,
+.review-board__empty {
+  color: var(--dim);
+  font-size: .86rem;
+}
+.review-badge {
+  margin-left: auto;
+  font-size: .72rem;
+  font-weight: 700;
+  color: #00ff94;
+}
+.review-badge--unknown {
+  color: #ffd27a;
+}
 
 .quote-sim {
   margin: 0 auto 36px;

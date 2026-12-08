@@ -115,6 +115,7 @@ export default function Avis() {
                   </div>
                 </div>
                 <p className="avis-txt">{a.texte}</p>
+                <p className="review-board__note">{a.plateforme ? a.plateforme : 'Provenance à confirmer · note non renseignée'}</p>
               </div>
             ))}
           </div>

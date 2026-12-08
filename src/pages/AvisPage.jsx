@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import PageLayout from '../components/PageLayout.jsx'
 import { AvisSources } from '../components/Avis.jsx'
 import ReviewPlatforms from '../components/ReviewPlatforms.jsx'
+import ReviewBoard from '../components/ReviewBoard.jsx'
 import { supabase } from '../lib/supabase.js'
 import config from '../config.js'
 
@@ -36,28 +37,7 @@ export default function AvisPage() {
           <ReviewPlatforms />
         </div>
 
-        <div className="rb" style={{ marginBottom: 56 }}>
-          <div className="rscore">{allAvis.length}</div>
-          <div className="ri">
-            <p style={{ color:'#fff', fontWeight:700, fontFamily:"'Orbitron',sans-serif", fontSize:'1rem' }}>Textes sur cette page</p>
-            <p style={{ color:'var(--dim)', fontSize:'.88rem', marginTop:4 }}>Ces textes ne sont pas des avis Google.</p>
-          </div>
-        </div>
-
-        <div style={{ columns:'auto 300px', columnGap:20 }}>
-          {allAvis.map((a, i) => (
-            <div key={i} className="avis-card" style={{ width:'100%', marginBottom:20, breakInside:'avoid', display:'inline-block' }}>
-              <div className="avis-head">
-                <div className="avis-av">{a.initiales}</div>
-                <div>
-                  <h4>{a.nom}</h4>
-                  <div className="avis-type">{a.type}</div>
-                </div>
-              </div>
-              <p className="avis-txt">"{a.texte}"</p>
-            </div>
-          ))}
-        </div>
+        <ReviewBoard reviews={allAvis} />
 
         <div style={{ textAlign:'center', marginTop:64 }}>
           <p style={{ color:'var(--dim)', marginBottom:8, fontSize:'.95rem' }}>Vous aussi, faites confiance à {config.brand}</p>

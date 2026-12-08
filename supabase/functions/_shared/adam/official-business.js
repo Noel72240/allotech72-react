@@ -30,8 +30,8 @@ export const OFFICIAL = {
   reviews: {
     google: {
       rating: '5',
-      count: 38,
-      checkedVia: 'Pages Jaunes, qui cite la fiche Google (décembre 2026)',
+      count: 45,
+      checkedVia: 'Confirmé par Noël Liebault, dirigeant, le 8 décembre 2026. Le relevé Pages Jaunes (38) est périmé.',
     },
     allovoisin: {
       rating: '5',

@@ -11,6 +11,7 @@ import AdminClients from './AdminClients.jsx'
 import AdminAdam from './AdminAdam.jsx'
 import { ADAM_ADMIN_AVATAR } from '../../config/adamAvatar.js'
 import GaleriePhotoMedia from '../../components/GaleriePhotoMedia.jsx'
+import { REVIEW_PLATFORMS } from '../../lib/reviews.js'
 import { isGalerieAvantApres } from '../../lib/galerie.js'
 
 const CATEGORIES = ['Ordinateur','Téléphone','Tablette','Montage PC','Réseau','Site Web','Autre']
@@ -37,7 +38,9 @@ export default function AdminDashboard({ onChangePassword }) {
   // ══ AVIS (Supabase) ══
   const [avis,     setAvis]     = useState([])
   const [avisLoad, setAvisLoad] = useState(true)
-  const [avisForm, setAvisForm] = useState({ nom:'', type:'', texte:'' })
+  const emptyAvis = { nom:'', type:'', texte:'', plateforme:'', note:'', date_avis:'', url:'', visible:true }
+  const [avisForm, setAvisForm] = useState(emptyAvis)
+  const [avisEditId, setAvisEditId] = useState(null)
   const [avisMsg,  setAvisMsg]  = useState(null)
 
   // ══ GALERIE (Supabase) ══
@@ -65,10 +68,25 @@ export default function AdminDashboard({ onChangePassword }) {
   const addAvis = async () => {
     if (!avisForm.nom.trim() || !avisForm.texte.trim()) { setAvisMsg({ ok:false, txt:'Nom et texte obligatoires.' }); return }
     const initiales = avisForm.nom.trim().split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)
-    const { error } = await supabase.from('avis').insert([{ nom:avisForm.nom.trim(), initiales, type:avisForm.type.trim(), texte:avisForm.texte.trim() }])
+    const payload = {
+      nom: avisForm.nom.trim(),
+      initiales,
+      type: avisForm.type.trim(),
+      texte: avisForm.texte.trim(),
+      plateforme: avisForm.plateforme || null,
+      note: avisForm.note ? Number(avisForm.note) : null,
+      date_avis: avisForm.date_avis || null,
+      url: avisForm.url.trim() || null,
+      visible: avisForm.visible !== false,
+    }
+    const query = avisEditId
+      ? supabase.from('avis').update(payload).eq('id', avisEditId)
+      : supabase.from('avis').insert([payload])
+    const { error } = await query
     if (error) { setAvisMsg({ ok:false, txt:`Erreur : ${error.message}` }); return }
-    setAvisForm({ nom:'', type:'', texte:'' })
-    setAvisMsg({ ok:true, txt:'✅ Avis ajouté !' })
+    setAvisForm(emptyAvis)
+    setAvisEditId(null)
+    setAvisMsg({ ok:true, txt: avisEditId ? 'Avis mis à jour.' : 'Avis ajouté.' })
     fetchAvis()
     setTimeout(() => setAvisMsg(null), 3000)
   }
@@ -240,9 +258,15 @@ export default function AdminDashboard({ onChangePassword }) {
               <h3 style={{ color:'#fff', marginBottom:24, fontFamily:"'Orbitron',sans-serif", fontSize:'1rem' }}>➕ Ajouter un avis</h3>
               <div style={{ marginBottom:14 }}><label style={lbl}>Nom *</label><input style={inp} type="text" value={avisForm.nom} onChange={e=>setAvisForm({...avisForm,nom:e.target.value})} placeholder="Jean Dupont" /></div>
               <div style={{ marginBottom:14 }}><label style={lbl}>Type d'intervention</label><input style={inp} type="text" value={avisForm.type} onChange={e=>setAvisForm({...avisForm,type:e.target.value})} placeholder="Réparation ordinateur" /></div>
-              <div style={{ marginBottom:20 }}><label style={lbl}>Texte de l'avis *</label><textarea style={{ ...inp, minHeight:110, resize:'vertical' }} value={avisForm.texte} onChange={e=>setAvisForm({...avisForm,texte:e.target.value})} placeholder="Texte de l'avis Google..." /></div>
+              <div style={{ marginBottom:14 }}><label style={lbl}>Texte original *</label><textarea style={{ ...inp, minHeight:110, resize:'vertical' }} value={avisForm.texte} onChange={e=>setAvisForm({...avisForm,texte:e.target.value})} /></div>
+              <div style={{ marginBottom:14 }}><label style={lbl}>Plateforme</label><select style={inp} value={avisForm.plateforme} onChange={e=>setAvisForm({...avisForm,plateforme:e.target.value})}><option value="">À confirmer</option>{REVIEW_PLATFORMS.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}</select></div>
+              <div style={{ marginBottom:14 }}><label style={lbl}>Note</label><select style={inp} value={avisForm.note} onChange={e=>setAvisForm({...avisForm,note:e.target.value})}><option value="">Non renseignée</option>{[5,4,3,2,1].map(n => <option key={n} value={n}>{n}/5</option>)}</select></div>
+              <div style={{ marginBottom:14 }}><label style={lbl}>Date</label><input style={inp} type="date" value={avisForm.date_avis || ''} onChange={e=>setAvisForm({...avisForm,date_avis:e.target.value})} /></div>
+              <div style={{ marginBottom:14 }}><label style={lbl}>Lien vers l'avis original</label><input style={inp} type="url" value={avisForm.url} onChange={e=>setAvisForm({...avisForm,url:e.target.value})} /></div>
+              <label style={{ ...lbl, display:'flex', gap:8, alignItems:'center' }}><input type="checkbox" checked={avisForm.visible !== false} onChange={e=>setAvisForm({...avisForm,visible:e.target.checked})} /> Visible sur le site</label>
               <Msg msg={avisMsg} />
-              <button style={{ ...btnP, width:'100%' }} onClick={addAvis}>Ajouter l'avis →</button>
+              <button style={{ ...btnP, width:'100%' }} onClick={addAvis}>{avisEditId ? 'Enregistrer' : 'Ajouter l\'avis'}</button>
+              <p style={{ color:'var(--dim)', fontSize:'.78rem', marginTop:12 }}>Les textes déjà dans la configuration du site n’ont pas de plateforme. Ne les étiquette pas sans confirmation.</p>
             </div>
 
             <div>
@@ -259,11 +283,12 @@ export default function AdminDashboard({ onChangePassword }) {
                       <div style={{ flex:1, minWidth:0 }}>
                         <div style={{ display:'flex', gap:8, alignItems:'center', marginBottom:4 }}>
                           <span style={{ color:'#fff', fontWeight:600, fontSize:'.88rem' }}>{a.nom}</span>
-                          <span style={{ color:'#FFD700', fontSize:'.75rem' }}>★★★★★</span>
+                          <span style={{ color:'var(--dim)', fontSize:'.75rem' }}>{a.note ? `${a.note}/5` : 'Note non renseignée'}{a.plateforme ? ` · ${a.plateforme}` : ' · provenance à confirmer'}{a.visible === false ? ' · masqué' : ''}</span>
                         </div>
                         {a.type && <div style={{ color:'var(--c)', fontSize:'.7rem', fontWeight:600, marginBottom:4 }}>{a.type}</div>}
                         <p className="admin-dash-avis-snippet" style={{ color:'var(--dim)', fontSize:'.8rem', lineHeight:1.6, fontStyle:'italic', overflow:'hidden', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical' }}>"{a.texte}"</p>
                       </div>
+                      <button type="button" style={{ ...btnD, background:'rgba(0,207,255,0.12)', borderColor:'rgba(0,207,255,0.3)', color:'var(--c)' }} onClick={() => { setAvisEditId(a.id); setAvisForm({ nom:a.nom||'', type:a.type||'', texte:a.texte||'', plateforme:a.plateforme||'', note:a.note||'', date_avis:a.date_avis||'', url:a.url||'', visible:a.visible!==false }) }}>✎</button>
                       <button style={btnD} onClick={() => deleteAvis(a.id)}>✕</button>
                     </div>
                   ))}
