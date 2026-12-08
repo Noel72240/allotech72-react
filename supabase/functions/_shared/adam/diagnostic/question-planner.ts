@@ -1,4 +1,5 @@
 import type { DiagnosticRule, PlannedQuestion } from './types.ts'
+import { answeredQuestionIds, type AnsweredQuestion } from './conversation-memory.ts'
 
 /** Planifie les prochaines questions à poser (priorisées) */
 export function planQuestions(
@@ -21,11 +22,11 @@ export function planQuestions(
     }
   }
 
-  return questions.sort((a, b) => a.priority - b.priority).slice(0, 3)
+  return questions.sort((a, b) => a.priority - b.priority).slice(0, 1)
 }
 
 export function extractAnsweredQuestionIds(
-  answered: Array<{ question: string; answer: string }>,
+  answered: AnsweredQuestion[],
 ): Set<string> {
-  return new Set(answered.map((_, i) => `answered-${i}`))
+  return answeredQuestionIds(answered)
 }

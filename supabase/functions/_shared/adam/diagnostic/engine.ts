@@ -2,6 +2,7 @@ import type { DiagnosticInput, DiagnosticOutput, RecommendedAction } from './typ
 import { buildInitialState } from './symptom-analyzer.ts'
 import { matchRules, rankCauses, getOverallConfidence } from './cause-ranker.ts'
 import { planQuestions, extractAnsweredQuestionIds } from './question-planner.ts'
+import { attachPendingQuestions } from './conversation-memory.ts'
 import { estimateRepair, resolveEscalation } from './repair-estimator.ts'
 import { advancePhase } from './state-machine.ts'
 
@@ -24,11 +25,12 @@ export function runDiagnostic(input: DiagnosticInput): DiagnosticOutput {
 
   const phase = advancePhase(state, overallConfidence, escalationLevel)
   state.phase = phase
+  const finalState = attachPendingQuestions(state, nextQuestions)
 
   const recommendedActions = buildRecommendedActions(escalationLevel, repairEstimate?.needsOnSite)
 
   return {
-    state,
+    state: finalState,
     probableCauses,
     nextQuestions,
     repairEstimate,

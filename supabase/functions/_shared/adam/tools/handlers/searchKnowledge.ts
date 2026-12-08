@@ -1,5 +1,7 @@
 import type { ToolContext, ToolResult } from '../registry.ts'
 import { embedQuery, searchKnowledge } from '../../knowledge/search.ts'
+import { filterKnowledgeForIntent } from '../../knowledge/guard.ts'
+import { detectQueryIntents } from '../../agent/query-intent.ts'
 
 export async function handleSearchKnowledge(
   ctx: ToolContext,
@@ -8,9 +10,17 @@ export async function handleSearchKnowledge(
   const query = String(args.query || '').trim()
   if (!query) return { ok: false, error: 'query requis' }
 
+  const categoryArg = args.category
+  const category = categoryArg != null && String(categoryArg).trim()
+    ? String(categoryArg).trim()
+    : null
+
   try {
     const embedding = await embedQuery(ctx.llm, query)
-    const chunks = await searchKnowledge(ctx.supabase, embedding, 5)
+    const intents = detectQueryIntents(query)
+    let chunks = await searchKnowledge(ctx.supabase, embedding, 5, { category })
+    chunks = filterKnowledgeForIntent(chunks, intents)
+
     return {
       ok: true,
       data: {

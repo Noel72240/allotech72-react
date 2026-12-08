@@ -1,5 +1,7 @@
 /** Contexte métier Allotech72 — surchargeable via variables d'environnement */
 
+import { formatOfficialHoursSummary, OFFICIAL_HOURS_SCHEDULE } from './official-data.ts'
+
 export interface BusinessContext {
   brand: string
   technician: string
@@ -10,6 +12,7 @@ export interface BusinessContext {
   postalCode: string
   department: string
   hours: string
+  hoursSchedule: typeof OFFICIAL_HOURS_SCHEDULE
   siteUrl: string
   services: Array<{ title: string; description: string; tags: string[] }>
   communes: string[]
@@ -21,6 +24,7 @@ function env(key: string, fallback: string): string {
 
 /** Contexte par défaut Allotech72 (surchargeable via secrets Supabase) */
 export function loadBusinessContext(): BusinessContext {
+  const hoursFromEnv = env('ADAM_BUSINESS_HOURS', '')
   return {
     brand: env('ADAM_BUSINESS_BRAND', 'Allotech72'),
     technician: env('ADAM_BUSINESS_TECHNICIAN', 'Noël Liebault'),
@@ -30,7 +34,8 @@ export function loadBusinessContext(): BusinessContext {
     city: env('ADAM_BUSINESS_CITY', 'Lombron'),
     postalCode: env('ADAM_BUSINESS_POSTAL', '72450'),
     department: env('ADAM_BUSINESS_DEPT', 'Sarthe (72)'),
-    hours: env('ADAM_BUSINESS_HOURS', 'Lun – Sam : 8h – 19h'),
+    hours: hoursFromEnv || formatOfficialHoursSummary(),
+    hoursSchedule: OFFICIAL_HOURS_SCHEDULE,
     siteUrl: env('ADAM_BUSINESS_SITE_URL', 'https://www.allotech72.fr'),
     services: [
       { title: 'Réparation Ordinateur', description: 'PC Windows ou Mac, portable ou bureau.', tags: ['Windows', 'Mac'] },

@@ -23,7 +23,9 @@ export function detectDevice(input: DiagnosticInput): DiagnosticInput['device'] 
   if (input.history?.device) return input.history.device
 
   const text = (input.message || '').toLowerCase()
-  const memDevice = input.memories?.find(m => m.memoryType === 'device' || m.key === 'device')
+  const memDevice = input.memories?.find(m =>
+    m.memoryType === 'device' || m.key === 'device' || m.key === 'device_model' || m.key === 'device_detail'
+  )
   if (memDevice) {
     return { type: 'other', model: memDevice.value }
   }
@@ -37,10 +39,12 @@ export function detectDevice(input: DiagnosticInput): DiagnosticInput['device'] 
 }
 
 export function buildInitialState(input: DiagnosticInput): DiagnosticState {
+  const history = input.history
   return {
-    phase: 'intake',
+    phase: history?.phase || 'intake',
     symptoms: analyzeSymptoms(input),
-    answeredQuestions: input.history?.answeredQuestions || [],
+    answeredQuestions: history?.answeredQuestions || [],
+    pendingQuestions: history?.pendingQuestions || [],
     device: detectDevice(input),
   }
 }

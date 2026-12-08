@@ -1,6 +1,6 @@
 import type { SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import type { LLMProvider } from '../llm/types.ts'
-import { getRagTopK } from '../llm/config.ts'
+import { getRagTopK, getRagMinSimilarity } from '../llm/config.ts'
 
 export interface KnowledgeChunk {
   id: string
@@ -8,6 +8,13 @@ export interface KnowledgeChunk {
   category: string
   title: string
   similarity: number
+  source?: string
+  official?: boolean
+}
+
+export interface SearchKnowledgeOptions {
+  category?: string | null
+  minSimilarity?: number
 }
 
 export async function embedQuery(llm: LLMProvider, query: string): Promise<number[]> {
@@ -20,12 +27,16 @@ export async function searchKnowledge(
   supabase: SupabaseClient,
   embedding: number[],
   topK?: number,
+  options?: SearchKnowledgeOptions,
 ): Promise<KnowledgeChunk[]> {
   const k = topK ?? getRagTopK()
+  const minSimilarity = options?.minSimilarity ?? getRagMinSimilarity()
+  const filterCategory = options?.category ?? null
+
   const { data, error } = await supabase.rpc('adam_search_knowledge', {
     query_embedding: embedding,
     match_count: k,
-    filter_category: null,
+    filter_category: filterCategory,
   })
 
   if (error) {
@@ -33,13 +44,17 @@ export async function searchKnowledge(
     return []
   }
 
-  return (data || []).map((row: Record<string, unknown>) => ({
-    id: String(row.id),
-    content: String(row.content),
-    category: String(row.category || ''),
-    title: String(row.title || ''),
-    similarity: Number(row.similarity || 0),
-  }))
+  return (data || [])
+    .map((row: Record<string, unknown>) => ({
+      id: String(row.id),
+      content: String(row.content),
+      category: String(row.category || ''),
+      title: String(row.title || ''),
+      similarity: Number(row.similarity || 0),
+      source: row.source != null ? String(row.source) : undefined,
+      official: row.official === true || row.official === 'true',
+    }))
+    .filter((row: KnowledgeChunk) => row.similarity >= minSimilarity)
 }
 
 export function formatKnowledgeForPrompt(chunks: KnowledgeChunk[]): string {
@@ -61,8 +76,10 @@ export async function ingestDocument(
     sourceRef?: string
     content: string
     metadata?: Record<string, unknown>
+    published?: boolean
   },
 ): Promise<{ documentId: string; chunks: number }> {
+  const published = doc.published !== false
   const { data: docRow, error: docErr } = await supabase
     .from('adam_knowledge_documents')
     .upsert(
@@ -73,7 +90,7 @@ export async function ingestDocument(
         source: doc.source,
         source_ref: doc.sourceRef || '',
         metadata: doc.metadata || {},
-        published: true,
+        published,
         updated_at: new Date().toISOString(),
       },
       { onConflict: 'slug' },
@@ -85,6 +102,10 @@ export async function ingestDocument(
   const documentId = docRow.id as string
 
   await supabase.from('adam_knowledge_chunks').delete().eq('document_id', documentId)
+
+  if (!published || !doc.content.trim()) {
+    return { documentId, chunks: 0 }
+  }
 
   const chunks = chunkText(doc.content, 800)
   if (!llm.embed) throw new Error('Embeddings non supportés')

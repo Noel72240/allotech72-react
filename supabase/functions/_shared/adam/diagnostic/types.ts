@@ -26,7 +26,8 @@ export interface KnowledgeHint {
 export interface DiagnosticState {
   phase: DiagnosticPhase
   symptoms: string[]
-  answeredQuestions: Array<{ question: string; answer: string }>
+  answeredQuestions: Array<{ id?: string; question: string; answer: string }>
+  pendingQuestions?: Array<{ id: string; question: string }>
   device?: DeviceInfo
 }
 
@@ -49,9 +50,9 @@ export interface RepairEstimate {
   complexity: 'low' | 'medium' | 'high'
   durationMin: number
   durationMax: number
-  priceRangeMin: number
-  priceRangeMax: number
   needsOnSite: boolean
+  /** Toujours « devis nécessaire » — aucune fourchette tarifaire non officielle */
+  pricingStatus: 'quote_required'
   notes: string
 }
 
@@ -86,6 +87,12 @@ export interface DiagnosticRule {
   keywords: string[]
   causes: Array<{ id: string; label: string; weight: number; evidence: string }>
   questions: Array<{ id: string; question: string; priority: number; reason: string }>
-  estimate?: Omit<RepairEstimate, 'notes'> & { notes?: string }
+  estimate?: {
+    complexity: 'low' | 'medium' | 'high'
+    durationMin: number
+    durationMax: number
+    needsOnSite: boolean
+    notes?: string
+  }
   escalation?: EscalationLevel
 }

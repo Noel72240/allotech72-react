@@ -9,6 +9,10 @@ export interface AgentLoopResult {
   usage?: { promptTokens: number; completionTokens: number; totalTokens: number }
 }
 
+export interface AgentLoopOptions {
+  maxTokens?: number
+}
+
 /** Boucle agent avec tool calling — indépendante du provider via LLMProvider */
 export async function runAgentLoop(
   llm: LLMProvider,
@@ -16,18 +20,20 @@ export async function runAgentLoop(
   tools: AdamTool[],
   toolCtx: ToolContext,
   toolDefinitions: ReturnType<typeof import('../tools/registry.ts').toLLMDefinitions>,
+  options?: AgentLoopOptions,
 ): Promise<AgentLoopResult> {
   const messages: LLMMessage[] = [...initialMessages]
   const toolCallsExecuted: Array<{ name: string; result: unknown }> = []
   let totalUsage = { promptTokens: 0, completionTokens: 0, totalTokens: 0 }
   const maxIter = getMaxToolIterations()
+  const maxTokens = options?.maxTokens ?? 500
 
   for (let i = 0; i < maxIter; i++) {
     const result = await llm.complete({
       messages,
       tools: toolDefinitions.length ? toolDefinitions : undefined,
       temperature: 0.4,
-      maxTokens: 1500,
+      maxTokens,
     })
 
     if (result.usage) {

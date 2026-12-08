@@ -15,11 +15,15 @@ export class OpenAIProvider implements LLMProvider {
   ) {}
 
   async complete(params: LLMCompletionParams): Promise<LLMCompletionResult> {
+    const maxTokens = params.maxTokens ?? 1500
     const body: Record<string, unknown> = {
       model: this.model,
       messages: toOpenAIMessages(params.messages),
-      temperature: params.temperature ?? 0.4,
-      max_tokens: params.maxTokens ?? 1500,
+      ...openAICompletionTokenParam(this.model, maxTokens),
+    }
+
+    if (!openAIDisallowsSampling(this.model)) {
+      body.temperature = params.temperature ?? 0.4
     }
 
     if (params.tools?.length) {
@@ -95,4 +99,17 @@ function parseUsage(data: unknown) {
     completionTokens: u.completion_tokens || 0,
     totalTokens: u.total_tokens || 0,
   }
+}
+
+/** Newer OpenAI models (o-series, gpt-5+) use max_completion_tokens instead of max_tokens. */
+function openAICompletionTokenParam(model: string, maxTokens: number): Record<string, number> {
+  if (/^o\d/i.test(model) || /^gpt-5/i.test(model)) {
+    return { max_completion_tokens: maxTokens }
+  }
+  return { max_tokens: maxTokens }
+}
+
+/** Reasoning / newer models may reject custom temperature. */
+function openAIDisallowsSampling(model: string): boolean {
+  return /^o\d/i.test(model) || /^gpt-5/i.test(model)
 }

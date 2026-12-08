@@ -6,6 +6,7 @@ export interface MessageRow {
   content: string
   tool_calls?: unknown
   tool_results?: unknown
+  openai_meta?: unknown
   created_at: string
 }
 
@@ -16,7 +17,7 @@ export async function loadRecentMessages(
 ): Promise<MessageRow[]> {
   const { data, error } = await supabase
     .from('adam_messages')
-    .select('id, role, content, tool_calls, tool_results, created_at')
+    .select('id, role, content, tool_calls, tool_results, openai_meta, created_at')
     .eq('conversation_id', conversationId)
     .in('role', ['user', 'assistant'])
     .order('created_at', { ascending: true })

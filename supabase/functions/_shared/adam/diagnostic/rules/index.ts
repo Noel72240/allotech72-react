@@ -20,7 +20,7 @@ export const bootIssuesRule: DiagnosticRule = {
     { id: 'q-recent', question: 'Avez-vous installé un logiciel ou une mise à jour juste avant le problème ?', priority: 2, reason: 'Oriente vers corruption OS' },
     { id: 'q-beeps', question: 'Entendez-vous des bips au démarrage ?', priority: 3, reason: 'Code erreur BIOS / RAM' },
   ],
-  estimate: { complexity: 'medium', durationMin: 30, durationMax: 120, priceRangeMin: 49, priceRangeMax: 120, needsOnSite: true },
+  estimate: { complexity: 'medium', durationMin: 30, durationMax: 120, needsOnSite: true },
   escalation: 'on_site',
 }
 
@@ -43,7 +43,7 @@ export const networkIssuesRule: DiagnosticRule = {
     { id: 'q-ethernet', question: 'Avez-vous testé avec un câble Ethernet directement sur la box ?', priority: 2, reason: 'Isoler Wi-Fi vs ligne' },
     { id: 'q-when', question: 'Le problème est-il constant ou intermittent ?', priority: 3, reason: 'Interférences vs panne matérielle' },
   ],
-  estimate: { complexity: 'low', durationMin: 20, durationMax: 60, priceRangeMin: 39, priceRangeMax: 79, needsOnSite: false },
+  estimate: { complexity: 'low', durationMin: 20, durationMax: 60, needsOnSite: false },
   escalation: 'remote',
 }
 
@@ -67,7 +67,7 @@ export const malwareRule: DiagnosticRule = {
     { id: 'q-recent-dl', question: 'Avez-vous téléchargé ou installé quelque chose récemment ?', priority: 2, reason: 'Vecteur d\'infection' },
     { id: 'q-backup', question: 'Avez-vous une sauvegarde récente de vos fichiers importants ?', priority: 3, reason: 'Sécurité avant nettoyage' },
   ],
-  estimate: { complexity: 'medium', durationMin: 45, durationMax: 120, priceRangeMin: 59, priceRangeMax: 99, needsOnSite: true },
+  estimate: { complexity: 'medium', durationMin: 45, durationMax: 120, needsOnSite: true },
   escalation: 'on_site',
 }
 
@@ -91,7 +91,7 @@ export const hardwareRule: DiagnosticRule = {
     { id: 'q-when-start', question: 'Quand le problème a-t-il commencé ? Après un choc ou une chute ?', priority: 2, reason: 'Cause traumatique' },
     { id: 'q-warranty', question: 'L\'appareil est-il encore sous garantie constructeur ?', priority: 4, reason: 'Orientation SAV' },
   ],
-  estimate: { complexity: 'high', durationMin: 60, durationMax: 180, priceRangeMin: 59, priceRangeMax: 200, needsOnSite: true },
+  estimate: { complexity: 'high', durationMin: 60, durationMax: 180, needsOnSite: true },
   escalation: 'on_site',
 }
 
@@ -111,11 +111,11 @@ export const mobileRule: DiagnosticRule = {
     { id: 'water-damage', label: 'Dommage liquide', weight: 0.75, evidence: 'Contact eau récent, taches écran' },
   ],
   questions: [
-    { id: 'q-model', question: 'Quel est le modèle exact de votre téléphone ou tablette ?', priority: 1, reason: 'Pièces et tarifs' },
+    { id: 'q-model', question: 'Quel est le modèle exact de votre téléphone ou tablette ?', priority: 1, reason: 'Identification pièces compatibles' },
     { id: 'q-drop', question: 'L\'appareil est-il tombé ou a-t-il été en contact avec un liquide ?', priority: 2, reason: 'Dommage physique' },
     { id: 'q-backup-m', question: 'Vos photos et contacts sont-ils sauvegardés (cloud) ?', priority: 3, reason: 'Avant réparation' },
   ],
-  estimate: { complexity: 'medium', durationMin: 30, durationMax: 90, priceRangeMin: 49, priceRangeMax: 150, needsOnSite: false },
+  estimate: { complexity: 'medium', durationMin: 30, durationMax: 90, needsOnSite: false },
   escalation: 'on_site',
 }
 

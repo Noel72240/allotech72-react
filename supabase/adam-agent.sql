@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS public.adam_knowledge_documents (
   title       TEXT NOT NULL,
   slug        TEXT UNIQUE,
   source      TEXT NOT NULL DEFAULT 'manual'
-    CHECK (source IN ('manual', 'config_sync', 'actu', 'admin')),
+    CHECK (source IN ('manual', 'config_sync', 'actu', 'admin', 'official_validated', 'deprecated')),
   source_ref  TEXT DEFAULT '',
   metadata    JSONB NOT NULL DEFAULT '{}'::jsonb,
   published   BOOLEAN NOT NULL DEFAULT true,
@@ -180,7 +180,9 @@ RETURNS TABLE (
   content text,
   category text,
   title text,
-  similarity float
+  similarity float,
+  source text,
+  official boolean
 )
 LANGUAGE sql
 STABLE
@@ -191,7 +193,9 @@ AS $$
     c.content,
     d.category,
     d.title,
-    1 - (c.embedding <=> query_embedding) AS similarity
+    1 - (c.embedding <=> query_embedding) AS similarity,
+    d.source,
+    COALESCE((d.metadata->>'official')::boolean, false) AS official
   FROM public.adam_knowledge_chunks c
   JOIN public.adam_knowledge_documents d ON d.id = c.document_id
   WHERE d.published = true

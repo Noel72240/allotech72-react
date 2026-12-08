@@ -1,40 +1,24 @@
 import type { DiagnosticRule, EscalationLevel, RankedCause, RepairEstimate } from './types.ts'
 
-const DEFAULT_ESTIMATE: RepairEstimate = {
-  complexity: 'medium',
-  durationMin: 30,
-  durationMax: 90,
-  priceRangeMin: 49,
-  priceRangeMax: 120,
-  needsOnSite: true,
-  notes: 'Estimation indicative — devis gratuit sur place.',
-}
+const QUOTE_REQUIRED_NOTE =
+  'Devis nécessaire — le tarif dépend du diagnostic et des opérations nécessaires.'
 
-/** Estime durée, complexité et fourchette tarifaire */
+/** Estime durée, complexité et besoin sur place — sans fourchette tarifaire */
 export function estimateRepair(
   matchedRules: Array<{ rule: DiagnosticRule; score: number }>,
-  causes: RankedCause[],
-): RepairEstimate {
+  _causes: RankedCause[],
+): RepairEstimate | undefined {
   const topRule = matchedRules[0]?.rule
-  if (!topRule?.estimate) return DEFAULT_ESTIMATE
+  if (!topRule?.estimate) return undefined
 
   const e = topRule.estimate
-  let priceMin = e.priceRangeMin
-  let priceMax = e.priceRangeMax
-
-  const topCause = causes[0]
-  if (topCause?.confidence > 0.85 && topCause.category === 'hardware') {
-    priceMax = Math.round(priceMax * 1.2)
-  }
-
   return {
     complexity: e.complexity,
     durationMin: e.durationMin,
     durationMax: e.durationMax,
-    priceRangeMin: priceMin,
-    priceRangeMax: priceMax,
     needsOnSite: e.needsOnSite,
-    notes: e.notes || DEFAULT_ESTIMATE.notes,
+    pricingStatus: 'quote_required',
+    notes: e.notes || QUOTE_REQUIRED_NOTE,
   }
 }
 

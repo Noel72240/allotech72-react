@@ -1,5 +1,6 @@
 import type { SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import type { DiagnosticOutput } from '../diagnostic/types.ts'
+import { formatAnsweredQuestionsForPrompt } from '../diagnostic/conversation-memory.ts'
 
 export async function saveDiagnosticSession(
   supabase: SupabaseClient,
@@ -61,18 +62,24 @@ export function formatDiagnosticForPrompt(diagnostic: DiagnosticOutput): string 
     }
   }
 
+  if (diagnostic.state.answeredQuestions?.length) {
+    lines.push('Informations déjà collectées (ne pas redemander) :')
+    lines.push(formatAnsweredQuestionsForPrompt(diagnostic.state.answeredQuestions))
+  }
+
   if (diagnostic.nextQuestions.length) {
-    lines.push('Questions à poser en priorité :')
-    for (const q of diagnostic.nextQuestions) {
-      lines.push(`- ${q.question}`)
-    }
+    const q = diagnostic.nextQuestions[0]
+    lines.push('Question à poser maintenant (une seule, reformuler si besoin) :')
+    lines.push(q.question)
+    lines.push('Ne pas poser d\'autres questions dans ce message.')
   }
 
   if (diagnostic.repairEstimate) {
     const e = diagnostic.repairEstimate
     lines.push(
-      `Estimation : ${e.durationMin}-${e.durationMax} min, ${e.priceRangeMin}-${e.priceRangeMax} €, ` +
-      `intervention ${e.needsOnSite ? 'sur place' : 'possible à distance'}.`,
+      `Intervention estimée : ${e.durationMin}-${e.durationMax} min, ` +
+      `${e.needsOnSite ? 'sur place recommandée' : 'aide à distance possible'}.`,
+      `Tarification : ${e.notes}`,
     )
   }
 

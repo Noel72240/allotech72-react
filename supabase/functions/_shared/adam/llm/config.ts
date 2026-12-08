@@ -28,6 +28,10 @@ export function getRagTopK(): number {
   return Number(Deno.env.get('ADAM_RAG_TOP_K') || '5')
 }
 
+export function getRagMinSimilarity(): number {
+  return Number(Deno.env.get('ADAM_RAG_MIN_SIMILARITY') || '0.72')
+}
+
 export function getDiagnosticConfidenceThreshold(): number {
   return Number(Deno.env.get('ADAM_DIAGNOSTIC_CONFIDENCE_THRESHOLD') || '0.7')
 }

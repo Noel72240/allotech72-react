@@ -1,7 +1,8 @@
 import { buildPersonaBlock, PERSONA_VERSION } from './persona.ts'
 import { buildRulesBlock } from './rules.ts'
 import { buildStyleBlock, type StyleOptions } from './style.ts'
-import { buildBusinessBlock, loadBusinessContext, type BusinessContext } from './business.ts'
+import { loadBusinessContext, type BusinessContext } from './business.ts'
+import { buildOfficialBusinessFactsBlock } from './business-official.ts'
 import { buildEthicsBlock } from './ethics.ts'
 
 export { PERSONA_VERSION, loadBusinessContext, type BusinessContext, type StyleOptions }
@@ -12,7 +13,9 @@ export interface PersonaBundle {
   business: BusinessContext
 }
 
-export interface AssemblePersonaOptions extends StyleOptions {}
+export interface AssemblePersonaOptions extends StyleOptions {
+  isFirstTurn?: boolean
+}
 
 /** Assemble la personnalité complète d'Adam pour le prompt système */
 export function assemblePersona(options: AssemblePersonaOptions): PersonaBundle {
@@ -20,14 +23,13 @@ export function assemblePersona(options: AssemblePersonaOptions): PersonaBundle 
   const sections = [
     buildPersonaBlock(),
     '',
-    '## Contexte entreprise',
-    buildBusinessBlock(business),
+    buildOfficialBusinessFactsBlock(business),
     '',
     '## Règles comportementales',
     buildRulesBlock(),
     '',
     '## Style',
-    buildStyleBlock(options),
+    buildStyleBlock({ ...options, isFirstTurn: options.isFirstTurn }),
     '',
     '## Éthique et limites',
     buildEthicsBlock(),

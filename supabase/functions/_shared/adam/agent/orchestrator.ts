@@ -7,22 +7,25 @@ import { loadRecentMessages, saveMessage } from '../memory/messages.ts'
 import { loadMemories, extractMemoriesFromMessage } from '../memory/memories.ts'
 import { saveDiagnosticSession, loadLatestDiagnostic } from '../memory/diagnostic-sessions.ts'
 import { embedQuery, searchKnowledge } from '../knowledge/search.ts'
-import { buildSystemContext, buildLLMMessages } from './context-builder.ts'
+import { buildSystemContext, buildLLMMessages, countPriorAssistantMessages } from './context-builder.ts'
 import { runAgentLoop } from './loop.ts'
-import { buildToolRegistry, toLLMDefinitions } from '../tools/registry.ts'
+import { buildToolRegistry } from '../tools/runner.ts'
+import { toLLMDefinitions } from '../tools/registry.ts'
+import { getReplyMaxTokens, buildContextualSuggestedActions } from './reply-policy.ts'
+import { stripMarkdown } from '../utils/format-reply.ts'
+import { detectQueryIntents } from './query-intent.ts'
+import { filterKnowledgeForIntent } from '../knowledge/guard.ts'
+import { applyUserReplyToDiagnosticState } from '../diagnostic/conversation-memory.ts'
 import type { DiagnosticState } from '../diagnostic/types.ts'
+import type { SuggestedAction as ContextualSuggestedAction } from './reply-policy.ts'
+
+export interface SuggestedAction extends ContextualSuggestedAction {}
 
 export interface AgentRunInput {
   sessionToken: string
   message: string
   channel?: 'web' | 'at72manager' | 'api'
   pageContext?: Record<string, unknown>
-}
-
-export interface SuggestedAction {
-  type: 'phone' | 'link' | 'contact'
-  label: string
-  value: string
 }
 
 export interface AgentRunOutput {
@@ -61,7 +64,6 @@ export async function runAgent(input: AgentRunInput): Promise<AgentRunOutput> {
   const channel = input.channel || 'web'
   const supabase = createServiceClient()
   const llm = createLLMProvider()
-  const persona = assemblePersona({ channel, locale: 'fr' })
 
   const conversation = await getOrCreateConversation(
     supabase,
@@ -76,19 +78,26 @@ export async function runAgent(input: AgentRunInput): Promise<AgentRunOutput> {
     loadLatestDiagnostic(supabase, conversation.id),
   ])
 
+  const priorAssistantMessages = countPriorAssistantMessages(history)
+  const isFirstTurn = priorAssistantMessages === 0
+  const persona = assemblePersona({ channel, locale: 'fr', isFirstTurn })
+
   const prevState = prevDiagRow?.state as DiagnosticState | undefined
+  const diagnosticHistory = applyUserReplyToDiagnosticState(prevState, message)
+  const queryIntents = detectQueryIntents(message)
 
   let knowledgeChunks: Awaited<ReturnType<typeof searchKnowledge>> = []
   try {
     const embedding = await embedQuery(llm, message)
     knowledgeChunks = await searchKnowledge(supabase, embedding)
+    knowledgeChunks = filterKnowledgeForIntent(knowledgeChunks, queryIntents)
   } catch {
     // RAG optionnel si pas de chunks indexés
   }
 
   const diagnostic = runDiagnostic({
     message,
-    history: prevState || undefined,
+    history: diagnosticHistory || undefined,
     memories: memories.map(m => ({
       key: m.key,
       value: m.value,
@@ -109,6 +118,9 @@ export async function runAgent(input: AgentRunInput): Promise<AgentRunOutput> {
     knowledge: knowledgeChunks,
     memories,
     history,
+    turnContext: { isFirstTurn, priorAssistantMessages },
+    queryIntents,
+    userMessage: message,
   })
 
   const llmMessages = buildLLMMessages(
@@ -128,24 +140,44 @@ export async function runAgent(input: AgentRunInput): Promise<AgentRunOutput> {
 
   await saveMessage(supabase, conversation.id, 'user', message)
 
+  const maxTokens = getReplyMaxTokens(priorAssistantMessages, diagnostic, message)
+
   const loopResult = await runAgentLoop(
     llm,
     llmMessages,
     tools,
     toolCtx,
     toLLMDefinitions(tools),
+    { maxTokens },
   )
 
-  await saveMessage(supabase, conversation.id, 'assistant', loopResult.content, {
-    openai_meta: { usage: loopResult.usage, tools: loopResult.toolCallsExecuted },
+  const reply = stripMarkdown(loopResult.content)
+
+  const suggestedActions = buildContextualSuggestedActions(
+    persona.business.phoneRaw,
+    persona.business.siteUrl,
+    diagnostic,
+    message,
+    priorAssistantMessages,
+  )
+
+  await saveMessage(supabase, conversation.id, 'assistant', reply, {
+    openai_meta: {
+      usage: loopResult.usage,
+      tools: loopResult.toolCallsExecuted,
+      suggestedActions,
+      diagnostic: {
+        confidence: diagnostic.overallConfidence,
+        escalationLevel: diagnostic.escalationLevel,
+        topCause: diagnostic.probableCauses[0]?.label,
+      },
+    },
   })
 
-  await extractMemoriesFromMessage(supabase, conversation.id, message)
-
-  const suggestedActions = buildSuggestedActions(persona.business.phoneRaw, persona.business.siteUrl, diagnostic)
+  await extractMemoriesFromMessage(supabase, conversation.id, message, history)
 
   return {
-    reply: loopResult.content,
+    reply,
     conversationId: conversation.id,
     sessionToken,
     suggestedActions,
@@ -155,27 +187,6 @@ export async function runAgent(input: AgentRunInput): Promise<AgentRunOutput> {
       topCause: diagnostic.probableCauses[0]?.label,
     },
   }
-}
-
-function buildSuggestedActions(
-  phoneRaw: string,
-  siteUrl: string,
-  diagnostic: ReturnType<typeof runDiagnostic>,
-): SuggestedAction[] {
-  const actions: SuggestedAction[] = [
-    { type: 'phone', label: 'Appeler Allotech72', value: `tel:${phoneRaw}` },
-    { type: 'contact', label: 'Demander un devis gratuit', value: `${siteUrl}/#contact` },
-  ]
-
-  if (diagnostic.escalationLevel === 'urgent') {
-    actions.unshift({
-      type: 'phone',
-      label: 'Urgence — Appeler maintenant',
-      value: `tel:${phoneRaw}`,
-    })
-  }
-
-  return actions
 }
 
 /** Charge l'historique pour affichage front */
@@ -195,6 +206,15 @@ export async function loadConversationHistory(sessionToken: string, channel = 'w
 
   const messages = await loadRecentMessages(supabase, conv.id, 50)
   return {
-    messages: messages.map(m => ({ role: m.role, content: m.content, createdAt: m.created_at })),
+    messages: messages.map(m => {
+      const meta = (m.openai_meta || {}) as Record<string, unknown>
+      return {
+        role: m.role,
+        content: m.content,
+        createdAt: m.created_at,
+        suggestedActions: meta.suggestedActions as SuggestedAction[] | undefined,
+        diagnostic: meta.diagnostic as AgentRunOutput['diagnostic'],
+      }
+    }),
   }
 }

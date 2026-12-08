@@ -1,53 +1,87 @@
 {
   "documents": [
     {
-      "category": "faq",
-      "title": "Tarifs et devis Allotech72",
-      "slug": "faq-tarifs-devis",
-      "source": "config_sync",
-      "content": "Allotech72 propose des tarifs transparents communiqués avant toute intervention. Un devis gratuit est possible sur place ou par téléphone au 06 13 89 39 67. Exemples : changement clavier PC portable environ 59€ (pièce + main d'œuvre + déplacement), dépannage virus 59 à 99€, intervention réseau Wi-Fi 39 à 79€. Les tarifs exacts dépendent de la panne et du matériel."
+      "category": "pricing",
+      "title": "Grille tarifaire officielle Allotech72",
+      "slug": "pricing-official-grid",
+      "source": "official_validated",
+      "metadata": { "official": true, "validated": true, "version": "2025-07-15" },
+      "content": "[OFFICIAL_VALIDATED:2025-07-15]\nGrille tarifaire officielle Allotech72 (hors pièces) :\n- [diagnostic] Diagnostic : gratuit\n- [nettoyage-pc] Nettoyage / entretien complet PC : 40 €\n- [reinstall-windows] Réinstallation Windows : 50 €\n- [virus-malware] Suppression virus / malware : à partir de 25 € (à partir de)\n- [bios-drivers] Mise à jour BIOS / pilotes : 25 €\n- [install-logiciels] Installation de logiciels (jusqu'à 5 logiciels) : 15 €\n- [ram] Ajout ou remplacement de RAM : 15 €\n- [ssd-labor] Installation d'un SSD (main-d'œuvre uniquement) : 30 €\n- [montage-pc] Montage PC complet : de 50 € à 100 € (fourchette officielle)\n- [config-tablette] Configuration tablette / WhatsApp : 15 €\n- [clavier-portable] Remplacement clavier PC portable : 30 €\n- [ecran-telephone] Remplacement écran téléphone : de 30 € à 60 € (demander marque et modèle) (fourchette officielle)\n- [batterie-telephone] Remplacement batterie téléphone : 40 € (demander marque et modèle)\n- [vitre-arriere] Remplacement vitre arrière téléphone : 30 € (demander marque et modèle)\n- [connecteur-charge] Remplacement connecteur de charge : à partir de 20 € (demander marque et modèle) (à partir de)\n\nDéplacements :\n- Jusqu'à 10 km : gratuit. Au-delà de 10 km : à partir de 15 €, selon la distance.\n\nRègles tarifaires :\n- Tous les tarifs sont hors pièces.\n- Les pièces sont facturées en supplément selon la marque et le modèle.\n- Le diagnostic est gratuit.\n- Un devis doit être présenté avant toute intervention.\n- Ne jamais inventer un tarif ou une fourchette.\n- Ne citer que les tarifs de la grille officielle ci-dessous.\n- Pour écran, batterie, connecteur ou réparation dépendant du modèle : demander marque et modèle avant de préciser le tarif.\n- Pour les prestations « à partir de » ou en fourchette : préciser que le montant exact dépend de la difficulté et du modèle.\n- Prestation absente de la grille : proposer un devis gratuit sans inventer de prix."
     },
     {
       "category": "faq",
-      "title": "Zone d'intervention",
+      "title": "Horaires officiels Allotech72",
+      "slug": "faq-horaires-officiels",
+      "source": "official_validated",
+      "metadata": { "official": true, "validated": true, "version": "2025-07-15" },
+      "content": "[OFFICIAL_VALIDATED:2025-07-15]\nHoraires d'ouverture Allotech72 :\n- Dimanche : 09:00 – 17:00\n- Lundi : 08:00 – 22:00\n- Mardi : 08:00 – 22:00\n- Mercredi : 08:00 – 22:00\n- Jeudi : 08:00 – 22:00\n- Vendredi : 08:00 – 22:00\n- Samedi : 09:00 – 12:00"
+    },
+    {
+      "category": "faq",
+      "title": "Zone d'intervention et déplacements",
+      "slug": "faq-zone-officielle",
+      "source": "official_validated",
+      "metadata": { "official": true, "validated": true, "version": "2025-07-15" },
+      "content": "[OFFICIAL_VALIDATED:2025-07-15]\nZone d'intervention Allotech72 : Lombron, Le Mans, Allonnes, Champagné, Montfort-le-Gesnois, Connerré, Yvré-l'Évêque, Changé, Arnage, Mulsanne et environs (Sarthe 72).\nDéplacements : Jusqu'à 10 km : gratuit. Au-delà de 10 km : à partir de 15 €, selon la distance."
+    },
+    {
+      "category": "pricing",
+      "title": "DEPRECATED — anciennes fourchettes",
+      "slug": "pricing-fourchettes",
+      "source": "deprecated",
+      "published": false,
+      "metadata": { "official": false, "deprecated": true },
+      "content": ""
+    },
+    {
+      "category": "faq",
+      "title": "DEPRECATED — anciens tarifs FAQ",
+      "slug": "faq-tarifs-devis",
+      "source": "deprecated",
+      "published": false,
+      "metadata": { "official": false, "deprecated": true },
+      "content": ""
+    },
+    {
+      "category": "faq",
+      "title": "DEPRECATED — ancienne zone FAQ",
       "slug": "faq-zone-intervention",
-      "source": "config_sync",
-      "content": "Allotech72 intervient à domicile sur Lombron, Le Mans, Allonnes, Champagné, Montfort-le-Gesnois, Connerré, Yvré-l'Évêque, Changé, Arnage, Mulsanne et tout le secteur Sarthe (72). Horaires : Lun – Sam 8h – 19h."
+      "source": "deprecated",
+      "published": false,
+      "metadata": { "official": false, "deprecated": true },
+      "content": ""
     },
     {
       "category": "service",
       "title": "Réparation ordinateur",
       "slug": "service-reparation-pc",
-      "source": "config_sync",
-      "content": "Réparation PC Windows ou Mac, portable ou bureau. Pannes matérielles, lenteur, écran, clavier, démarrage impossible. Diagnostic précis et réparation à domicile sur Le Mans et Sarthe."
+      "source": "official_validated",
+      "metadata": { "official": true, "validated": true },
+      "content": "Réparation PC Windows ou Mac, portable ou bureau. Pannes matérielles, lenteur, écran, clavier, démarrage impossible. Diagnostic gratuit et réparation à domicile sur Le Mans et Sarthe. Tarifs main-d'œuvre selon grille officielle, hors pièces."
     },
     {
       "category": "service",
       "title": "Suppression virus et malwares",
       "slug": "service-virus-malware",
-      "source": "config_sync",
-      "content": "Nettoyage complet des malwares, adwares, trojans. Sécurisation du système, conseils de prévention. Intervention recommandée sur place pour garantir un nettoyage complet."
+      "source": "official_validated",
+      "metadata": { "official": true, "validated": true },
+      "content": "Nettoyage complet des malwares, adwares, trojans. Sécurisation du système, conseils de prévention. Tarif officiel main-d'œuvre : à partir de 25 € hors pièces. Intervention recommandée sur place pour garantir un nettoyage complet."
     },
     {
       "category": "guide",
       "title": "PC ne démarre plus — premières vérifications",
       "slug": "guide-pc-ne-demarre-pas",
       "source": "manual",
-      "content": "Si votre PC ne démarre plus : 1) Vérifiez que l'alimentation est branchée et que les LED s'allument. 2) Écoutez les bips au démarrage (code erreur BIOS). 3) Testez un autre écran ou câble vidéo. 4) Si écran noir mais ventilateurs tournent, le problème peut être écran ou carte graphique. 5) Si boucle de redémarrage, le système Windows peut être corrompu. Contactez Allotech72 pour diagnostic sur place."
+      "metadata": { "official": false },
+      "content": "Si votre PC ne démarre plus : 1) Vérifiez que l'alimentation est branchée et que les LED s'allument. 2) Écoutez les bips au démarrage (code erreur BIOS). 3) Testez un autre écran ou câble vidéo. 4) Si écran noir mais ventilateurs tournent, le problème peut être écran ou carte graphique. 5) Si boucle de redémarrage, le système Windows peut être corrompu. Contactez Allotech72 pour diagnostic gratuit sur place."
     },
     {
       "category": "guide",
       "title": "Wi-Fi instable — dépannage simple",
       "slug": "guide-wifi-instabilite",
       "source": "manual",
+      "metadata": { "official": false },
       "content": "Pour un Wi-Fi instable : 1) Redémarrez la box internet (débrancher 30 secondes). 2) Vérifiez si tous les appareils sont affectés ou un seul. 3) Testez avec un câble Ethernet. 4) Rapprochez-vous de la box. 5) Mettez à jour les pilotes Wi-Fi du PC. Si le problème persiste, Allotech72 peut intervenir à domicile."
-    },
-    {
-      "category": "pricing",
-      "title": "Fourchettes tarifaires indicatives",
-      "slug": "pricing-fourchettes",
-      "source": "manual",
-      "content": "Fourchettes indicatives Allotech72 (devis gratuit avant intervention) : Dépannage logiciel simple 39-59€. Suppression virus 59-99€. Problème réseau/Wi-Fi 39-79€. Changement pièce (clavier, écran téléphone) 49-150€ selon modèle. Réparation hardware complexe 59-200€. Déplacement inclus dans la zone Sarthe."
     }
   ]
 }

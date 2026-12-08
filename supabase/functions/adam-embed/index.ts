@@ -42,6 +42,7 @@ Deno.serve(async (req) => {
         sourceRef: doc.sourceRef ? String(doc.sourceRef) : '',
         content: String(doc.content || ''),
         metadata: doc.metadata || {},
+        published: doc.published !== false,
       })
       results.push(result)
     }
