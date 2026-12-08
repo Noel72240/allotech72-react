@@ -14,7 +14,7 @@ const untilt = (e) => { e.currentTarget.style.transform = '' }
 
 function ServiceCard({ s, i }) {
   const priceLabel = s.priceFrom
-    ? (s.priceFrom === 'Devis' || s.priceFrom === 'Sur devis'
+    ? (['Devis', 'Sur devis', 'Selon la grille', 'Selon modèle'].includes(s.priceFrom)
       ? s.priceFrom
       : `Dès ${s.priceFrom}`)
     : null

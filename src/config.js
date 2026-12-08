@@ -42,10 +42,10 @@ const config = {
   // Portail client (espace interventions / compte)
   portalUrl:      'https://portal.allotech72.fr',
   portalRegister: 'https://portal.allotech72.fr/register',
-  seoTitle:    'Dépannage informatique Le Mans & Sarthe | Allotech72 — 06 13 89 39 67',
+  seoTitle:    'Dépannage informatique Le Mans & Sarthe | Allotech72',
   // Ouverture Allotech72 : août 2025 — 15 ans de passion info + 100+ clients satisfaits
   founded:     '2025-08',
-  seoDesc:     'Allotech72 — Noël Liebault : dépannage informatique à domicile Le Mans & Sarthe. Diagnostic gratuit, devis avant réparation, souvent sous 24–48h. PC, téléphone, virus, Wi-Fi. 06 13 89 39 67.',
+  seoDesc:     'PC lent, téléphone qui ne charge plus, virus ou Wi-Fi : dépannage à domicile depuis Lombron, au Mans et en Sarthe. Diagnostic gratuit, devis avant réparation.',
   seoKeywords: 'dépannage informatique Le Mans, réparation ordinateur Sarthe, dépannage téléphone Lombron, technicien informatique domicile, Allotech72, Noël Liebault, 15 ans expérience',
 
   // ── RÉSEAUX SOCIAUX ───────────────────────────────────────
@@ -83,6 +83,11 @@ const config = {
   // Crédit d’impôt SAP : n’activer QUE après déclaration URSSAF / NOVA
   sap: { enabled: false, label: 'Crédit d’impôt 50 %' },
 
+  // Note Google chiffrée — laisser vide tant qu’elle n’est pas relevée sur la fiche.
+  // Ex. googleRating: '4,8', googleRatingCount: '37'
+  googleRating: '',
+  googleRatingCount: '',
+
   // ── STATS HERO ────────────────────────────────────────────
   // avisTotal = total regroupé (Google + AlloVoisin + Facebook + Pages Jaunes + site)
   avisTotal: 52,
@@ -98,7 +103,6 @@ const config = {
     { label: '15 ans de passion' },
     { label: '100+ clients' },
     { label: 'Diagnostic gratuit' },
-    { label: '5★ avis' },
     { label: 'Garantie 30j' },
   ],
 
@@ -256,7 +260,7 @@ const config = {
       titre: 'Réparation Ordinateur',
       desc: 'PC Windows ou Mac, portable ou bureau — panne matérielle, lenteur, écran, clavier, démarrage impossible. Diagnostic précis et réparation efficace.',
       tags: ['Windows', 'Mac', 'Montage PC'],
-      priceFrom: '20€',
+      priceFrom: 'Selon la grille',
       to: '/reparation-ordinateur-le-mans',
     },
     {
@@ -264,7 +268,7 @@ const config = {
       titre: 'Téléphone & Tablette',
       desc: 'Écran cassé, batterie défaillante, logiciel bloqué — intervention soigneuse sur toutes marques.',
       tags: ['iPhone', 'Android', 'Tablette'],
-      priceFrom: 'Devis',
+      priceFrom: 'Selon modèle',
       to: '/reparateur-telephone-le-mans',
     },
     {
@@ -272,7 +276,7 @@ const config = {
       titre: 'Suppression Virus',
       desc: 'Nettoyage complet des malwares, sécurisation et conseils de prévention pour votre ordinateur.',
       tags: ['Antivirus', 'Malware', 'Optimisation'],
-      priceFrom: '20€',
+      priceFrom: '25 €',
       to: '/virus-malwares-depannage-le-mans',
     },
     {
@@ -280,7 +284,7 @@ const config = {
       titre: 'Connexion & Réseau',
       desc: 'Wi-Fi instable, box mal configurée, réseau lent — résolution des problèmes de connexion.',
       tags: ['Wi-Fi', 'Box', 'Réseau'],
-      priceFrom: '20€',
+      priceFrom: 'Devis',
       to: '/wifi-reseau-internet-le-mans',
     },
     {
@@ -322,10 +326,10 @@ const config = {
 
   // ── TYPING PHRASES (hero) ─────────────────────────────────
   typingPhrases: [
+    'Dépannage informatique Sarthe',
     'Réparation PC & Mac',
     'Dépannage téléphone',
-    'Création site internet',
-    'Application mobile',
+    'Informaticien à domicile',
     'Suppression de virus',
     'Cours informatique',
   ],

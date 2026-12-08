@@ -6,7 +6,7 @@ import AdamComposer from './panel/AdamComposer.jsx'
 
 const PARTICLES = Array.from({ length: 24 }, (_, i) => i)
 
-export default function AdamPanel({ open, onClose, messages, loading, error, onSend, onReset }) {
+export default function AdamPanel({ open, onClose, messages, loading, error, onSend, onReset, draft }) {
   const panelRef = useRef(null)
 
   useEffect(() => {
@@ -73,7 +73,7 @@ export default function AdamPanel({ open, onClose, messages, loading, error, onS
         )}
 
         <footer className="adam-panel__footer">
-          <AdamComposer onSend={onSend} loading={loading} disabled={false} />
+          <AdamComposer onSend={onSend} loading={loading} disabled={false} draft={draft} />
         </footer>
       </div>
     </div>

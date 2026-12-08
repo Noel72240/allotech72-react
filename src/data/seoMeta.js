@@ -6,7 +6,7 @@ export const SEO_META = {
   '/': {
     title: 'Dépannage informatique Le Mans & Sarthe | Allotech72',
     description:
-      'Dépannage informatique à domicile au Mans et en Sarthe. Diagnostic gratuit, devis avant réparation, souvent sous 24–48h. PC, Mac, téléphone, virus, Wi-Fi.',
+      'PC lent, téléphone qui ne charge plus, virus ou Wi-Fi : dépannage à domicile depuis Lombron, au Mans et en Sarthe. Diagnostic gratuit, devis avant réparation.',
     ogTitle: 'Dépannage informatique Le Mans & Sarthe',
     crumb: 'Accueil',
   },
@@ -27,14 +27,14 @@ export const SEO_META = {
   '/reparation-ordinateur-le-mans': {
     title: 'Réparation PC & Mac Le Mans — à domicile | Allotech72',
     description:
-      'Réparation ordinateur PC et Mac à domicile au Mans et en Sarthe. Écran, lenteur, SSD, données. Diagnostic gratuit, devis avant réparation.',
+      'PC qui ralentit, écran noir ou qui ne démarre plus : réparation à domicile au Mans et en Sarthe, depuis Lombron. Diagnostic gratuit, devis avant action.',
     ogTitle: 'Réparation ordinateur Le Mans',
     crumb: 'Réparation PC',
   },
   '/reparateur-telephone-le-mans': {
     title: 'Réparateur téléphone Le Mans — iPhone | Allotech72',
     description:
-      'Réparateur téléphone à domicile au Mans : écran, batterie, iPhone et Android. Devis avant pièce, intervention soignée en Sarthe.',
+      'Téléphone qui ne charge plus, écran cassé ou batterie faible : réparation à domicile au Mans et en Sarthe. Devis avant pièce.',
     ogTitle: 'Réparateur téléphone Le Mans',
     crumb: 'Téléphone',
   },
@@ -62,14 +62,14 @@ export const SEO_META = {
   '/virus-malwares-depannage-le-mans': {
     title: 'Suppression virus PC Le Mans | Allotech72',
     description:
-      'PC infecté au Mans ou en Sarthe : pop-ups, ransomware, lenteur. Nettoyage à domicile, sécurisation et conseils. Diagnostic gratuit.',
+      'Pubs qui s’ouvrent seules ou PC devenu lent d’un coup : suppression de virus à domicile au Mans et en Sarthe. Dès 25 €, devis avant.',
     ogTitle: 'Suppression virus Le Mans',
     crumb: 'Virus & malwares',
   },
   '/wifi-reseau-internet-le-mans': {
     title: 'Dépannage Wi-Fi Le Mans & Sarthe | Allotech72',
     description:
-      'Wi-Fi qui coupe, box capricieuse, fibre instable au Mans ? Diagnostic à domicile, couverture, mesh et sécurité. Devis avant intervention.',
+      'Wi-Fi correct près de la box et nul à l’étage, ou box qui coupe : diagnostic à domicile au Mans et en Sarthe. Devis avant intervention.',
     ogTitle: 'Dépannage Wi-Fi Le Mans',
     crumb: 'Wi-Fi & réseau',
   },
@@ -125,7 +125,7 @@ export const SEO_META = {
   '/avis': {
     title: 'Avis clients dépannage informatique Sarthe | Allotech72',
     description:
-      'Avis clients Allotech72 (Google, AlloVoisin, Facebook) : dépannage PC et téléphone à domicile au Mans et en Sarthe.',
+      'Avis clients Allotech72 publiés sur le site (Google, AlloVoisin, Facebook) : dépannage PC et téléphone à domicile au Mans et en Sarthe.',
     ogTitle: 'Avis clients Allotech72',
     crumb: 'Avis',
   },

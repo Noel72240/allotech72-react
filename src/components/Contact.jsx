@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useForm, ValidationError } from '@formspree/react'
 import config from '../config.js'
 
@@ -7,6 +9,15 @@ export default function Contact({
 } = {}) {
   const [state, handleSubmit] = useForm(config.formspreeId)
   const isRdv = variant === 'rdv'
+  const { hash } = useLocation()
+
+  useEffect(() => {
+    if (hash !== '#contact') return undefined
+    const field = document.getElementById('contact-message')
+    if (!field) return undefined
+    const timer = window.setTimeout(() => field.focus({ preventScroll: true }), 500)
+    return () => window.clearTimeout(timer)
+  }, [hash])
   const lead = subtitle || (isRdv
     ? 'Indiquez un horaire — je vous confirme rapidement.'
     : 'Décrivez votre problème, je vous réponds rapidement.')
@@ -172,7 +183,7 @@ export default function Contact({
 
                 <div className="fg">
                   <label>Votre message *</label>
-                  <textarea name="message" placeholder="Décrivez votre problème..." required />
+                  <textarea id="contact-message" name="message" placeholder="Exemple : mon PC ralentit, ou mon téléphone ne charge plus…" required />
                   <ValidationError prefix="Message" field="message" errors={state.errors} />
                 </div>
 

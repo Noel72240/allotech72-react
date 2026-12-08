@@ -20,7 +20,7 @@ export default function AvisPage() {
   return (
     <PageLayout
       title="Avis clients | Allotech72"
-      description={`${allAvis.length}+ avis clients 5 étoiles pour ${config.brand} (Google, AlloVoisin, Facebook, Pages Jaunes) — dépannage informatique sur Le Mans et la Sarthe.`}
+      description={`${config.avisTotal}+ avis regroupés pour ${config.brand} : dépannage PC et téléphone à domicile au Mans et en Sarthe.`}
     >
       <div className="container" style={{ paddingBottom: 80 }}>
 
@@ -29,18 +29,17 @@ export default function AvisPage() {
           <h2>Avis <span className="c">Clients</span></h2>
           <div className="div-line" />
           <p className="sub avis-sources-lead">
-            Google · AlloVoisin · Facebook · Pages Jaunes
+            Sources reliées quand l’adresse est renseignée
           </p>
           <AvisSources />
         </div>
 
         <div className="rb" style={{ marginBottom: 56 }}>
-          <div className="rsbig">⭐⭐⭐⭐⭐</div>
-          <div className="rscore">5/5</div>
+          <div className="rscore">{config.avisTotal}+</div>
           <div className="ri">
-            <p style={{ color:'#fff', fontWeight:700, fontFamily:"'Orbitron',sans-serif", fontSize:'1rem' }}>Note parfaite</p>
-            <p style={{ color:'var(--dim)', fontSize:'.88rem', marginTop:4 }}>{allAvis.length}+ avis · 100% de satisfaction</p>
-            <p className="avis-rb-sources">Sur Google, AlloVoisin, Facebook &amp; Pages Jaunes</p>
+            <p style={{ color:'#fff', fontWeight:700, fontFamily:"'Orbitron',sans-serif", fontSize:'1rem' }}>Avis regroupés</p>
+            <p style={{ color:'var(--dim)', fontSize:'.88rem', marginTop:4 }}>{allAvis.length} textes publiés ici</p>
+            <p className="avis-rb-sources">Google, AlloVoisin et Facebook quand le lien est renseigné</p>
           </div>
         </div>
 
@@ -51,7 +50,6 @@ export default function AvisPage() {
                 <div className="avis-av">{a.initiales}</div>
                 <div>
                   <h4>{a.nom}</h4>
-                  <div className="avis-stars">★★★★★</div>
                   <div className="avis-type">{a.type}</div>
                 </div>
               </div>

@@ -1,55 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import config, { fullName } from '../config.js'
 import { useShopVisible } from '../hooks/useShopCatalog.jsx'
+import { openAdamOrContact } from '../lib/adamOpen.js'
 
-function useTyping(phrases) {
-  const [text, setText] = useState('')
-  const state = useRef({ pi: 0, ci: 0, del: false })
+const ADAM_EXAMPLE = 'Mon PC ralentit depuis quelques jours. Je ne sais pas si c’est un virus ou un disque plein.'
 
-  useEffect(() => {
-    let timer
-    const tick = () => {
-      const { pi, ci, del } = state.current
-      const p = phrases[pi]
-      if (!del) {
-        setText(p.slice(0, ci + 1))
-        state.current.ci++
-        if (ci + 1 === p.length) { state.current.del = true; timer = setTimeout(tick, 1800); return }
-      } else {
-        setText(p.slice(0, ci - 1))
-        state.current.ci--
-        if (ci - 1 === 0) { state.current.del = false; state.current.pi = (pi + 1) % phrases.length }
-      }
-      timer = setTimeout(tick, del ? 40 : 80)
-    }
-    timer = setTimeout(tick, 800)
-    return () => clearTimeout(timer)
-  }, [phrases])
-
-  return text
-}
-
-function useCounters() {
-  useEffect(() => {
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          const target = +e.target.dataset.target
-          let c = 0
-          const iv = setInterval(() => {
-            c += Math.ceil(target / 35)
-            if (c >= target) { c = target; clearInterval(iv) }
-            e.target.textContent = c + '+'
-          }, 40)
-          obs.unobserve(e.target)
-        }
-      })
-    })
-    document.querySelectorAll('[data-target]').forEach(el => obs.observe(el))
-    return () => obs.disconnect()
-  }, [])
-}
+const SERVICE_JUMPS = [
+  { to: '/reparation-ordinateur-le-mans', label: 'PC lent ou en panne' },
+  { to: '/reparateur-telephone-le-mans', label: 'Téléphone qui ne charge plus' },
+  { to: '/virus-malwares-depannage-le-mans', label: 'Virus et fenêtres pubs' },
+  { to: '/wifi-reseau-internet-le-mans', label: 'Wi-Fi qui coupe' },
+  { to: '/recuperation-donnees-sarthe', label: 'Fichiers perdus' },
+  { to: '/creation-site-internet-sarthe', label: 'Site pour mon activité' },
+]
 
 function HeroShowcase() {
   const chips = [
@@ -228,24 +191,12 @@ function HeroShowcase() {
 }
 
 export default function Hero() {
-  const typed = useTyping(config.typingPhrases)
-  useCounters()
   const { shopVisible } = useShopVisible()
+  const communeCount = (config.communes || []).filter((c) => c && !String(c).startsWith('…')).length
   const proofs = [
-    ...(config.proofs || []),
+    ...(config.proofs || []).filter((p) => !/5\s*★|5\/5/i.test(p.label)),
     ...(config.sap?.enabled && config.sap.label ? [{ label: config.sap.label }] : []),
   ]
-
-  // Magnetic buttons — desktop seulement
-  const isMobile = () => window.matchMedia('(hover: none) and (pointer: coarse)').matches
-  const magMove = (e) => {
-    if (isMobile()) return
-    const r = e.currentTarget.getBoundingClientRect()
-    const x = (e.clientX - r.left - r.width  / 2) * .25
-    const y = (e.clientY - r.top  - r.height / 2) * .25
-    e.currentTarget.style.transform = `translate(${x}px,${y}px) translateY(-3px)`
-  }
-  const magLeave = (e) => { e.currentTarget.style.transform = '' }
 
   return (
     <section id="hero">
@@ -254,65 +205,77 @@ export default function Hero() {
           <div className="hl">
             <div className="hbadge">
               <div className="bdot" />
-              Intervention rapide à domicile · 24–48h
+              À domicile · {config.ville} · Sarthe
             </div>
 
             <h1>
-              Dépannage<br />
-              <span className="glitch" data-text="Informatique">Informatique</span><br />
-              <span className="gt">Le Mans & Sarthe</span>
+              Réparation PC, Mac<br />
+              et téléphone<br />
+              <span className="gt">Le Mans &amp; Sarthe</span>
             </h1>
 
             <p className="hlead">
-              Un vrai technicien au bout du fil — diagnostic gratuit, devis avant réparation.
-            </p>
-
-            <div className="tl">
-              {typed}<span className="tc" />
-            </div>
-
-            <p className="hdesc">
-              {fullName()} intervient à domicile depuis {config.ville}, sur Le Mans et toute la Sarthe.
-              {config.delai}. {config.horaires}.
+              Un PC qui ralentit, un téléphone qui ne charge plus, un virus ou un Wi-Fi qui coupe :
+              {' '}{fullName()} répare ça à domicile.
             </p>
 
             <div className="hacts">
-              <a href={`tel:${config.telBrut}`} className="bm bp" onMouseMove={magMove} onMouseLeave={magLeave}>
-                📞 Appeler — {config.telephone}
+              <Link to="/#contact" className="bm bp">
+                Décrire ma panne
+              </Link>
+              <a href={`tel:${config.telBrut}`} className="bm bo">
+                Appeler — {config.telephone}
               </a>
               {shopVisible && (
-                <Link to="/boutique" className="bm bo hero-shop-btn" onMouseMove={magMove} onMouseLeave={magLeave}>
-                  🛒 Boutique en ligne
+                <Link to="/boutique" className="bm bo hero-shop-btn">
+                  Boutique
                 </Link>
               )}
-              <Link to="/prendre-rdv" className="bm bo hero-devis-btn" onMouseMove={magMove} onMouseLeave={magLeave}>
-                Prendre RDV →
+            </div>
+
+            <p className="hdesc">
+              Basé au {config.adresse}, {config.codePostal} {config.ville}.
+              Le Mans et {communeCount} communes de la Sarthe.
+              Diagnostic gratuit, devis avant réparation. {config.delai}.
+            </p>
+
+            <div className="hero-alt">
+              <button
+                type="button"
+                className="hero-alt__btn"
+                onClick={() => openAdamOrContact(ADAM_EXAMPLE)}
+              >
+                Adam : décrire un PC qui ralentit
+              </button>
+              {config.portalUrl && (
+                <a
+                  className="hero-alt__btn"
+                  href={config.portalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Espace client
+                </a>
+              )}
+              <Link to="/prendre-rdv" className="hero-alt__btn">
+                Prendre rendez-vous
               </Link>
             </div>
 
+            <div className="hero-jumps" role="navigation" aria-label="Services principaux">
+              {SERVICE_JUMPS.map((s) => (
+                <Link key={s.to} to={s.to} className="hero-jump">
+                  {s.label}
+                </Link>
+              ))}
+            </div>
+
             {proofs.length > 0 && (
-              <ul className="hproofs" aria-label="Engagements Allotech72">
+              <ul className="hproofs" aria-label="Repères Allotech72">
                 {proofs.map((p) => (
                   <li key={p.label} className="hproof">{p.label}</li>
                 ))}
               </ul>
-            )}
-
-            <div className="hstats">
-              {config.stats.map((s, i) => (
-                <div key={i}>
-                  <div className="stn" data-target={s.num || undefined}>
-                    {s.fixed ?? '0+'}
-                  </div>
-                  <div className="stl">{s.label}</div>
-                </div>
-              ))}
-            </div>
-
-            {config.avisSources?.length > 0 && (
-              <p className="hstats-sources">
-                Google · AlloVoisin · Facebook · Pages Jaunes
-              </p>
             )}
           </div>
 

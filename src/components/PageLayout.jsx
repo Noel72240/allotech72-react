@@ -13,6 +13,7 @@ import SeoSidebar   from './SeoSidebar.jsx'
 import MobileCartBar from './shop/MobileCartBar.jsx'
 import config       from '../config.js'
 import { isSeoHubPath } from '../data/seoPages.js'
+import { seoFor } from '../data/seoMeta.js'
 import { useShopVisible } from '../hooks/useShopCatalog.jsx'
 
 function resolvePageTitle(title, brand) {
@@ -26,10 +27,26 @@ export default function PageLayout({ children, title, description }) {
   const location = useLocation()
   const base = config.siteUrl.replace(/\/$/, '')
   const canonical = `${base}${location.pathname === '/' ? '/' : location.pathname}`
-  const resolvedTitle = resolvePageTitle(title, config.brand)
+  const routeMeta = seoFor(location.pathname)
+  const resolvedTitle = resolvePageTitle(routeMeta?.title || title, config.brand)
   const ogImage = `${base}/og-image.png`
-  const desc = description || config.seoDesc
+  const desc = routeMeta?.description || description || config.seoDesc
   const showSeoAside = isSeoHubPath(location.pathname)
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${base}/` },
+      ...(location.pathname !== '/'
+        ? [{
+            '@type': 'ListItem',
+            position: 2,
+            name: routeMeta?.crumb || resolvedTitle,
+            item: canonical,
+          }]
+        : []),
+    ],
+  }
   const { shopVisible } = useShopVisible()
   const showMobileCartbar =
     shopVisible &&
@@ -53,14 +70,14 @@ export default function PageLayout({ children, title, description }) {
       <Helmet>
         <title>{resolvedTitle}</title>
         <meta name="description" content={desc} />
-        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="FR-72" />
         <meta name="geo.placename" content="Sarthe, Le Mans, Lombron" />
         <link rel="canonical" href={canonical} />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="fr_FR" />
         <meta property="og:site_name" content={config.brand} />
-        <meta property="og:title" content={resolvedTitle} />
+        <meta property="og:title" content={routeMeta?.ogTitle || resolvedTitle} />
         <meta property="og:description" content={desc} />
         <meta property="og:url" content={canonical} />
         <meta property="og:image" content={ogImage} />
@@ -68,9 +85,10 @@ export default function PageLayout({ children, title, description }) {
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={`${config.brand} — Dépannage informatique Sarthe`} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={resolvedTitle} />
+        <meta name="twitter:title" content={routeMeta?.ogTitle || resolvedTitle} />
         <meta name="twitter:description" content={desc} />
         <meta name="twitter:image" content={ogImage} />
+        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
 
       <div id="cursor" /><div id="cring" />

@@ -48,7 +48,7 @@ export default function CreationLogicielSurMesureSarthe() {
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href={`tel:${config.telBrut}`} className="bm bp">📞 {config.telephone}</a>
-            <Link to="/#contact" className="bm bo">Parler de votre projet →</Link>
+            <Link to="/#contact" className="bm bp">Décrire mon besoin</Link>
           </div>
         </div>
 

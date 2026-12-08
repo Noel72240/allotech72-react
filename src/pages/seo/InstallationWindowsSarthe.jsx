@@ -47,7 +47,7 @@ export default function InstallationWindowsSarthe() {
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href={`tel:${config.telBrut}`} className="bm bp">📞 {config.telephone}</a>
-            <Link to="/#contact" className="bm bo">Devis gratuit →</Link>
+            <Link to="/#contact" className="bm bp">Décrire ma panne</Link>
           </div>
         </div>
 

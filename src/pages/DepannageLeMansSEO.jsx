@@ -118,7 +118,7 @@ export default function DepannageLeMansSEO() {
           {/* CTA */}
           <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href={`tel:${config.telBrut}`} className="bm bp">📞 {config.telephone}</a>
-            <Link to="/#contact" className="bm bo">Devis gratuit →</Link>
+            <Link to="/#contact" className="bm bp">Décrire ma panne</Link>
           </div>
 
           {/* Badges confiance */}
@@ -257,7 +257,7 @@ export default function DepannageLeMansSEO() {
           </p>
           <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href={`tel:${config.telBrut}`} className="bm bp">📞 {config.telephone}</a>
-            <Link to="/#contact" className="bm bo">Formulaire de contact →</Link>
+            <Link to="/#contact" className="bm bo">Décrire ma panne</Link>
           </div>
         </div>
 

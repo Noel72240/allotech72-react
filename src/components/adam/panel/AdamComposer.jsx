@@ -1,9 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { adamConfig } from '../../../config/adam.js'
 import { IconSend } from '../icons/AdamIcons.jsx'
 
-export default function AdamComposer({ onSend, loading, disabled }) {
+export default function AdamComposer({ onSend, loading, disabled, draft }) {
   const [text, setText] = useState('')
+  const fieldRef = useRef(null)
+
+  useEffect(() => {
+    if (!draft?.text) return
+    setText(draft.text)
+    fieldRef.current?.focus()
+  }, [draft])
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -17,6 +24,7 @@ export default function AdamComposer({ onSend, loading, disabled }) {
       <form className="adam-input" onSubmit={handleSubmit}>
         <div className="adam-input__shell">
           <textarea
+            ref={fieldRef}
             className="adam-input__field"
             value={text}
             onChange={e => setText(e.target.value)}

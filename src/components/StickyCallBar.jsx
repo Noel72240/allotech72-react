@@ -12,8 +12,8 @@ export default function StickyCallBar() {
       <a href={`tel:${config.telBrut}`} className="sticky-call-bar__call">
         📞 Appeler — {config.telephone}
       </a>
-      <Link to="/prendre-rdv" className="sticky-call-bar__rdv">
-        Prendre RDV
+      <Link to="/#contact" className="sticky-call-bar__rdv">
+        Décrire ma panne
       </Link>
     </div>
   )

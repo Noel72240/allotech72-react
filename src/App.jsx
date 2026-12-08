@@ -9,6 +9,7 @@ import Background   from './components/Background.jsx'
 import Cursor       from './components/Cursor.jsx'
 import Nav          from './components/Nav.jsx'
 import Hero         from './components/Hero.jsx'
+import TrustBand    from './components/TrustBand.jsx'
 import NewsCarousel from './components/NewsCarousel.jsx'
 import Services     from './components/Services.jsx'
 import ProblemMatch from './components/ProblemMatch.jsx'
@@ -146,18 +147,21 @@ function SeoHome() {
         areaServed:  config.ville + ', Sarthe, Pays de la Loire',
       })),
     },
-    aggregateRating: {
-      '@type':       'AggregateRating',
-      ratingValue:   '5',
-      reviewCount:    String(config.avisTotal || config.avis.length),
-      bestRating:    '5',
-      worstRating:   '1',
-    },
+    ...(config.googleRating
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: String(config.googleRating).replace(',', '.'),
+            reviewCount: String(config.googleRatingCount || config.avisTotal || config.avis.length),
+            bestRating: '5',
+            worstRating: '1',
+          },
+        }
+      : {}),
     review: config.avis.slice(0, 5).map(a => ({
       '@type':       'Review',
       itemReviewed:  { '@type':'LocalBusiness', '@id': config.siteUrl + '/#business', name: config.brand },
       author:        { '@type':'Person', name: a.nom },
-      reviewRating:  { '@type':'Rating', ratingValue:'5', bestRating:'5', worstRating:'1' },
       reviewBody:     a.texte,
       name:           a.type,
     })),
@@ -292,17 +296,18 @@ function Home() {
       <Nav />
       <main>
         <Hero />
+        <TrustBand />
+        <PortalTeaser />
+        <ProblemMatch />
         <NewsCarousel slides={newsSlides} />
         <div className="container qreateur-home-wrap">
           <QreateurPromo variant="home" />
         </div>
-        <ProblemMatch />
         <Formules />
         <TarifsPreview />
         <Services />
         <Engagements />
         <Avantages /><About /><Zone /><SeoLocalTeaser /><Clients /><Avis />
-        <PortalTeaser />
         <FaqHome />
         <Contact />
       </main>

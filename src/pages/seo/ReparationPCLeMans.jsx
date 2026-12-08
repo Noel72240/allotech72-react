@@ -44,14 +44,14 @@ export default function ReparationPCLeMans() {
             Réparation <span style={{ color:'var(--c)' }}>Ordinateur</span><br />Le Mans & Sarthe
           </h1>
           <p style={{ color:'var(--dim)', fontSize:'1rem', maxWidth:580, margin:'0 auto 32px', lineHeight:1.8 }}>
-            Votre PC ou Mac est en panne ? <strong style={{ color:'var(--tx)' }}>{config.brand}</strong> intervient à votre domicile sur Le Mans pour diagnostiquer et réparer votre ordinateur rapidement.
+            PC qui ralentit, écran noir ou machine qui ne démarre plus : <strong style={{ color:'var(--tx)' }}>{config.brand}</strong> intervient à domicile au Mans et en Sarthe, depuis {config.ville}.
           </p>
           <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}>
             <a href={`tel:${config.telBrut}`} className="bm bp">📞 {config.telephone}</a>
-            <Link to="/#contact" className="bm bo">Devis gratuit →</Link>
+            <Link to="/#contact" className="bm bp">Décrire ma panne</Link>
           </div>
           <div style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap', marginTop:28 }}>
-            {['⭐ 5/5 sur Google','🏠 Intervention à domicile','⚡ Réponse rapide','💰 Tarif transparent'].map((b,i) => (
+            {['Diagnostic gratuit','Devis avant réparation','Garantie 30 jours','À domicile en Sarthe'].map((b,i) => (
               <span key={i} style={{ background:'rgba(0,207,255,0.07)', border:'1px solid rgba(0,207,255,0.2)', color:'var(--tx)', padding:'6px 14px', borderRadius:100, fontSize:'.78rem', fontWeight:600 }}>{b}</span>
             ))}
           </div>
@@ -77,7 +77,7 @@ export default function ReparationPCLeMans() {
         <div style={{ marginBottom:64 }}>
           <div style={{ textAlign:'center', marginBottom:36 }}>
             <div className="stag">Avis clients</div>
-            <h2><span className="c">5/5</span> — {config.avis.length}+ avis vérifiés</h2>
+            <h2><span className="c">{config.avisTotal}+</span> avis regroupés</h2>
             <div className="div-line" />
           </div>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(280px,1fr))', gap:16 }}>
@@ -85,7 +85,7 @@ export default function ReparationPCLeMans() {
               <div key={i} className="avis-card">
                 <div className="avis-head">
                   <div className="avis-av">{a.initiales}</div>
-                  <div><h4>{a.nom}</h4><div className="avis-stars">★★★★★</div><div className="avis-type">{a.type}</div></div>
+                  <div><h4>{a.nom}</h4><div className="avis-type">{a.type}</div></div>
                 </div>
                 <p className="avis-txt">"{a.texte}"</p>
               </div>
@@ -98,7 +98,7 @@ export default function ReparationPCLeMans() {
           <p style={{ color:'var(--dim)', marginBottom:28 }}>Intervention à domicile — diagnostic — tarif transparent</p>
           <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}>
             <a href={`tel:${config.telBrut}`} className="bm bp">📞 {config.telephone}</a>
-            <Link to="/#contact" className="bm bo">Formulaire de contact →</Link>
+            <Link to="/#contact" className="bm bo">Décrire ma panne</Link>
           </div>
         </div>
 

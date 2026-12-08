@@ -2,14 +2,14 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import PageLayout from '../../components/PageLayout.jsx'
 import config, { fullName } from '../../config.js'
 import { SEO_PILLAR } from '../../data/seoPages.js'
-import { getCityByPath, SEO_CITY_PAGES } from '../../data/seoCities.js'
+import { openAdamOrContact } from '../../lib/adamOpen.js'
+import { getCityByPath } from '../../data/seoCities.js'
 
 export default function DepannageVille() {
   const { pathname } = useLocation()
   const city = getCityByPath(pathname)
   if (!city) return <Navigate to="/depannage-informatique-sarthe" replace />
 
-  const others = SEO_CITY_PAGES.filter((c) => c.to !== city.to)
   const tel = `+33${config.telBrut.slice(1)}`
   const url = `${config.siteUrl}${city.to}`
 
@@ -74,8 +74,8 @@ export default function DepannageVille() {
             <li>Trajet : ~{city.driveMin} min depuis {config.ville}</li>
           </ul>
           <div className="city-page__acts">
-            <a href={`tel:${config.telBrut}`} className="bm bp">📞 {config.telephone}</a>
-            <Link to="/prendre-rdv" className="bm bo">Prendre RDV →</Link>
+            <Link to="/#contact" className="bm bp">Décrire ma panne</Link>
+            <a href={`tel:${config.telBrut}`} className="bm bo">{config.telephone}</a>
           </div>
         </header>
 
@@ -112,13 +112,29 @@ export default function DepannageVille() {
         </section>
 
         <section className="city-page__more">
-          <h2>Autres villes</h2>
+          <h2>Quel service, et comment être rappelé</h2>
+          <p>
+            Indiquez la marque, ce qui ne marche plus, et depuis quand.
+            Diagnostic gratuit, devis avant réparation. {config.delai}.
+          </p>
           <ul>
-            <li><Link to="/depannage-informatique-le-mans">Le Mans</Link></li>
-            {others.map((c) => (
-              <li key={c.to}><Link to={c.to}>{c.name}</Link></li>
-            ))}
+            <li><Link to="/reparation-ordinateur-le-mans">PC lent ou en panne</Link></li>
+            <li><Link to="/reparateur-telephone-le-mans">Téléphone</Link></li>
+            <li><Link to="/virus-malwares-depannage-le-mans">Virus</Link></li>
+            <li><Link to="/wifi-reseau-internet-le-mans">Wi-Fi</Link></li>
+            <li><Link to="/tarifs">Tarifs</Link></li>
+            <li><Link to="/depannage-informatique-sarthe">Toute la Sarthe</Link></li>
           </ul>
+          <div className="city-page__acts">
+            <Link to="/#contact" className="bm bp">Décrire ma panne</Link>
+            <button
+              type="button"
+              className="bm bo"
+              onClick={() => openAdamOrContact(`Panne à ${city.name} : je décris ce qui ne marche plus.`)}
+            >
+              En parler à Adam
+            </button>
+          </div>
         </section>
       </div>
     </PageLayout>

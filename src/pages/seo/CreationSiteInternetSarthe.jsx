@@ -46,7 +46,7 @@ export default function CreationSiteInternetSarthe() {
           </p>
           <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}>
             <a href={`tel:${config.telBrut}`} className="bm bp">📞 {config.telephone}</a>
-            <Link to="/#contact" className="bm bo">Devis gratuit →</Link>
+            <Link to="/#contact" className="bm bp">Décrire mon projet</Link>
           </div>
           <div style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap', marginTop:28 }}>
             {['🌐 Site vitrine professionnel','📍 SEO local Sarthe','📱 Responsive mobile','💰 Tarif accessible'].map((b,i) => (
@@ -89,7 +89,7 @@ export default function CreationSiteInternetSarthe() {
           <p style={{ color:'var(--dim)', marginBottom:28 }}>Devis gratuit — réponse rapide — tarif transparent</p>
           <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}>
             <a href={`tel:${config.telBrut}`} className="bm bp">📞 {config.telephone}</a>
-            <Link to="/#contact" className="bm bo">Demander un devis →</Link>
+            <Link to="/#contact" className="bm bo">Décrire mon projet</Link>
           </div>
         </div>
 

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import {
   SEO_ALL_SERVICE_PAGES,
-  SEO_CITY_PAGES,
   SEO_FOOTER_SECONDARY,
   SEO_PILLAR,
 } from '../data/seoPages.js'
@@ -29,13 +28,10 @@ export default function SeoLocalTeaser() {
             </li>
           ))}
         </ul>
-        <p className="seo-local-teaser__title" style={{ marginTop: 18 }}>Dépannage par ville</p>
-        <ul className="seo-local-teaser__links">
-          <li><Link to="/depannage-informatique-le-mans">Le Mans</Link></li>
-          {SEO_CITY_PAGES.map((c) => (
-            <li key={c.to}><Link to={c.to}>{c.name}</Link></li>
-          ))}
-        </ul>
+        <p className="seo-local-teaser__note">
+          Le Mans, Lombron et toute la Sarthe : la liste des communes est dans la{' '}
+          <Link to="/#zone">zone d’intervention</Link>.
+        </p>
       </div>
     </div>
   )

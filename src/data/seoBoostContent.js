@@ -1,5 +1,5 @@
 import config, { fullName } from '../config.js'
-import { SEO_LOCAL_CITIES, SEO_ALL_SERVICE_PAGES } from './seoPages.js'
+import { SEO_ALL_SERVICE_PAGES } from './seoPages.js'
 
 const tel = config.telephone
 const brand = config.brand
@@ -99,23 +99,73 @@ export const SEO_BOOST = {
   'depannage-sarthe': {
     topic: 'Dépannage informatique Sarthe',
     city: 'Sarthe',
+    stag: 'Guide département',
     paragraphs: [
-      `${brand} assure le dépannage informatique à domicile dans tout le département de la Sarthe. Basé à Lombron, ${prenom} intervient pour PC lent, panne au démarrage, virus, Wi-Fi ou téléphone.`,
-      `Particularités ou petites entreprises : diagnostic clair, devis avant réparation, déplacement rapide. Zone complète : ${SEO_LOCAL_CITIES.join(', ')} et l’ensemble des 352 communes sartoises.`,
+      `Chercher un dépannage informatique en Sarthe, c’est souvent tomber sur des enseignes du Mans… ou sur un indépendant trop loin. ${brand} est basé à Lombron (72450) : ${prenom} se déplace à domicile dans les 352 communes du 72, sans vous faire transporter le PC.`,
+      `PC qui ne démarre plus, portable lent, virus, Wi-Fi qui coupe, téléphone à l’écran fissuré : le diagnostic est gratuit, le devis est annoncé avant toute réparation. Déplacement offert jusqu’à 10 km, au-delà dès 15 €. Délai habituel : 24 à 48h, urgences possibles le soir et le week-end.`,
+      `Contrairement à un dépôt en magasin, l’intervention se fait chez vous : on voit l’usage réel (box, imprimante, sauvegardes, comptes). ${fullName()} explique la panne en français, répare si c’est rentable, et ne pousse pas au remplacement.`,
+      `Particuliers, seniors et TPE : même grille, même garantie Proximité 30 jours sur la panne traitée. Pour Le Mans intra-muros, voir aussi la page dédiée ; ici, l’angle est tout le département — Flèche, Sablé, Connerré, Allonnes, Coulaines compris.`,
+    ],
+    prices: [
+      { label: 'Diagnostic (tél. ou sur place)', price: 'Gratuit' },
+      { label: 'Suppression virus / malware', price: 'dès 25 €' },
+      { label: 'Nettoyage / entretien PC', price: '40 €' },
+      { label: 'Réinstallation Windows', price: '50 €' },
+      { label: 'Déplacement ≤ 10 km', price: 'Offert' },
+    ],
+    cases: [
+      {
+        lieu: 'Le Mans',
+        probleme: 'PC qui ne s’allumait plus',
+        resultat: 'Cause identifiée sur place, données conservées, réparation validée avant action — client persuadé d’avoir tout perdu.',
+      },
+      {
+        lieu: 'Montfort-le-Gesnois',
+        probleme: 'Clavier de portable HS',
+        resultat: 'Changement sur place (~1h30), 59 € tout compris (pièce + main-d’œuvre + déplacement).',
+      },
+      {
+        lieu: 'Lombron & alentours',
+        probleme: 'PC gamer en panne / montage',
+        resultat: 'Diagnostic matériel, reprise propre du câblage, machine remise en route sans jargon.',
+      },
     ],
     steps: [
-      { t: 'Contact', d: 'Appel ou formulaire — réponse rapide.' },
-      { t: 'Intervention', d: 'À domicile sous 24–48h en moyenne.' },
-      { t: 'Réparation', d: 'Devis validé, problème traité, explications.' },
+      { t: 'Appel ou RDV', d: `06 13 89 39 67 ou formulaire — on clarifie la panne en 2 minutes.` },
+      { t: 'Déplacement', d: 'À domicile en Sarthe, souvent sous 24–48h. Diagnostic gratuit.' },
+      { t: 'Devis puis réparation', d: 'Rien n’est lancé sans votre accord. Explications + garantie 30 jours.' },
     ],
     faq: [
       {
-        q: 'Êtes-vous limité à Le Mans ?',
-        r: `Non. ${brand} couvre toute la Sarthe. Le Mans est une zone forte, mais Lombron, Connerré, Montfort, Allonnes et les autres communes sont desservies.`,
+        q: 'Qui fait du dépannage informatique en Sarthe, hors Le Mans ?',
+        r: `${brand} couvre tout le 72 depuis Lombron : Allonnes, Coulaines, Champagné, Connerré, La Flèche, Sablé-sur-Sarthe, et les 352 communes. Ce n’est pas un service « Mans uniquement ».`,
       },
-      ...commonFaqTail,
+      {
+        q: 'Combien coûte un dépannage informatique à domicile en Sarthe ?',
+        r: 'Diagnostic gratuit. Virus dès 25 €, entretien PC 40 €, Windows 50 € (hors pièces). Déplacement offert jusqu’à 10 km, au-delà dès 15 €. Devis avant réparation.',
+      },
+      {
+        q: 'Intervenez-vous le week-end en Sarthe ?',
+        r: `Oui selon créneaux : samedi matin 9h–12h, dimanche 9h–17h. En semaine jusqu’à 22h. Appelez ${prenom} au ${tel} pour une urgence.`,
+      },
+      {
+        q: 'Faut-il déposer l’ordinateur à Lombron ?',
+        r: 'Non, l’intervention à domicile est prioritaire. Un dépôt à Lombron n’est possible que sur rendez-vous, après appel.',
+      },
+      {
+        q: 'Êtes-vous un informaticien indépendant ou une franchise ?',
+        r: `${fullName()} est technicien indépendant (micro-entreprise). Un seul interlocuteur, du premier appel jusqu’à la garantie 30 jours.`,
+      },
+      ...commonFaqTail.slice(3),
     ],
-    related: defaultRelated(['/depannage-informatique-sarthe']),
+    related: [
+      { to: '/depannage-informatique-le-mans', label: 'Dépannage Le Mans' },
+      { to: '/informaticien-domicile-sarthe', label: 'Informaticien à domicile' },
+      { to: '/reparation-ordinateur-le-mans', label: 'Réparation PC & Mac' },
+      { to: '/depannage-pc-portable-sarthe', label: 'PC portable Sarthe' },
+      { to: '/virus-malwares-depannage-le-mans', label: 'Virus & malwares' },
+      { to: '/tarifs', label: 'Tarifs' },
+    ],
     cta: 'Besoin d’un dépannage en Sarthe ?',
   },
 
@@ -123,8 +173,13 @@ export const SEO_BOOST = {
     topic: 'Informaticien à domicile Sarthe',
     city: 'Sarthe',
     paragraphs: [
-      `Cherchez un informaticien à domicile en Sarthe ? ${fullName()} se déplace chez vous pour dépanner, installer, sécuriser ou vous former — sans jargon, au juste prix.`,
-      `Idéal pour seniors, débutants et indépendants qui préfèrent une intervention humaine sur place plutôt qu’un SAV distant impersonnel.`,
+      `Cherchez un informaticien à domicile en Sarthe ? ${fullName()} se déplace chez vous pour dépanner, installer, sécuriser ou vous former — sans jargon, au juste prix. C’est le bon réflexe si « informaticien » tout court ne vous mène qu’à des enseignes du Mans.`,
+      `Idéal pour seniors, débutants et indépendants qui préfèrent une intervention humaine sur place plutôt qu’un SAV distant impersonnel. Diagnostic gratuit, devis avant action, garantie 30 jours.`,
+    ],
+    prices: [
+      { label: 'Diagnostic', price: 'Gratuit' },
+      { label: 'Aide / réglages du quotidien', price: 'selon devis' },
+      { label: 'Entretien PC', price: '40 €' },
     ],
     steps: [
       { t: 'Prise de RDV', d: `Appelez le ${tel} ou écrivez via le formulaire.` },
@@ -132,6 +187,10 @@ export const SEO_BOOST = {
       { t: 'Suivi', d: 'Conseils pour que ça ne se reproduise pas.' },
     ],
     faq: [
+      {
+        q: 'Comment trouver un informaticien en Sarthe ?',
+        r: `${fullName()} (${brand}) se déplace à domicile dans tout le 72. Appelez le ${tel} : diagnostic gratuit, devis avant intervention.`,
+      },
       {
         q: 'Proposez-vous de l’assistance à distance ?',
         r: 'Oui quand c’est adapté. Sinon, intervention à domicile sur Le Mans et toute la Sarthe.',
@@ -389,7 +448,12 @@ export const SEO_BOOST = {
     city: 'Le Mans',
     paragraphs: [
       `${brand} est le dépannage informatique à domicile sur Le Mans et la Sarthe : PC, Mac, téléphone, virus, Wi-Fi, données et sites. Ouvert depuis août 2025, ${fullName()} met 15 ans de passion informatique au service de plus de 100 clients déjà satisfaits.`,
-      `Cette page concentre nos prestations locales. Utilisez les guides liés pour un sujet précis (virus, Wi-Fi, portable…) et contactez-nous pour un RDV — devis transparent, intervention rapide.`,
+      `Cette page concentre nos prestations au Mans. Pour tout le département (hors intra-muros), voir le guide dépannage Sarthe. Utilisez les guides liés pour un sujet précis (virus, Wi-Fi, portable…) et contactez-nous pour un RDV — devis transparent, intervention rapide.`,
+    ],
+    prices: [
+      { label: 'Diagnostic', price: 'Gratuit' },
+      { label: 'Virus / malware', price: 'dès 25 €' },
+      { label: 'Entretien PC', price: '40 €' },
     ],
     steps: [
       { t: 'Appel', d: `Réponse au ${tel}.` },

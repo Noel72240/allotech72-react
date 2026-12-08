@@ -12,7 +12,8 @@ function sourceHref(id) {
 }
 
 function AvisSources({ className = '' }) {
-  const sources = config.avisSources || []
+  const sources = (config.avisSources || []).filter((s) => sourceHref(s.id))
+  if (!sources.length) return null
   return (
     <ul className={`avis-sources ${className}`.trim()} aria-label="Sources des avis">
       {sources.map((s) => {
@@ -87,18 +88,17 @@ export default function Avis() {
           <h2>Avis <span className="c">Clients</span></h2>
           <div className="div-line" />
           <p className="sub avis-sources-lead">
-            Google · AlloVoisin · Facebook · Pages Jaunes
+            Sources reliées quand l’adresse est renseignée
           </p>
           <AvisSources />
         </div>
 
         <div className="rb rev">
-          <div className="rsbig">⭐⭐⭐⭐⭐</div>
-          <div className="rscore">5/5</div>
+          <div className="rscore">{config.avisTotal}+</div>
           <div className="ri">
-            <p style={{ color: '#fff', fontWeight: 600, fontFamily: "'Orbitron',sans-serif", fontSize: '.9rem' }}>Note parfaite</p>
-            <p>{allAvis.length}+ avis · 100% de satisfaction</p>
-            <p className="avis-rb-sources">Sur Google, AlloVoisin, Facebook &amp; Pages Jaunes</p>
+            <p style={{ color: '#fff', fontWeight: 600, fontFamily: "'Orbitron',sans-serif", fontSize: '.9rem' }}>Avis regroupés</p>
+            <p>{allAvis.length} textes publiés sur cette page</p>
+            <p className="avis-rb-sources">Google, AlloVoisin et Facebook quand le lien est renseigné</p>
           </div>
         </div>
 
@@ -110,7 +110,6 @@ export default function Avis() {
                   <div className="avis-av">{a.initiales}</div>
                   <div>
                     <h4>{a.nom}</h4>
-                    <div className="avis-stars">★★★★★</div>
                     <div className="avis-type">{a.type}</div>
                   </div>
                 </div>

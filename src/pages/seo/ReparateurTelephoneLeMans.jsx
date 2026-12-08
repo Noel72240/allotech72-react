@@ -44,14 +44,14 @@ export default function ReparateurTelephoneLeMans() {
             Réparateur <span style={{ color:'var(--g)' }}>Téléphone</span><br />Le Mans & Sarthe
           </h1>
           <p style={{ color:'var(--dim)', fontSize:'1rem', maxWidth:580, margin:'0 auto 32px', lineHeight:1.8 }}>
-            Écran cassé, batterie à plat, téléphone bloqué ? <strong style={{ color:'var(--tx)' }}>{config.brand}</strong> répare votre iPhone ou téléphone Android directement à votre domicile sur Le Mans.
+            Téléphone qui ne charge plus, écran cassé ou batterie qui lâche : <strong style={{ color:'var(--tx)' }}>{config.brand}</strong> intervient à domicile au Mans et en Sarthe, depuis {config.ville}. Devis avant la pièce.
           </p>
           <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}>
             <a href={`tel:${config.telBrut}`} className="bm bp">📞 {config.telephone}</a>
-            <Link to="/#contact" className="bm bo">Devis gratuit →</Link>
+            <Link to="/#contact" className="bm bp">Décrire ma panne</Link>
           </div>
           <div style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap', marginTop:28 }}>
-            {['📱 iPhone & Android','🏠 À votre domicile','⭐ 5/5 Google','⚡ Intervention rapide'].map((b,i) => (
+            {['iPhone et Android','À domicile en Sarthe','Devis avant pièce','Écran 30–60 €'].map((b,i) => (
               <span key={i} style={{ background:'rgba(43,255,154,0.07)', border:'1px solid rgba(43,255,154,0.2)', color:'var(--tx)', padding:'6px 14px', borderRadius:100, fontSize:'.78rem', fontWeight:600 }}>{b}</span>
             ))}
           </div>
@@ -77,7 +77,7 @@ export default function ReparateurTelephoneLeMans() {
         <div style={{ marginBottom:64 }}>
           <div style={{ textAlign:'center', marginBottom:36 }}>
             <div className="stag">Ils nous font confiance</div>
-            <h2><span className="g">5/5</span> — {config.avis.length}+ avis clients</h2>
+            <h2><span className="g">{config.avisTotal}+</span> avis regroupés</h2>
             <div className="div-line" />
           </div>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(280px,1fr))', gap:16 }}>
@@ -85,7 +85,7 @@ export default function ReparateurTelephoneLeMans() {
               <div key={i} className="avis-card">
                 <div className="avis-head">
                   <div className="avis-av">{a.initiales}</div>
-                  <div><h4>{a.nom}</h4><div className="avis-stars">★★★★★</div><div className="avis-type">{a.type}</div></div>
+                  <div><h4>{a.nom}</h4><div className="avis-type">{a.type}</div></div>
                 </div>
                 <p className="avis-txt">"{a.texte}"</p>
               </div>
@@ -98,7 +98,7 @@ export default function ReparateurTelephoneLeMans() {
           <p style={{ color:'var(--dim)', marginBottom:28 }}>Réparation à domicile — toutes marques — tarif transparent</p>
           <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}>
             <a href={`tel:${config.telBrut}`} className="bm bp">📞 {config.telephone}</a>
-            <Link to="/#contact" className="bm bo">Formulaire de contact →</Link>
+            <Link to="/#contact" className="bm bo">Décrire ma panne</Link>
           </div>
         </div>
 
