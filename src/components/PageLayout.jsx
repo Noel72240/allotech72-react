@@ -31,7 +31,7 @@ export default function PageLayout({ children, title, description }) {
   const tariffRows = usePublishedTariffs()
   const routeMeta = seoFor(location.pathname)
   const resolvedTitle = resolvePageTitle(routeMeta?.title || title, config.brand)
-  const ogImage = `${base}/og-image.png`
+  const ogImage = `${base}/og-image.jpg`
   const desc = fillPublishedPrices(routeMeta?.description || description || config.seoDesc, tariffRows)
   const showSeoAside = isSeoHubPath(location.pathname)
   const breadcrumb = {

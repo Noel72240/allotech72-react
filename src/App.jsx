@@ -101,7 +101,7 @@ function SeoHome() {
     telephone:   '+33' + config.telBrut.slice(1),
     email:       `contact@${siteDomainForEmail()}`,
     logo:        config.siteUrl + '/logo-allotech72.png',
-    image:       config.siteUrl + '/og-image.png',
+    image:       config.siteUrl + '/og-image.jpg',
     foundingDate: config.founded || '2025-08',
     priceRange:  '€',
     paymentAccepted: 'Cash, Chèque, Virement',
@@ -210,7 +210,7 @@ function SeoHome() {
     })),
   }
 
-  const ogImage = config.siteUrl + '/og-image.png'
+  const ogImage = config.siteUrl + '/og-image.jpg'
 
   return (
     <Helmet>

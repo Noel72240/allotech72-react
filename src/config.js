@@ -358,7 +358,7 @@ const config = {
   // Ci-dessous : contenu de secours si Supabase n’est pas configuré ou si aucune slide active.
   newsSlides: [
     {
-      image: '/og-image.jpg',
+      image: '/news/accueil.webp',
       kicker: 'Nouveauté',
       title: 'Boutique en ligne',
       text: 'Ajoutez au panier et payez en ligne. Livraison ou retrait près du Mans.',
@@ -366,7 +366,7 @@ const config = {
       link: '/boutique',
     },
     {
-      image: '/og-image.png',
+      image: '/news/accueil.webp',
       kicker: 'Info',
       title: 'Intervention rapide à domicile',
       text: 'Diagnostic clair, devis transparent, déplacement rapide — 7j/7.',

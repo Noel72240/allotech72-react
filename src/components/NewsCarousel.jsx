@@ -101,12 +101,18 @@ export default function NewsCarousel({ title = 'Les nouveautés Allotech72', sli
               {list.map((slide, i) => (
                 <div key={`${slide.image}-${i}`} className={`news-slide${i === index ? ' is-active' : ''}`} aria-hidden={i !== index}>
                   <SlideMedia slide={slide} active={i === index}>
-                    <img
-                      src={slide.image}
-                      alt={slide.title || slide.text || 'Nouveauté Allotech72'}
-                      className="news-img"
-                      loading={i === index ? 'eager' : 'lazy'}
-                    />
+                    {i === index ? (
+                      <img
+                        src={slide.image}
+                        alt={slide.title || slide.text || 'Nouveauté Allotech72'}
+                        className="news-img"
+                        width="960"
+                        height="540"
+                        decoding="async"
+                        fetchPriority="low"
+                        loading="lazy"
+                      />
+                    ) : null}
                   </SlideMedia>
                 </div>
               ))}

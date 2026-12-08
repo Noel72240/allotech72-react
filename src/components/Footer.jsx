@@ -51,7 +51,7 @@ export default function Footer() {
           </div>
 
           <div className="fcol">
-            <h3>Guides locaux</h4>
+            <h3>Guides locaux</h3>
             <ul>
               {shopVisible && (
                 <li><Link to="/boutique">Boutique (neuf &amp; occasion)</Link></li>
@@ -80,7 +80,7 @@ export default function Footer() {
           </div>
 
           <div className="fcol">
-            <h3>Navigation</h4>
+            <h3>Navigation</h3>
             <ul>
               <li><Link to="/references">Références web</Link></li>
               <li><a href="#services">Mes services</a></li>
@@ -114,7 +114,7 @@ export default function Footer() {
           </div>
 
           <div className="fcol">
-            <h3>Légal &amp; Confidentialité</h4>
+            <h3>Légal &amp; Confidentialité</h3>
             <ul>
               <li><a href="#" onClick={e => { e.preventDefault(); openModal('m-legal') }}>Mentions légales</a></li>
               <li><a href="#" onClick={e => { e.preventDefault(); openModal('m-conf') }}>Politique de confidentialité</a></li>
