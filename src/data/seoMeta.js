@@ -192,6 +192,21 @@ export const SEO_META = {
     ogTitle: 'Location matériel informatique — Allotech72',
     crumb: 'Location',
   },
+  '/projets': {
+    title: 'Projets en préparation | Allotech72',
+    description:
+      'AT72-Agent, AT72-Rescue et AT72 Sérénité sont en préparation chez Allotech72. Ces offres ne sont pas encore proposées.',
+    ogTitle: 'Projets en préparation',
+    crumb: 'Projets',
+    robots: 'noindex, follow',
+  },
+  '/depannage-informatique-lombron': {
+    title: 'Dépannage informatique Lombron (72450) | Allotech72',
+    description:
+      'Noël Liebault est basé à Lombron : dépannage PC et téléphone à domicile, dépôt sur rendez-vous au 7 rue de la Rentière. Diagnostic gratuit.',
+    ogTitle: 'Dépannage informatique Lombron',
+    crumb: 'Lombron',
+  },
   '/confidentialite-at72-ultimate': {
     title: 'Confidentialité AT72 ULTIMATE | ALLOTECH72',
     description:
@@ -251,6 +266,7 @@ export const PRERENDER_ROUTES = Object.entries(SEO_META)
     title: meta.title,
     description: meta.description,
     ogTitle: meta.ogTitle || meta.title,
+    robots: meta.robots,
   }))
 
 export function seoFor(path) {

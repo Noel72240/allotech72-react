@@ -37,6 +37,7 @@ function applyRouteMeta(html, route) {
   out = setMeta(out, 'property', 'og:url', url)
   out = setMeta(out, 'name', 'twitter:title', route.ogTitle || route.title)
   out = setMeta(out, 'name', 'twitter:description', route.description)
+  if (route.robots) out = setMeta(out, 'name', 'robots', route.robots)
   out = setMeta(out, 'property', 'og:image', OG_IMAGE)
   out = setMeta(out, 'name', 'twitter:image', OG_IMAGE)
   return out

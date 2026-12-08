@@ -60,6 +60,8 @@ import MaintenanceInformatiqueSarthe from './pages/seo/MaintenanceInformatiqueSa
 import DepannagePcPortableSarthe    from './pages/seo/DepannagePcPortableSarthe.jsx'
 import CreationLogicielSurMesureSarthe from './pages/seo/CreationLogicielSurMesureSarthe.jsx'
 import DepannageVille from './pages/seo/DepannageVille.jsx'
+import DepannageLombron from './pages/seo/DepannageLombron.jsx'
+import Projets from './pages/Projets.jsx'
 import Presse from './pages/Presse.jsx'
 import ConfidentialiteAt72Ultimate from './pages/ConfidentialiteAt72Ultimate.jsx'
 import VenteHub                  from './pages/vente/VenteHub.jsx'
@@ -374,6 +376,8 @@ export default function App() {
         <Route path="/maintenance-informatique-sarthe"   element={<MaintenanceInformatiqueSarthe />} />
         <Route path="/depannage-pc-portable-sarthe"      element={<DepannagePcPortableSarthe />} />
         <Route path="/creation-logiciel-sur-mesure-sarthe" element={<CreationLogicielSurMesureSarthe />} />
+        <Route path="/depannage-informatique-lombron" element={<DepannageLombron />} />
+        <Route path="/projets" element={<Projets />} />
         {SEO_CITY_PAGES.map((c) => (
           <Route key={c.to} path={c.to} element={<DepannageVille />} />
         ))}

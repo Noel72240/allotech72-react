@@ -29,7 +29,9 @@ export default function SeoLocalTeaser() {
           ))}
         </ul>
         <p className="seo-local-teaser__note">
-          Le Mans, Lombron et toute la Sarthe : la liste des communes est dans la{' '}
+          <Link to="/depannage-informatique-lombron">Lombron</Link>,{' '}
+          <Link to="/depannage-informatique-le-mans">Le Mans</Link>
+          {' '}et la{' '}
           <Link to="/#zone">zone d’intervention</Link>.
         </p>
       </div>

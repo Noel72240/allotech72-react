@@ -18,7 +18,7 @@ const points = [
   { ico: '🔄', titre: 'Mises à jour & correctifs', desc: 'Windows, logiciels et pilotes à jour pour limiter pannes et failles de sécurité.' },
   { ico: '💾', titre: 'Sauvegardes', desc: 'Mise en place ou vérification de sauvegardes locales ou cloud de vos fichiers importants.' },
   { ico: '⚡', titre: 'Optimisation PC', desc: 'Nettoyage disque, programmes au démarrage, performance retrouvée sur postes anciens.' },
-  { ico: '🏢', titre: 'TPE & indépendants', desc: 'Parc réduit (1 à 5 postes) : maintenance régulière ou intervention ponctuelle en Sarthe.' },
+  { ico: '🏢', titre: 'TPE & indépendants', desc: 'Petit parc : intervention ponctuelle en Sarthe, sur devis. Pas d’abonnement pour le moment.' },
 ]
 
 export default function MaintenanceInformatiqueSarthe() {
@@ -42,12 +42,13 @@ export default function MaintenanceInformatiqueSarthe() {
             Maintenance <span style={{ color: 'var(--g)' }}>informatique</span><br />en Sarthe
           </h1>
           <p style={{ color: 'var(--dim)', fontSize: '1rem', maxWidth: 600, margin: '0 auto 28px', lineHeight: 1.8 }}>
-            Anticiper les pannes coûte moins cher que les subir. <strong style={{ color: 'var(--tx)' }}>{config.brand}</strong> assure
-            la maintenance de vos ordinateurs en Sarthe : mises à jour, sauvegardes et optimisation.
+            <strong style={{ color: 'var(--tx)' }}>{config.brand}</strong> entretient un ordinateur en Sarthe : mises à jour, sauvegardes et optimisation.
+            C’est une intervention ponctuelle, selon la grille. L’abonnement AT72 Sérénité n’est pas encore proposé.
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href={`tel:${config.telBrut}`} className="bm bp">📞 {config.telephone}</a>
             <Link to="/#contact" className="bm bp">Décrire ma panne</Link>
+            <Link to="/projets" className="bm bo">Projets non commercialisés</Link>
           </div>
         </div>
 

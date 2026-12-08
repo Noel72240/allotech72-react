@@ -58,6 +58,7 @@ export default function Footer() {
               )}
               <li><a href="/qreateur/">Qréateur Pro — logiciel QR</a></li>
               <li><Link to="/location">Location de matériel</Link></li>
+              <li><Link to="/depannage-informatique-lombron">Dépannage Lombron</Link></li>
               <li><Link to="/depannage-informatique-le-mans">Dépannage Le Mans</Link></li>
               <li><Link to="/depannage-informatique-sarthe">Dépannage Sarthe</Link></li>
               <li><Link to="/informaticien-domicile-sarthe">Informaticien à domicile</Link></li>
@@ -90,6 +91,7 @@ export default function Footer() {
               <li><Link to="/galerie">Galerie</Link></li>
               <li><Link to="/outils">Outils gratuits</Link></li>
               <li><Link to="/tarifs">Tarifs</Link></li>
+              <li><Link to="/projets">Projets en préparation</Link></li>
               <li><Link to="/prendre-rdv">Prendre RDV</Link></li>
               <li><Link to="/partenaires">Partenaires</Link></li>
               <li><Link to="/presse">Presse</Link></li>

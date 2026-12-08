@@ -70,7 +70,7 @@ export default function PageLayout({ children, title, description }) {
       <Helmet>
         <title>{resolvedTitle}</title>
         <meta name="description" content={desc} />
-        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <meta name="robots" content={routeMeta?.robots || 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
         <meta name="geo.region" content="FR-72" />
         <meta name="geo.placename" content="Sarthe, Le Mans, Lombron" />
         <link rel="canonical" href={canonical} />

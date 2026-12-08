@@ -50,6 +50,10 @@ export default function Engagements() {
               <h3>{g.titre}</h3>
               <p className="engagements__garantie-resume">{g.resume}</p>
               <p className="engagements__garantie-details">{g.details}</p>
+              <p className="engagements__garantie-details">
+                Cette garantie commerciale de {g.jours} jours s’ajoute aux garanties légales. Elle ne les réduit pas.
+                Une garantie commerciale de 6 mois n’est pas proposée.
+              </p>
               <div className="engagements__garantie-acts">
                 <a href={`tel:${config.telBrut}`} className="bm bp">
                   📞 {config.telephone}

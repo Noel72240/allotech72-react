@@ -124,6 +124,7 @@ export const SEO_PATHS_WITH_SIDEBAR = [
   ...SEO_FOOTER_SECONDARY.map((l) => l.to),
   ...SEO_SIDEBAR_EXTRA.map((l) => l.to),
   ...SEO_CITY_PAGES.map((c) => c.to),
+  '/depannage-informatique-lombron',
 ]
 
 export function isSeoHubPath(pathname) {

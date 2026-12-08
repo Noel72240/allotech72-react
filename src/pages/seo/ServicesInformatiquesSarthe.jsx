@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import PageLayout from '../../components/PageLayout.jsx'
 import SeoBoost from '../../components/seo/SeoBoost.jsx'
 import config, { fullName } from '../../config.js'
-import { SEO_ALL_SERVICE_PAGES, SEO_LOCAL_CITIES } from '../../data/seoPages.js'
+import { SEO_ALL_SERVICE_PAGES } from '../../data/seoPages.js'
 
 const schema = {
   '@context': 'https://schema.org',
@@ -19,7 +19,7 @@ const schema = {
 
 const serviceGroups = [
   {
-    title: 'Tous nos services informatiques en Sarthe',
+    title: 'Services déjà en ligne',
     items: SEO_ALL_SERVICE_PAGES,
   },
 ]
@@ -57,7 +57,7 @@ export default function ServicesInformatiquesSarthe() {
           <div key={group.title} style={{ marginBottom: 56 }}>
             <div style={{ textAlign: 'center', marginBottom: 32 }}>
               <div className="stag">{group.title}</div>
-              <h2>Nos <span className="c">prestations</span></h2>
+              <h2>Ce que je <span className="c">propose</span></h2>
               <div className="div-line" />
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14 }}>
@@ -85,11 +85,19 @@ export default function ServicesInformatiquesSarthe() {
             Zone d&apos;intervention — <span style={{ color: 'var(--c)' }}>Sarthe</span>
           </h2>
           <p style={{ color: 'var(--dim)', fontSize: '.92rem', lineHeight: 1.8, marginBottom: 16 }}>
-            Basé à <strong style={{ color: 'var(--tx)' }}>Lombron</strong> ({config.adresse}, {config.codePostal} {config.ville}),
-            {config.brand} se déplace dans toute la Sarthe, notamment :
+            Je suis basé à <strong style={{ color: 'var(--tx)' }}>Lombron</strong> ({config.adresse}, {config.codePostal} {config.ville})
+            et je me déplace en Sarthe. Les pages locales décrivent un trajet réel, pas une liste de mots-clés.
           </p>
-          <p style={{ color: 'var(--tx)', fontSize: '.88rem', lineHeight: 1.9 }}>
-            {SEO_LOCAL_CITIES.join(', ')} et communes voisines.
+          <p style={{ color: 'var(--tx)', fontSize: '.92rem', lineHeight: 1.9 }}>
+            <Link to="/depannage-informatique-lombron">Lombron</Link>
+            {' · '}
+            <Link to="/depannage-informatique-le-mans">Le Mans</Link>
+            {' · '}
+            <Link to="/depannage-informatique-champagne">Champagné</Link>
+            {' · '}
+            <Link to="/depannage-informatique-allonnes">Allonnes</Link>
+            {' · '}
+            <Link to="/depannage-informatique-coulaines">Coulaines</Link>
           </p>
         </div>
 
