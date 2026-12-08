@@ -14,7 +14,7 @@ export default function Engagements() {
         <div className="rev" style={{ textAlign: 'center', marginBottom: 48 }}>
           <div className="stag">Engagements</div>
           <h2>
-            Ce qui nous <span className="c">différencie</span>
+            Ce qui <span className="c">distingue</span> Allotech72
           </h2>
           <div className="div-line" />
         </div>

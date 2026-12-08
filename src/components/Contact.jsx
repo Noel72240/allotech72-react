@@ -59,9 +59,11 @@ export default function Contact({
             <div className="cbl">
               <div className="cico">⏰</div>
               <div>
-                <h4>Disponibilité</h4>
+                <h4>Pour me joindre</h4>
                 <p>{config.horaires}</p>
-                <p style={{ fontSize: '.78rem', color: 'var(--dim)', marginTop: 3 }}>{config.delai}</p>
+                <p style={{ fontSize: '.78rem', color: 'var(--dim)', marginTop: 3 }}>
+                  {config.delai}. Le créneau d’intervention est confirmé au rappel.
+                </p>
               </div>
             </div>
             {config.portalRegister && (

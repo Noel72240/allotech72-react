@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import config from '../config.js'
+import ReviewPlatforms from './ReviewPlatforms.jsx'
 
 const PRICE_LABELS = [
   'Diagnostic (tél. ou sur place)',
@@ -29,18 +30,17 @@ export default function TrustBand() {
   const sources = (config.avisSources || [])
     .map((s) => sourceLabel(s.id))
     .filter(Boolean)
-  const showRating = Boolean(config.googleRating)
-
   return (
     <section id="confiance" className="trust-band" aria-labelledby="confiance-title">
       <div className="container">
         <div className="trust-band__head">
-          <div className="stag">Avant de nous écrire</div>
+          <div className="stag">Avant de m’écrire</div>
           <h2 id="confiance-title">
             Avis, devis et <span className="c">garantie</span>
           </h2>
           <p>
-            {config.prenom} intervient à domicile depuis {config.ville}. {config.delai}. {config.horaires}.
+            {config.prenom} intervient à domicile depuis {config.ville}. {config.delai}.
+            Pour me joindre : {config.horaires}. Le créneau d’intervention est confirmé au rappel.
           </p>
         </div>
 
@@ -93,21 +93,19 @@ export default function TrustBand() {
                   </li>
                 ))}
               </ul>
-              <Link to="/tarifs">Toute la grille</Link>
+              <Link to="/tarifs">Estimer ou voir la grille</Link>
             </article>
           )}
         </div>
 
         {reviews.length > 0 && (
           <div className="trust-reviews">
+            <ReviewPlatforms />
             <div className="trust-reviews__head">
               <h3>Avis publiés sur le site</h3>
               <p>
-                {config.avisTotal}+ avis regroupés
-                {sources.length > 0 ? ` — ${sources.join(', ')}` : ''}.
-                {showRating
-                  ? ` Note Google : ${config.googleRating}${config.googleRatingCount ? ` (${config.googleRatingCount} avis)` : ''}.`
-                  : ''}
+                Ces textes sont affichés ici. Ils ne sont pas des extraits Google.
+                {sources.length > 0 ? ` Autres sources reliées : ${sources.join(', ')}.` : ''}
               </p>
             </div>
             <div className="trust-reviews__grid">

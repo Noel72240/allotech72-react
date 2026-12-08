@@ -76,7 +76,7 @@ export function buildContextualSuggestedActions(
   if (wantsContact || (hasTechnicalIssue && hasDiagnosticSignal && diagnostic.overallConfidence >= 0.4)) {
     actions.push({
       type: 'phone',
-      label: 'Appeler Allotech72',
+      label: 'Appeler Noël',
       value: `tel:${phoneRaw}`,
     })
   }

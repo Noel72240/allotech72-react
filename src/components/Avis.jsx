@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase.js'
 import config from '../config.js'
+import ReviewPlatforms from './ReviewPlatforms.jsx'
 
 function sourceHref(id) {
   if (id === 'google') return config.google || null
@@ -91,14 +92,14 @@ export default function Avis() {
             Sources reliées quand l’adresse est renseignée
           </p>
           <AvisSources />
+          <ReviewPlatforms />
         </div>
 
         <div className="rb rev">
-          <div className="rscore">{config.avisTotal}+</div>
+          <div className="rscore">{allAvis.length}</div>
           <div className="ri">
-            <p style={{ color: '#fff', fontWeight: 600, fontFamily: "'Orbitron',sans-serif", fontSize: '.9rem' }}>Avis regroupés</p>
-            <p>{allAvis.length} textes publiés sur cette page</p>
-            <p className="avis-rb-sources">Google, AlloVoisin et Facebook quand le lien est renseigné</p>
+            <p style={{ color: '#fff', fontWeight: 600, fontFamily: "'Orbitron',sans-serif", fontSize: '.9rem' }}>Textes sur cette page</p>
+            <p>Ce ne sont pas les avis Google. Les notes des plateformes sont au-dessus.</p>
           </div>
         </div>
 

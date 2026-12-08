@@ -48,7 +48,7 @@ export default function SeoBoost({ pageKey, showAvis = true }) {
   const proofs = [
     '15 ans de passion',
     `${config.clientsSatisfaits || 100}+ clients`,
-    `${config.avisTotal || 52}+ avis`,
+    config.googleRatingCount ? `${config.googleRatingCount} avis Google` : `${config.avis.length} avis sur le site`,
     'Diagnostic gratuit',
     config.garantie ? `Garantie ${config.garantie.jours}j` : '24–48h',
   ]

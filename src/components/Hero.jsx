@@ -218,6 +218,9 @@ export default function Hero() {
               Un PC qui ralentit, un téléphone qui ne charge plus, un virus ou un Wi-Fi qui coupe :
               {' '}{fullName()} répare ça à domicile.
             </p>
+            <p className="hero-direct">
+              Chez ALLOTECH72, vous parlez directement à votre technicien.
+            </p>
 
             <div className="hacts">
               <Link to="/#contact" className="bm bp">

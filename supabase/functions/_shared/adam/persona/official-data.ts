@@ -1,4 +1,6 @@
-/** Source métier canonique unique — horaires, tarifs, déplacements (version validée) */
+/** Adaptateur Adam — les faits viennent de official-business.js (même fichier que le site). */
+
+import { OFFICIAL } from '../official-business.js'
 
 export const OFFICIAL_SOURCE = 'official_validated' as const
 export const OFFICIAL_PRICING_VERSION = '2025-07-15'
@@ -21,15 +23,25 @@ export interface OfficialPriceItem {
   keywords?: string[]
 }
 
-export const OFFICIAL_HOURS_SCHEDULE: OfficialDayHours[] = [
-  { day: 'Dimanche', open: '09:00', close: '17:00' },
-  { day: 'Lundi', open: '08:00', close: '22:00' },
-  { day: 'Mardi', open: '08:00', close: '22:00' },
-  { day: 'Mercredi', open: '08:00', close: '22:00' },
-  { day: 'Jeudi', open: '08:00', close: '22:00' },
-  { day: 'Vendredi', open: '08:00', close: '22:00' },
-  { day: 'Samedi', open: '09:00', close: '12:00' },
-]
+const PRICE_KEYWORDS: Record<string, string[]> = {
+  diagnostic: ['diagnostic', 'devis'],
+  'nettoyage-pc': ['nettoyage', 'entretien', 'nettoyer'],
+  'reinstall-windows': ['réinstallation', 'reinstallation', 'windows', 'formatage'],
+  'virus-malware': ['virus', 'malware', 'nettoyage virus'],
+  bios: ['bios', 'pilote', 'pilotes', 'driver'],
+  'install-logiciels': ['logiciel', 'installation logiciel'],
+  ram: ['ram', 'mémoire'],
+  'ssd-labor': ['ssd', 'disque'],
+  'montage-pc': ['montage pc', 'assembler pc'],
+  'config-tablette': ['tablette', 'whatsapp', 'configuration'],
+  'clavier-portable': ['clavier'],
+  'ecran-telephone': ['écran téléphone', 'ecran telephone', 'écran cassé'],
+  'batterie-telephone': ['batterie téléphone', 'batterie telephone'],
+  'vitre-arriere': ['vitre arrière', 'vitre arriere'],
+  'connecteur-charge': ['connecteur', 'charge', 'port de charge'],
+}
+
+export const OFFICIAL_HOURS_SCHEDULE: OfficialDayHours[] = OFFICIAL.dayHours
 
 export const OFFICIAL_PRICING_RULES: string[] = [
   'Tous les tarifs sont hors pièces.',
@@ -41,30 +53,31 @@ export const OFFICIAL_PRICING_RULES: string[] = [
   'Pour écran, batterie, connecteur ou réparation dépendant du modèle : demander marque et modèle avant de préciser le tarif.',
   'Pour les prestations « à partir de » ou en fourchette : préciser que le montant exact dépend de la difficulté et du modèle.',
   'Prestation absente de la grille : proposer un devis gratuit sans inventer de prix.',
+  'Les horaires publiés servent à joindre Noël. Ne pas les présenter comme une garantie d’intervention à toute heure.',
+  'Ne pas promettre une pièce d’origine, Service Pack ou compatible : le type de pièce est précisé dans le devis, s’il est disponible.',
 ]
 
-export const OFFICIAL_PRICING_ITEMS: OfficialPriceItem[] = [
-  { id: 'diagnostic', label: 'Diagnostic', price: 'gratuit', official: true, keywords: ['diagnostic', 'devis'] },
-  { id: 'nettoyage-pc', label: 'Nettoyage / entretien complet PC', price: '40 €', official: true, keywords: ['nettoyage', 'entretien', 'nettoyer'] },
-  { id: 'reinstall-windows', label: 'Réinstallation Windows', price: '50 €', official: true, keywords: ['réinstallation', 'reinstallation', 'windows', 'formatage'] },
-  { id: 'virus-malware', label: 'Suppression virus / malware', price: 'à partir de 25 €', official: true, isFromPrice: true, keywords: ['virus', 'malware', 'nettoyage virus'] },
-  { id: 'bios-drivers', label: 'Mise à jour BIOS / pilotes', price: '25 €', official: true, keywords: ['bios', 'pilote', 'pilotes', 'driver'] },
-  { id: 'install-logiciels', label: 'Installation de logiciels (jusqu\'à 5 logiciels)', price: '15 €', official: true, keywords: ['logiciel', 'installation logiciel'] },
-  { id: 'ram', label: 'Ajout ou remplacement de RAM', price: '15 €', official: true, keywords: ['ram', 'mémoire'] },
-  { id: 'ssd-labor', label: 'Installation d\'un SSD (main-d\'œuvre uniquement)', price: '30 €', official: true, keywords: ['ssd', 'disque'] },
-  { id: 'montage-pc', label: 'Montage PC complet', price: 'de 50 € à 100 €', official: true, isRange: true, keywords: ['montage pc', 'assembler pc'] },
-  { id: 'config-tablette', label: 'Configuration tablette / WhatsApp', price: '15 €', official: true, keywords: ['tablette', 'whatsapp', 'configuration'] },
-  { id: 'clavier-portable', label: 'Remplacement clavier PC portable', price: '30 €', official: true, keywords: ['clavier'] },
-  { id: 'ecran-telephone', label: 'Remplacement écran téléphone', price: 'de 30 € à 60 €', official: true, isRange: true, requiresModel: true, keywords: ['écran téléphone', 'ecran telephone', 'écran cassé'] },
-  { id: 'batterie-telephone', label: 'Remplacement batterie téléphone', price: '40 €', official: true, requiresModel: true, keywords: ['batterie téléphone', 'batterie telephone'] },
-  { id: 'vitre-arriere', label: 'Remplacement vitre arrière téléphone', price: '30 €', official: true, requiresModel: true, keywords: ['vitre arrière', 'vitre arriere'] },
-  { id: 'connecteur-charge', label: 'Remplacement connecteur de charge', price: 'à partir de 20 €', official: true, isFromPrice: true, requiresModel: true, keywords: ['connecteur', 'charge', 'port de charge'] },
-]
+function priceFlags(price: string) {
+  return {
+    isFromPrice: /^dès |^à partir/i.test(price),
+    isRange: price.includes('–') || price.includes('-'),
+  }
+}
+
+export const OFFICIAL_PRICING_ITEMS: OfficialPriceItem[] = OFFICIAL.prices.map((item) => ({
+  id: item.id,
+  label: item.label,
+  price: item.price,
+  official: true as const,
+  requiresModel: Boolean(item.requiresModel),
+  keywords: PRICE_KEYWORDS[item.id],
+  ...priceFlags(item.price),
+}))
 
 export const OFFICIAL_TRAVEL = {
-  freeWithinKm: 10,
-  beyondFromPrice: '15 €',
-  note: 'Jusqu\'à 10 km : gratuit. Au-delà de 10 km : à partir de 15 €, selon la distance.',
+  freeWithinKm: OFFICIAL.travel.freeWithinKm,
+  beyondFromPrice: OFFICIAL.travel.beyondFromPrice,
+  note: OFFICIAL.travel.summary,
   keywords: ['déplacement', 'deplacement', 'km', 'kilomètre', 'kilometre'],
 }
 
@@ -112,8 +125,10 @@ export function buildOfficialKnowledgeDocuments(): Array<{
   const pricingContent = buildOfficialPricingBlock()
   const hoursContent = [
     OFFICIAL_MARKER,
-    'Horaires d\'ouverture Allotech72 :',
+    'Horaires pour joindre Noël (pas un standard, pas une promesse d’intervention immédiate) :',
     formatOfficialHoursDetailed(),
+    OFFICIAL.contactHoursMeaning,
+    'Délai habituel une fois le créneau confirmé : ' + OFFICIAL.interventionDelay + '.',
   ].join('\n')
 
   const zoneContent = [

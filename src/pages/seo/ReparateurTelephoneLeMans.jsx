@@ -14,12 +14,11 @@ const schema = {
 }
 
 const reparations = [
-  { ico:'📱', titre:'Écran cassé ou fissuré', desc:'Remplacement écran iPhone, Samsung, Huawei et toutes marques Android. Résultat comme neuf.' },
-  { ico:'🔋', titre:'Batterie défaillante', desc:'Remplacement batterie sur smartphone et tablette. Retrouvez une autonomie optimale.' },
-  { ico:'💧', titre:'Dégât des eaux', desc:'Nettoyage et séchage professionnel après contact avec l\'eau. Récupération possible dans de nombreux cas.' },
-  { ico:'🔌', titre:'Problème de charge', desc:'Remplacement connecteur de charge, nettoyage port USB-C ou Lightning.' },
-  { ico:'📷', titre:'Caméra défaillante', desc:'Remplacement module caméra avant ou arrière sur iPhone et Android.' },
-  { ico:'🔒', titre:'Téléphone bloqué', desc:'Déblocage logiciel, réinitialisation, récupération données avant formatage.' },
+  { ico:'📱', titre:'Remplacement d’écran', desc:'Main-d’œuvre 30–60 € selon la marque et le modèle. La pièce est en plus, et seulement si le devis la prévoit.' },
+  { ico:'🔋', titre:'Remplacement de batterie', desc:'Main-d’œuvre 40 €, selon marque et modèle. La pièce est annoncée dans le devis.' },
+  { ico:'🪟', titre:'Vitre arrière', desc:'Main-d’œuvre 30 €, selon marque et modèle. Je ne promets pas une pièce d’origine si elle n’est pas disponible.' },
+  { ico:'🔌', titre:'Connecteur de charge', desc:'Main-d’œuvre dès 20 €, selon marque et modèle. Le type de pièce (origine, équivalent ou compatible) est précisé dans le devis, quand il est connu.' },
+  { ico:'🔍', titre:'Diagnostic et autres pannes', desc:'Le diagnostic est gratuit. Caméra, contact avec l’eau ou panne non listée : devis personnalisé, sans tarif inventé.' },
 ]
 
 export default function ReparateurTelephoneLeMans() {
@@ -59,7 +58,7 @@ export default function ReparateurTelephoneLeMans() {
 
         <div style={{ marginBottom:64 }}>
           <div style={{ textAlign:'center', marginBottom:40 }}>
-            <div className="stag">Nos réparations</div>
+            <div className="stag">Réparations téléphone</div>
             <h2>Réparations <span className="g">smartphone</span> à domicile</h2>
             <div className="div-line" />
           </div>
@@ -72,12 +71,15 @@ export default function ReparateurTelephoneLeMans() {
               </div>
             ))}
           </div>
+          <p style={{ color:'var(--dim)', fontSize:'.9rem', lineHeight:1.7, maxWidth:720, margin:'22px auto 0', textAlign:'center' }}>
+            Pièce d’origine, Service Pack ou compatible : je ne le promets pas d’avance. Le devis indique le type de pièce réellement disponible pour votre modèle. Si une pièce d’origine n’est pas en stock, je le dis avant de lancer la réparation.
+          </p>
         </div>
 
         <div style={{ marginBottom:64 }}>
           <div style={{ textAlign:'center', marginBottom:36 }}>
-            <div className="stag">Ils nous font confiance</div>
-            <h2><span className="g">{config.avisTotal}+</span> avis regroupés</h2>
+            <div className="stag">Avis publiés sur le site</div>
+            <h2>Retours <span className="g">clients</span></h2>
             <div className="div-line" />
           </div>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(280px,1fr))', gap:16 }}>

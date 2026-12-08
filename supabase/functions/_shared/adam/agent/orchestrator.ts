@@ -12,7 +12,7 @@ import { runAgentLoop } from './loop.ts'
 import { buildToolRegistry } from '../tools/runner.ts'
 import { toLLMDefinitions } from '../tools/registry.ts'
 import { getReplyMaxTokens, buildContextualSuggestedActions } from './reply-policy.ts'
-import { stripMarkdown } from '../utils/format-reply.ts'
+import { enforceSingleQuestion, stripMarkdown } from '../utils/format-reply.ts'
 import { detectQueryIntents } from './query-intent.ts'
 import { filterKnowledgeForIntent } from '../knowledge/guard.ts'
 import { applyUserReplyToDiagnosticState } from '../diagnostic/conversation-memory.ts'
@@ -151,7 +151,7 @@ export async function runAgent(input: AgentRunInput): Promise<AgentRunOutput> {
     { maxTokens },
   )
 
-  const reply = stripMarkdown(loopResult.content)
+  const reply = enforceSingleQuestion(stripMarkdown(loopResult.content))
 
   const suggestedActions = buildContextualSuggestedActions(
     persona.business.phoneRaw,

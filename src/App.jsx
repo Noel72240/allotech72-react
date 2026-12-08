@@ -9,6 +9,7 @@ import Background   from './components/Background.jsx'
 import Cursor       from './components/Cursor.jsx'
 import Nav          from './components/Nav.jsx'
 import Hero         from './components/Hero.jsx'
+import DirectLine   from './components/DirectLine.jsx'
 import TrustBand    from './components/TrustBand.jsx'
 import NewsCarousel from './components/NewsCarousel.jsx'
 import Services     from './components/Services.jsx'
@@ -296,6 +297,7 @@ function Home() {
       <Nav />
       <main>
         <Hero />
+        <DirectLine />
         <TrustBand />
         <PortalTeaser />
         <ProblemMatch />

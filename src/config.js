@@ -4,6 +4,41 @@
 // ╚══════════════════════════════════════════════════════════╝
 
 import COMMUNES_SARTHE from './data/communes-sarthe.js'
+import { OFFICIAL } from '../supabase/functions/_shared/adam/official-business.js'
+
+const TARIFF_LINKS = {
+  'virus-malware': '/virus-malwares-depannage-le-mans',
+  'nettoyage-pc': '/maintenance-informatique-sarthe',
+  'reinstall-windows': '/installation-windows-sarthe',
+  'ssd-labor': '/reparation-ordinateur-le-mans',
+  'clavier-portable': '/depannage-pc-portable-sarthe',
+  'montage-pc': '/reparation-ordinateur-le-mans',
+  'ecran-telephone': '/reparateur-telephone-le-mans',
+  'batterie-telephone': '/reparateur-telephone-le-mans',
+}
+
+function officialTarifs() {
+  const travel = [
+    { label: 'Diagnostic (tél. ou sur place)', price: 'Gratuit' },
+    { label: `Déplacement jusqu’à ${OFFICIAL.travel.freeWithinKm} km`, price: 'Offert' },
+    {
+      label: `Déplacement au-delà de ${OFFICIAL.travel.freeWithinKm} km`,
+      price: `dès ${OFFICIAL.travel.beyondFromPrice}`,
+      note: 'Selon distance',
+    },
+  ]
+  const labor = OFFICIAL.prices
+    .filter((row) => row.id !== 'diagnostic')
+    .map((row) => ({
+      id: row.id,
+      label: row.label,
+      price: row.price,
+      ...(row.note ? { note: row.note } : {}),
+      ...(row.requiresModel ? { requiresModel: true } : {}),
+      ...(TARIFF_LINKS[row.id] ? { to: TARIFF_LINKS[row.id] } : {}),
+    }))
+  return [...travel, ...labor]
+}
 
 const config = {
 
@@ -73,20 +108,21 @@ const config = {
   ],
 
   // ── HORAIRES (source Adam / grille officielle) ────────────
-  horaires:    'Lun–Ven 8h–22h · Sam 9h–12h · Dim 9h–17h',
-  delai:       'Souvent sous 24–48h',
-  openingHours: [
-    { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '22:00' },
-    { days: ['Saturday'], opens: '09:00', closes: '12:00' },
-    { days: ['Sunday'], opens: '09:00', closes: '17:00' },
-  ],
+  horaires:    OFFICIAL.contactHoursSummary,
+  horairesPrecision: OFFICIAL.contactHoursMeaning,
+  delai:       OFFICIAL.interventionDelay,
+  openingHours: OFFICIAL.openingHours,
   // Crédit d’impôt SAP : n’activer QUE après déclaration URSSAF / NOVA
   sap: { enabled: false, label: 'Crédit d’impôt 50 %' },
 
   // Note Google chiffrée — laisser vide tant qu’elle n’est pas relevée sur la fiche.
   // Ex. googleRating: '4,8', googleRatingCount: '37'
-  googleRating: '',
-  googleRatingCount: '',
+  googleRating: OFFICIAL.reviews.google.rating,
+  googleRatingCount: String(OFFICIAL.reviews.google.count),
+  googleRatingNote: OFFICIAL.reviews.google.checkedVia,
+  allovoisinRating: OFFICIAL.reviews.allovoisin.rating,
+  allovoisinCount: String(OFFICIAL.reviews.allovoisin.count),
+  allovoisinNote: OFFICIAL.reviews.allovoisin.checkedVia,
 
   // ── STATS HERO ────────────────────────────────────────────
   // avisTotal = total regroupé (Google + AlloVoisin + Facebook + Pages Jaunes + site)
@@ -95,7 +131,7 @@ const config = {
   stats: [
     { num: 15, suffix: '', label: 'Ans de passion' },
     { num: 100, suffix: '+', label: 'Clients satisfaits' },
-    { num: 52, suffix: '+', label: 'Avis regroupés' },
+    { num: OFFICIAL.reviews.google.count, suffix: '', label: 'Avis Google' },
   ],
 
   // ── PREUVES CONVERSION (bandeau hero — n’efface pas les stats) ─
@@ -118,7 +154,7 @@ const config = {
     details: 'Hors panne différente, hors casse accidentelle, hors pièces sous garantie constructeur. Devis toujours validé avant réparation.',
   },
   parcours: [
-    { n: '1', titre: 'Vous appelez ou réservez', desc: 'On clarifie le souci en quelques minutes. Devis ou créneau rapidement.' },
+    { n: '1', titre: 'Vous appelez ou réservez', desc: 'Je clarifie le souci en quelques minutes. Devis ou créneau ensuite.' },
     { n: '2', titre: 'Je viens chez vous', desc: 'Diagnostic sur place à domicile en Sarthe — 352 communes.' },
     { n: '3', titre: 'C’est réglé & expliqué', desc: 'Réparation validée, conseils pour éviter que ça se reproduise.' },
   ],
@@ -151,26 +187,8 @@ const config = {
   ],
 
   // Grille officielle (hors pièces) — alignée sur la knowledge Adam
-  tarifsNote: 'Main-d’œuvre hors pièces. Diagnostic gratuit. Devis avant toute réparation. Déplacement offert jusqu’à 10 km, au-delà dès 15 € selon la distance.',
-  tarifs: [
-    { label: 'Diagnostic (tél. ou sur place)', price: 'Gratuit' },
-    { label: 'Déplacement jusqu’à 10 km', price: 'Offert' },
-    { label: 'Déplacement au-delà de 10 km', price: 'dès 15 €', note: 'Selon distance' },
-    { label: 'Suppression virus / malware', price: 'dès 25 €', to: '/virus-malwares-depannage-le-mans' },
-    { label: 'Nettoyage / entretien PC', price: '40 €', to: '/maintenance-informatique-sarthe' },
-    { label: 'Réinstallation Windows', price: '50 €', to: '/installation-windows-sarthe' },
-    { label: 'Mise à jour BIOS / pilotes', price: '25 €' },
-    { label: 'Installation de logiciels (jusqu’à 5)', price: '15 €' },
-    { label: 'Ajout / remplacement RAM', price: '15 €' },
-    { label: 'Installation SSD (main-d’œuvre)', price: '30 €', to: '/reparation-ordinateur-le-mans' },
-    { label: 'Remplacement clavier PC portable', price: '30 €', to: '/depannage-pc-portable-sarthe' },
-    { label: 'Montage PC complet', price: '50–100 €', to: '/reparation-ordinateur-le-mans' },
-    { label: 'Écran téléphone', price: '30–60 €', note: 'Selon marque / modèle', to: '/reparateur-telephone-le-mans' },
-    { label: 'Batterie téléphone', price: '40 €', note: 'Selon marque / modèle', to: '/reparateur-telephone-le-mans' },
-    { label: 'Vitre arrière téléphone', price: '30 €', note: 'Selon marque / modèle' },
-    { label: 'Connecteur de charge', price: 'dès 20 €', note: 'Selon marque / modèle' },
-    { label: 'Config. tablette / WhatsApp', price: '15 €' },
-  ],
+  tarifsNote: `${OFFICIAL.laborNote} ${OFFICIAL.travel.summary}`,
+  tarifs: officialTarifs(),
 
   faq: [
     {
@@ -187,7 +205,7 @@ const config = {
     },
     {
       q: 'Sous combien de temps intervenez-vous ?',
-      r: 'En général sous 24 à 48 h. Horaires : lun–ven 8h–22h, sam 9h–12h, dim 9h–17h. Pour une urgence, appelez le 06 13 89 39 67.',
+      r: 'Le créneau d’intervention est confirmé au rappel, souvent sous 24 à 48 h. Les horaires (lun–ven 8h–22h, sam 9h–12h, dim 9h–17h) servent à me joindre directement. Pour une urgence, appelez le 06 13 89 39 67.',
     },
     {
       q: 'Quelle garantie sur les réparations ?',

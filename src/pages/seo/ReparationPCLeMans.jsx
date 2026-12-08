@@ -77,7 +77,7 @@ export default function ReparationPCLeMans() {
         <div style={{ marginBottom:64 }}>
           <div style={{ textAlign:'center', marginBottom:36 }}>
             <div className="stag">Avis clients</div>
-            <h2><span className="c">{config.avisTotal}+</span> avis regroupés</h2>
+            <h2>Retours <span className="c">clients</span></h2>
             <div className="div-line" />
           </div>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(280px,1fr))', gap:16 }}>

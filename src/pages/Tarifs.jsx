@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import PageLayout from '../components/PageLayout.jsx'
+import QuoteSimulator from '../components/QuoteSimulator.jsx'
 import config, { fullName } from '../config.js'
 
 export default function Tarifs() {
@@ -19,6 +20,8 @@ export default function Tarifs() {
           <div className="div-line" />
           <p className="sub">{config.tarifsNote}</p>
         </div>
+
+        <QuoteSimulator />
 
         <div className="tarifs-table wrap">
           <table>

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import PageLayout from '../components/PageLayout.jsx'
 import { AvisSources } from '../components/Avis.jsx'
+import ReviewPlatforms from '../components/ReviewPlatforms.jsx'
 import { supabase } from '../lib/supabase.js'
 import config from '../config.js'
 
@@ -20,7 +21,7 @@ export default function AvisPage() {
   return (
     <PageLayout
       title="Avis clients | Allotech72"
-      description={`${config.avisTotal}+ avis regroupés pour ${config.brand} : dépannage PC et téléphone à domicile au Mans et en Sarthe.`}
+      description={`Avis Google et textes publiés sur le site ${config.brand} : dépannage PC et téléphone à domicile au Mans et en Sarthe.`}
     >
       <div className="container" style={{ paddingBottom: 80 }}>
 
@@ -32,14 +33,14 @@ export default function AvisPage() {
             Sources reliées quand l’adresse est renseignée
           </p>
           <AvisSources />
+          <ReviewPlatforms />
         </div>
 
         <div className="rb" style={{ marginBottom: 56 }}>
-          <div className="rscore">{config.avisTotal}+</div>
+          <div className="rscore">{allAvis.length}</div>
           <div className="ri">
-            <p style={{ color:'#fff', fontWeight:700, fontFamily:"'Orbitron',sans-serif", fontSize:'1rem' }}>Avis regroupés</p>
-            <p style={{ color:'var(--dim)', fontSize:'.88rem', marginTop:4 }}>{allAvis.length} textes publiés ici</p>
-            <p className="avis-rb-sources">Google, AlloVoisin et Facebook quand le lien est renseigné</p>
+            <p style={{ color:'#fff', fontWeight:700, fontFamily:"'Orbitron',sans-serif", fontSize:'1rem' }}>Textes sur cette page</p>
+            <p style={{ color:'var(--dim)', fontSize:'.88rem', marginTop:4 }}>Ces textes ne sont pas des avis Google.</p>
           </div>
         </div>
 
