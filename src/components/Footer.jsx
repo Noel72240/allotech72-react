@@ -3,11 +3,7 @@ import { useCookies } from '../hooks/useCookies.jsx'
 import config, { fullName } from '../config.js'
 import { SEO_FOOTER_SECONDARY, SEO_PILLAR } from '../data/seoPages.js'
 import { useShopVisible } from '../hooks/useShopCatalog.jsx'
-
-const openModal = (id) => {
-  document.getElementById(id)?.classList.add('open')
-  document.body.style.overflow = 'hidden'
-}
+import { openModal } from './Modals.jsx'
 
 export default function Footer() {
   const { reset } = useCookies()

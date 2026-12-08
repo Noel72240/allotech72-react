@@ -7,9 +7,22 @@ import { useCookies } from '../hooks/useCookies.jsx'
 import { ANALYTICS_ENABLED } from '../lib/analytics.js'
 import config, { siteDomainForEmail, fullName } from '../config.js'
 
-const closeModal = (id) => {
+let returnFocus = null
+
+export function openModal(id) {
+  const modal = document.getElementById(id)
+  if (!modal) return
+  returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  modal.classList.add('open')
+  document.body.style.overflow = 'hidden'
+  modal.querySelector('button')?.focus()
+}
+
+export function closeModal(id) {
   document.getElementById(id)?.classList.remove('open')
   document.body.style.overflow = ''
+  returnFocus?.focus()
+  returnFocus = null
 }
 
 export default function Modals() {
@@ -349,7 +362,7 @@ Date : [date]`}</pre>
           <h3>7. Données personnelles</h3>
           <p>
             Les données collectées lors de la commande sont traitées conformément à notre{' '}
-            <a href="#" onClick={e => { e.preventDefault(); closeModal('m-cgv'); document.getElementById('m-conf')?.classList.add('open') }}>
+            <a href="#" onClick={e => { e.preventDefault(); closeModal('m-cgv'); openModal('m-conf') }}>
               politique de confidentialité
             </a>.
           </p>
