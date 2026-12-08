@@ -13,11 +13,11 @@ export function getReplyMaxTokens(
   diagnostic: DiagnosticOutput,
   message: string,
 ): number {
-  if (priorAssistantMessages === 0) return 280
-  if (diagnostic.nextQuestions.length > 0) return 320
-  if (message.trim().length < 40) return 350
-  if (diagnostic.escalationLevel === 'urgent' || diagnostic.overallConfidence >= 0.6) return 550
-  return 500
+  if (priorAssistantMessages === 0) return 1000
+  if (diagnostic.nextQuestions.length > 0) return 1000
+  if (message.trim().length < 40) return 1000
+  if (diagnostic.escalationLevel === 'urgent' || diagnostic.overallConfidence >= 0.6) return 1200
+  return 1000
 }
 
 const GREETING_RE = /^(salut|bonjour|bonsoir|hello|hi|coucou|hey|bonne journ[eé]e|bonne soir[eé]e)[!.?\s]*$/i

@@ -28,12 +28,13 @@ export async function runAgentLoop(
   const maxIter = getMaxToolIterations()
   const maxTokens = options?.maxTokens ?? 500
 
+  let budget = maxTokens
   for (let i = 0; i < maxIter; i++) {
     const result = await llm.complete({
       messages,
       tools: toolDefinitions.length ? toolDefinitions : undefined,
       temperature: 0.4,
-      maxTokens,
+      maxTokens: budget,
     })
 
     if (result.usage) {
@@ -48,8 +49,14 @@ export async function runAgentLoop(
     }
 
     if (result.toolCalls.length === 0) {
+      const spent = result.usage?.completionTokens || 0
+      const exhausted = result.finishReason === 'length' || spent >= budget - 1
+      if (!result.content && exhausted && budget < 2200) {
+        budget = 2200
+        continue
+      }
       return {
-        content: result.content || 'Je suis désolé, je n\'ai pas pu formuler une réponse. Pouvez-vous reformuler ?',
+        content: result.content || '',
         toolCallsExecuted,
         usage: totalUsage.totalTokens ? totalUsage : undefined,
       }

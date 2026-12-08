@@ -12,6 +12,7 @@ import { runAgentLoop } from './loop.ts'
 import { buildToolRegistry } from '../tools/runner.ts'
 import { toLLMDefinitions } from '../tools/registry.ts'
 import { getReplyMaxTokens, buildContextualSuggestedActions } from './reply-policy.ts'
+import { buildDeterministicReply, outOfScopeReply } from './fallback-reply.ts'
 import { enforceSingleQuestion, stripMarkdown } from '../utils/format-reply.ts'
 import { detectQueryIntents } from './query-intent.ts'
 import { filterKnowledgeForIntent } from '../knowledge/guard.ts'
@@ -62,6 +63,28 @@ export async function runAgent(input: AgentRunInput): Promise<AgentRunOutput> {
   }
 
   const channel = input.channel || 'web'
+  const refused = outOfScopeReply(message)
+  if (refused) {
+    const supabase = createServiceClient()
+    const conversation = await getOrCreateConversation(
+      supabase,
+      sessionToken,
+      channel,
+      { pageContext: input.pageContext || {} },
+    )
+    await saveMessage(supabase, conversation.id, 'user', message)
+    await saveMessage(supabase, conversation.id, 'assistant', refused, {
+      openai_meta: { source: 'scope-guard' },
+    })
+    return {
+      reply: refused,
+      conversationId: conversation.id,
+      sessionToken,
+      suggestedActions: [],
+      diagnostic: { confidence: 0, escalationLevel: 'none', topCause: undefined },
+    }
+  }
+
   const supabase = createServiceClient()
   const llm = createLLMProvider()
 
@@ -163,7 +186,11 @@ export async function runAgent(input: AgentRunInput): Promise<AgentRunOutput> {
     { maxTokens },
   )
 
-  const reply = enforceSingleQuestion(stripMarkdown(loopResult.content))
+  const cleaned = enforceSingleQuestion(stripMarkdown(loopResult.content))
+  const leakedRecipe = /œufs|\boeufs\b|faites cuire|g de farine/.test(cleaned.toLowerCase())
+  const reply = leakedRecipe
+    ? (outOfScopeReply(message) || 'Je reste sur le dépannage, les téléphones, les ordinateurs, le Wi-Fi et les devis d’Allotech72. Quel appareil ou quelle panne puis-je regarder ?')
+    : (cleaned || buildDeterministicReply(message))
 
   const suggestedActions = buildContextualSuggestedActions(
     persona.business.phoneRaw,
