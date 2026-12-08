@@ -13,8 +13,10 @@ import { ADAM_ADMIN_AVATAR } from '../../config/adamAvatar.js'
 import GaleriePhotoMedia from '../../components/GaleriePhotoMedia.jsx'
 import { REVIEW_PLATFORMS } from '../../lib/reviews.js'
 import { isGalerieAvantApres } from '../../lib/galerie.js'
+import { GALLERY_CATEGORIES } from '../../lib/galleryCategories.js'
+import AdminTarifs from './AdminTarifs.jsx'
 
-const CATEGORIES = ['Ordinateur','Téléphone','Tablette','Montage PC','Réseau','Site Web','Autre']
+const CATEGORIES = GALLERY_CATEGORIES
 const BUCKET     = 'galerie'
 
 const card = { background:'rgba(5,14,28,0.85)', border:'1px solid rgba(0,207,255,0.15)', borderRadius:20, padding:32, backdropFilter:'blur(20px)' }
@@ -46,7 +48,7 @@ export default function AdminDashboard({ onChangePassword }) {
   // ══ GALERIE (Supabase) ══
   const [photos,    setPhotos]    = useState([])
   const [photoLoad, setPhotoLoad] = useState(true)
-  const [photoForm, setPhotoForm] = useState({ titre:'', categorie:'Ordinateur', description:'', avant_apres:true })
+  const [photoForm, setPhotoForm] = useState({ titre:'', categorie:'Dépannage informatique', description:'', avant_apres:true, date_realisation:'', visible:true })
   const [photoMsg,  setPhotoMsg]  = useState(null)
   const [preview,   setPreview]   = useState({ avant:'', apres:'' })
   const [uploading, setUploading] = useState(false)
@@ -134,10 +136,12 @@ export default function AdminDashboard({ onChangePassword }) {
         avant_url,
         apres_url,
         avant_apres: photoForm.avant_apres,
+        date_realisation: photoForm.date_realisation || null,
+        visible: photoForm.visible !== false,
       }])
       if (error) throw error
 
-      setPhotoForm({ titre:'', categorie:'Ordinateur', description:'', avant_apres:true })
+      setPhotoForm({ titre:'', categorie:'Dépannage informatique', description:'', avant_apres:true, date_realisation:'', visible:true })
       setPreview({ avant:'', apres:'' })
       if (avantRef.current) avantRef.current.value = ''
       if (apresRef.current) apresRef.current.value = ''
@@ -155,6 +159,11 @@ export default function AdminDashboard({ onChangePassword }) {
     if (!window.confirm('Supprimer cette photo ?')) return
     await supabase.from('galerie').delete().eq('id', id)
     setPhotos(prev => prev.filter(p => p.id !== id))
+  }
+
+  const togglePhotoVisible = async (photo) => {
+    await supabase.from('galerie').update({ visible: photo.visible === false }).eq('id', photo.id)
+    fetchPhotos()
   }
 
   const togglePhotoAvantApres = async (photo) => {
@@ -223,6 +232,7 @@ export default function AdminDashboard({ onChangePassword }) {
         <div className="admin-dash-tabs" style={{ display:'flex', gap:10, marginBottom:32, flexWrap:'wrap' }}>
           <Tab id="avis"    ico="⭐" label="Avis clients" />
           <Tab id="galerie" ico="📷" label="Galerie photos" />
+          <Tab id="tarifs" ico="💶" label="Tarifs" />
           <Tab id="clients" ico="🌐" label="Clients web" />
           <Tab id="actu"    ico="📰" label="Actu" />
           <Tab id="accueil" ico="🏠" label="Page accueil" />
@@ -291,6 +301,8 @@ export default function AdminDashboard({ onChangePassword }) {
         )}
 
         {/* ═══ GALERIE ═══ */}
+        {tab === 'tarifs' && <AdminTarifs />}
+
         {tab === 'galerie' && (
           <div className="admin-dash-two-col" style={{ display:'grid', gridTemplateColumns:'1fr 1.6fr', gap:24, alignItems:'start' }}>
             <div className="admin-dash-card" style={card}>
@@ -302,7 +314,9 @@ export default function AdminDashboard({ onChangePassword }) {
                   {CATEGORIES.map(c => <option key={c}>{c}</option>)}
                 </select>
               </div>
-              <div style={{ marginBottom:14 }}><label style={lbl}>Description</label><input style={inp} type="text" value={photoForm.description} onChange={e=>setPhotoForm({...photoForm,description:e.target.value})} placeholder="Courte description" /></div>
+              <div style={{ marginBottom:14 }}><label style={lbl}>Description</label><input style={inp} type="text" value={photoForm.description} onChange={e=>setPhotoForm({...photoForm,description:e.target.value})} placeholder="Sans nom de client" /></div>
+              <div style={{ marginBottom:14 }}><label style={lbl}>Date de l’intervention</label><input style={inp} type="date" value={photoForm.date_realisation} onChange={e=>setPhotoForm({...photoForm,date_realisation:e.target.value})} /></div>
+              <label style={{ ...lbl, display:'flex', gap:8, alignItems:'center', marginBottom:14 }}><input type="checkbox" checked={photoForm.visible !== false} onChange={e=>setPhotoForm({...photoForm,visible:e.target.checked})} /> Visible sur le site</label>
               <div style={{ marginBottom:16, padding:'12px 14px', borderRadius:10, background:'rgba(0,207,255,0.05)', border:'1px solid rgba(0,207,255,0.15)' }}>
                 <label style={{ display:'flex', alignItems:'center', gap:10, cursor:'pointer', color:'var(--tx)', fontSize:'.88rem' }}>
                   <input
@@ -379,6 +393,7 @@ export default function AdminDashboard({ onChangePassword }) {
                           >
                             {isGalerieAvantApres(p) ? '1×' : 'A|A'}
                           </button>
+                          <button type="button" style={btnD} onClick={() => togglePhotoVisible(p)}>{p.visible === false ? 'Publier' : 'Masquer'}</button>
                           <button style={btnD} onClick={() => deletePhoto(p.id)}>✕</button>
                         </div>
                       </div>

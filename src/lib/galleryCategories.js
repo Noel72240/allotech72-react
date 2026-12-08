@@ -1,0 +1,18 @@
+export const GALLERY_CATEGORIES = [
+  'Réparation de smartphones',
+  'Remplacement d’écran',
+  'Remplacement de batterie',
+  'Nettoyage informatique',
+  'Montage de PC',
+  'Dépannage informatique',
+  'Installation réseau',
+  'Création de sites internet',
+  'Développement de logiciels',
+  'Ordinateur',
+  'Téléphone',
+  'Tablette',
+  'Montage PC',
+  'Réseau',
+  'Site Web',
+  'Autre',
+]

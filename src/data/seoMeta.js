@@ -200,6 +200,13 @@ export const SEO_META = {
     crumb: 'Projets',
     robots: 'noindex, follow',
   },
+  '/professionnels': {
+    title: 'Informatique entreprises, artisans et collectivités | Allotech72',
+    description:
+      'Dépannage, réseau, assistance, site et logiciel pour entreprises, artisans, associations et mairies en Sarthe. Devis après description du besoin.',
+    ogTitle: 'Services informatiques professionnels',
+    crumb: 'Professionnels',
+  },
   '/depannage-informatique-lombron': {
     title: 'Dépannage informatique Lombron (72450) | Allotech72',
     description:

@@ -1,4 +1,4 @@
-import { useEffect, useMemo }           from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Helmet }                        from 'react-helmet-async'
 import config, { siteDomainForEmail, fullName } from './config.js'
@@ -34,48 +34,51 @@ import CookieBanner from './components/CookieBanner.jsx'
 import ConfigBanner from './components/ConfigBanner.jsx'
 import ScrollToTop  from './components/ScrollToTop.jsx'
 import GoogleAnalytics from './components/GoogleAnalytics.jsx'
-import Galerie      from './pages/Galerie.jsx'
-import Actu         from './pages/Actu.jsx'
-import ActuArticle  from './pages/ActuArticle.jsx'
-import AvisPage     from './pages/AvisPage.jsx'
-import LaisserAvis  from './pages/LaisserAvis.jsx'
-import References   from './pages/References.jsx'
-import Outils         from './pages/Outils.jsx'
-import Partenaires    from './pages/Partenaires.jsx'
 import ContactRedirect from './components/ContactRedirect.jsx'
 import NotFound  from './pages/NotFound.jsx'
-import AdminPage             from './pages/admin/AdminPage.jsx'
-import DepannageLeMansSEO       from './pages/DepannageLeMansSEO.jsx'
-import ReparationPCLeMans       from './pages/seo/ReparationPCLeMans.jsx'
-import ReparateurTelephoneLeMans from './pages/seo/ReparateurTelephoneLeMans.jsx'
-import CreationSiteInternetSarthe from './pages/seo/CreationSiteInternetSarthe.jsx'
-import VirusMalwaresLeMans        from './pages/seo/VirusMalwaresLeMans.jsx'
-import WifiReseauLeMans           from './pages/seo/WifiReseauLeMans.jsx'
-import ServicesInformatiquesSarthe  from './pages/seo/ServicesInformatiquesSarthe.jsx'
-import DepannageInformatiqueSarthe  from './pages/seo/DepannageInformatiqueSarthe.jsx'
-import InformaticienDomicileSarthe  from './pages/seo/InformaticienDomicileSarthe.jsx'
-import RecuperationDonneesSarthe    from './pages/seo/RecuperationDonneesSarthe.jsx'
-import InstallationWindowsSarthe    from './pages/seo/InstallationWindowsSarthe.jsx'
-import MaintenanceInformatiqueSarthe from './pages/seo/MaintenanceInformatiqueSarthe.jsx'
-import DepannagePcPortableSarthe    from './pages/seo/DepannagePcPortableSarthe.jsx'
-import CreationLogicielSurMesureSarthe from './pages/seo/CreationLogicielSurMesureSarthe.jsx'
-import DepannageVille from './pages/seo/DepannageVille.jsx'
-import DepannageLombron from './pages/seo/DepannageLombron.jsx'
-import Projets from './pages/Projets.jsx'
-import Presse from './pages/Presse.jsx'
-import ConfidentialiteAt72Ultimate from './pages/ConfidentialiteAt72Ultimate.jsx'
-import VenteHub                  from './pages/vente/VenteHub.jsx'
-import VenteOccasion             from './pages/vente/VenteOccasion.jsx'
-import VenteNeuf                 from './pages/vente/VenteNeuf.jsx'
-import VenteNeufCategorie         from './pages/vente/VenteNeufCategorie.jsx'
-import Panier                       from './pages/vente/Panier.jsx'
-import Checkout, { CheckoutSuccess } from './pages/vente/Checkout.jsx'
-import Location from './pages/Location.jsx'
-import Tarifs from './pages/Tarifs.jsx'
-import PrendreRdv from './pages/PrendreRdv.jsx'
 import ShopGate from './components/shop/ShopGate.jsx'
-import AdamWidget from './components/adam/AdamWidget.jsx'
 import StickyCallBar from './components/StickyCallBar.jsx'
+
+const Galerie = lazy(() => import('./pages/Galerie.jsx'))
+const Actu = lazy(() => import('./pages/Actu.jsx'))
+const ActuArticle = lazy(() => import('./pages/ActuArticle.jsx'))
+const AvisPage = lazy(() => import('./pages/AvisPage.jsx'))
+const LaisserAvis = lazy(() => import('./pages/LaisserAvis.jsx'))
+const References = lazy(() => import('./pages/References.jsx'))
+const Outils = lazy(() => import('./pages/Outils.jsx'))
+const Partenaires = lazy(() => import('./pages/Partenaires.jsx'))
+const AdminPage = lazy(() => import('./pages/admin/AdminPage.jsx'))
+const DepannageLeMansSEO = lazy(() => import('./pages/DepannageLeMansSEO.jsx'))
+const ReparationPCLeMans = lazy(() => import('./pages/seo/ReparationPCLeMans.jsx'))
+const ReparateurTelephoneLeMans = lazy(() => import('./pages/seo/ReparateurTelephoneLeMans.jsx'))
+const CreationSiteInternetSarthe = lazy(() => import('./pages/seo/CreationSiteInternetSarthe.jsx'))
+const VirusMalwaresLeMans = lazy(() => import('./pages/seo/VirusMalwaresLeMans.jsx'))
+const WifiReseauLeMans = lazy(() => import('./pages/seo/WifiReseauLeMans.jsx'))
+const ServicesInformatiquesSarthe = lazy(() => import('./pages/seo/ServicesInformatiquesSarthe.jsx'))
+const DepannageInformatiqueSarthe = lazy(() => import('./pages/seo/DepannageInformatiqueSarthe.jsx'))
+const InformaticienDomicileSarthe = lazy(() => import('./pages/seo/InformaticienDomicileSarthe.jsx'))
+const RecuperationDonneesSarthe = lazy(() => import('./pages/seo/RecuperationDonneesSarthe.jsx'))
+const InstallationWindowsSarthe = lazy(() => import('./pages/seo/InstallationWindowsSarthe.jsx'))
+const MaintenanceInformatiqueSarthe = lazy(() => import('./pages/seo/MaintenanceInformatiqueSarthe.jsx'))
+const DepannagePcPortableSarthe = lazy(() => import('./pages/seo/DepannagePcPortableSarthe.jsx'))
+const CreationLogicielSurMesureSarthe = lazy(() => import('./pages/seo/CreationLogicielSurMesureSarthe.jsx'))
+const DepannageVille = lazy(() => import('./pages/seo/DepannageVille.jsx'))
+const DepannageLombron = lazy(() => import('./pages/seo/DepannageLombron.jsx'))
+const Projets = lazy(() => import('./pages/Projets.jsx'))
+const Presse = lazy(() => import('./pages/Presse.jsx'))
+const ConfidentialiteAt72Ultimate = lazy(() => import('./pages/ConfidentialiteAt72Ultimate.jsx'))
+const VenteHub = lazy(() => import('./pages/vente/VenteHub.jsx'))
+const VenteOccasion = lazy(() => import('./pages/vente/VenteOccasion.jsx'))
+const VenteNeuf = lazy(() => import('./pages/vente/VenteNeuf.jsx'))
+const VenteNeufCategorie = lazy(() => import('./pages/vente/VenteNeufCategorie.jsx'))
+const Panier = lazy(() => import('./pages/vente/Panier.jsx'))
+const Checkout = lazy(() => import('./pages/vente/Checkout.jsx'))
+const CheckoutSuccess = lazy(() => import('./pages/vente/Checkout.jsx').then((module) => ({ default: module.CheckoutSuccess })))
+const Location = lazy(() => import('./pages/Location.jsx'))
+const Tarifs = lazy(() => import('./pages/Tarifs.jsx'))
+const PrendreRdv = lazy(() => import('./pages/PrendreRdv.jsx'))
+const Professionnels = lazy(() => import('./pages/Professionnels.jsx'))
+const AdamWidget = lazy(() => import('./components/adam/AdamWidget.jsx'))
 import { SEO_CITY_PAGES } from './data/seoPages.js'
 import { seoFor } from './data/seoMeta.js'
 
@@ -326,14 +329,34 @@ function Home() {
 // ─────────────────────────────────────────────
 // App Root
 // ─────────────────────────────────────────────
+function DeferredAdam() {
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    const start = () => setReady(true)
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(start, { timeout: 2000 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = window.setTimeout(start, 1200)
+    return () => window.clearTimeout(id)
+  }, [])
+  if (!ready) return null
+  return (
+    <Suspense fallback={null}>
+      <AdamWidget />
+    </Suspense>
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
       <GoogleAnalytics />
       <ConfigBanner />
-      <AdamWidget />
+      <DeferredAdam />
       <StickyCallBar />
+      <Suspense fallback={null}>
       <Routes>
         <Route path="/"        element={<Home />} />
         <Route path="/galerie" element={<Galerie />} />
@@ -378,11 +401,13 @@ export default function App() {
         <Route path="/creation-logiciel-sur-mesure-sarthe" element={<CreationLogicielSurMesureSarthe />} />
         <Route path="/depannage-informatique-lombron" element={<DepannageLombron />} />
         <Route path="/projets" element={<Projets />} />
+        <Route path="/professionnels" element={<Professionnels />} />
         {SEO_CITY_PAGES.map((c) => (
           <Route key={c.to} path={c.to} element={<DepannageVille />} />
         ))}
         <Route path="*"        element={<NotFound />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }

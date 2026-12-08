@@ -6858,10 +6858,74 @@ button.bm {
   color: #fff;
   font-size: 1.05rem;
 }
-.quote-sim__result p {
+.quote-sim__result p,
+.quote-sim__lines {
   color: var(--dim);
   margin: 0;
 }
+.quote-sim__lines {
+  display: grid;
+  gap: 4px;
+  padding-left: 18px;
+}
+.quote-sim__lines strong,
+.quote-sim__hint {
+  color: #fff;
+}
+.quote-sim__commune { position: relative; }
+.quote-sim__suggestions {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 4px 0 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 10px;
+  background: #10131c;
+  border: 1px solid rgba(0, 207, 255, 0.25);
+}
+.quote-sim__suggestions button {
+  width: 100%;
+  text-align: left;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  padding: 8px;
+  cursor: pointer;
+}
+.part-qualities { margin-top: 36px; }
+.part-qualities__grid,
+.pro-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.part-qualities article,
+.pro-page article {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 207, 255, 0.16);
+  background: rgba(8, 16, 24, 0.45);
+}
+.part-qualities p,
+.pro-page p { color: var(--dim); line-height: 1.7; }
+.pro-page { padding: 36px 0 72px; max-width: 980px; }
+.pro-page__form form { display: grid; gap: 12px; max-width: 640px; }
+.pro-page__form input,
+.pro-page__form select,
+.pro-page__form textarea {
+  width: 100%;
+  margin-top: 6px;
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.25);
+  color: #fff;
+  padding: 8px 10px;
+}
+.pro-page__form textarea { min-height: 120px; }
 
 .projets-page,
 .lombron-page {

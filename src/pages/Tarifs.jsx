@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom'
 import PageLayout from '../components/PageLayout.jsx'
 import QuoteSimulator from '../components/QuoteSimulator.jsx'
 import config, { fullName } from '../config.js'
+import { usePublishedTariffs } from '../lib/tariffs.js'
 
 export default function Tarifs() {
-  const rows = config.tarifs || []
+  const rows = usePublishedTariffs()
 
   return (
     <PageLayout

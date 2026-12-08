@@ -1,7 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useForm, ValidationError } from '@formspree/react'
 import config from '../config.js'
+import { readQuoteDraft } from '../lib/quoteDraft.js'
 
 export default function Contact({
   variant = 'default',
@@ -10,6 +11,9 @@ export default function Contact({
   const [state, handleSubmit] = useForm(config.formspreeId)
   const isRdv = variant === 'rdv'
   const { hash } = useLocation()
+  const [draft] = useState(() => readQuoteDraft())
+  const [commune, setCommune] = useState(draft?.commune || '')
+  const [message, setMessage] = useState(draft?.message || '')
 
   useEffect(() => {
     if (hash !== '#contact') return undefined
@@ -118,6 +122,7 @@ export default function Contact({
 
                 {/* Sujet du mail reçu */}
                 <input type="hidden" name="_subject" value={subject} />
+                {draft?.source ? <input type="hidden" name="origine" value={draft.source} /> : null}
 
                 <div className="f-row">
                   <div className="fg">
@@ -145,7 +150,7 @@ export default function Contact({
 
                 <div className="fg">
                   <label>Commune</label>
-                  <input type="text" name="commune" placeholder="Le Mans, Lombron…" />
+                  <input type="text" name="commune" placeholder="Le Mans, Lombron…" value={commune} onChange={(e) => setCommune(e.target.value)} />
                 </div>
 
                 <div className="fg">
@@ -185,7 +190,7 @@ export default function Contact({
 
                 <div className="fg">
                   <label>Votre message *</label>
-                  <textarea id="contact-message" name="message" placeholder="Exemple : mon PC ralentit, ou mon téléphone ne charge plus…" required />
+                  <textarea id="contact-message" name="message" placeholder="Exemple : mon PC ralentit, ou mon téléphone ne charge plus…" required value={message} onChange={(e) => setMessage(e.target.value)} />
                   <ValidationError prefix="Message" field="message" errors={state.errors} />
                 </div>
 

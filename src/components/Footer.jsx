@@ -91,6 +91,7 @@ export default function Footer() {
               <li><Link to="/galerie">Galerie</Link></li>
               <li><Link to="/outils">Outils gratuits</Link></li>
               <li><Link to="/tarifs">Tarifs</Link></li>
+              <li><Link to="/professionnels">Professionnels</Link></li>
               <li><Link to="/projets">Projets en préparation</Link></li>
               <li><Link to="/prendre-rdv">Prendre RDV</Link></li>
               <li><Link to="/partenaires">Partenaires</Link></li>

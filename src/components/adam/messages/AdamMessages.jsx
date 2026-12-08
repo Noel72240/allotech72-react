@@ -24,6 +24,7 @@ export default function AdamMessages({ messages, loading, onQuickPrompt }) {
         <AdamMessage
           key={msg.createdAt || i}
           message={msg}
+          messages={messages}
           animateAvatar={!loading && i === lastAssistantIndex}
         />
       ))}

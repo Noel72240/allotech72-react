@@ -23,7 +23,7 @@ export function isRagPricingValidated(): boolean {
   return true
 }
 
-export function buildOfficialBusinessFactsBlock(ctx: BusinessContext): string {
+export function buildOfficialBusinessFactsBlock(ctx: BusinessContext, publishedPricing?: string): string {
   const servicesList = ctx.services
     .map(s => `- ${s.title} : ${s.description}`)
     .join('\n')
@@ -44,7 +44,7 @@ export function buildOfficialBusinessFactsBlock(ctx: BusinessContext): string {
     'Services proposés :',
     servicesList,
     '',
-    buildOfficialPricingBlock(),
+    publishedPricing || buildOfficialPricingBlock(),
     '',
     `Déplacements : ${OFFICIAL_TRAVEL.note}`,
     '',

@@ -80,7 +80,19 @@ export async function runAgent(input: AgentRunInput): Promise<AgentRunOutput> {
 
   const priorAssistantMessages = countPriorAssistantMessages(history)
   const isFirstTurn = priorAssistantMessages === 0
-  const persona = assemblePersona({ channel, locale: 'fr', isFirstTurn })
+  let publishedPricing: string | undefined
+  try {
+    const { data } = await supabase.from('tariff_items').select('id,label,price,note,requires_model').order('sort_order')
+    if (data?.length) {
+      publishedPricing = [
+        'Grille tarifaire publiée Allotech72 (ne pas inventer d’autre prix) :',
+        ...data.map((row) => `- [${row.id}] ${row.label} : ${row.price}${row.note ? ` (${row.note})` : ''}${row.requires_model ? ' (demander marque et modèle)' : ''}`),
+      ].join('\n')
+    }
+  } catch {
+    publishedPricing = undefined
+  }
+  const persona = assemblePersona({ channel, locale: 'fr', isFirstTurn, publishedPricing })
 
   const prevState = prevDiagRow?.state as DiagnosticState | undefined
   const diagnosticHistory = applyUserReplyToDiagnosticState(prevState, message)

@@ -4,8 +4,6 @@ import PageLayout from '../components/PageLayout.jsx'
 import GaleriePhotoMedia from '../components/GaleriePhotoMedia.jsx'
 import { supabase } from '../lib/supabase.js'
 import config from '../config.js'
-
-const CATEGORIES = ['Tous', 'Ordinateur', 'Téléphone', 'Tablette', 'Montage PC', 'Réseau', 'Site Web', 'Autre']
 const DESC_PREVIEW = 140
 
 function GalerieCard({ photo, onLightbox }) {
@@ -23,6 +21,7 @@ function GalerieCard({ photo, onLightbox }) {
             <span className="gal-card__tag">{photo.categorie}</span>
           ) : null}
         </div>
+        {photo.date_realisation ? <p className="gal-card__date">{new Date(photo.date_realisation).toLocaleDateString('fr-FR')}</p> : null}
         {desc ? (
           <>
             <p className={`gal-card__desc${open || !long ? ' is-full' : ''}`}>
@@ -60,7 +59,9 @@ export default function Galerie() {
     fetch()
   }, [])
 
-  const affichees = filtre === 'Tous' ? photos : photos.filter((p) => p.categorie === filtre)
+  const visiblePhotos = photos.filter((photo) => photo.visible !== false)
+  const categories = ['Tous', ...new Set(visiblePhotos.map((photo) => photo.categorie).filter(Boolean))]
+  const affichees = filtre === 'Tous' ? visiblePhotos : visiblePhotos.filter((photo) => photo.categorie === filtre)
 
   return (
     <PageLayout
@@ -75,12 +76,12 @@ export default function Galerie() {
           </h1>
           <div className="div-line" />
           <p className="gal-page__lead">
-            Interventions en Sarthe — réparations, montages et créations, en avant / après ou photo unique.
+            Interventions réelles en Sarthe. Aucune photo n’est publiée sans votre accord, et aucun nom de client n’est affiché.
           </p>
         </header>
 
         <div className="gal-filters" role="tablist" aria-label="Filtrer la galerie">
-          {CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat}
               type="button"

@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import config from '../config.js'
+import { usePublishedTariffs } from '../lib/tariffs.js'
 
 const PREVIEW = 8
 
 export default function TarifsPreview() {
-  const rows = (config.tarifs || []).slice(0, PREVIEW)
+  const rows = usePublishedTariffs().slice(0, PREVIEW)
   if (!rows.length) return null
 
   return (

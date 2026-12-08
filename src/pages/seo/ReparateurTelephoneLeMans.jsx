@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import PageLayout from '../../components/PageLayout.jsx'
+import PartQualities from '../../components/PartQualities.jsx'
 import SeoBoost from '../../components/seo/SeoBoost.jsx'
 import config from '../../config.js'
+import { usePublishedTariffs } from '../../lib/tariffs.js'
 
 const schema = {
   '@context': 'https://schema.org',
@@ -13,15 +15,19 @@ const schema = {
   serviceType: 'Réparation téléphone',
 }
 
-const reparations = [
-  { ico:'📱', titre:'Remplacement d’écran', desc:'Main-d’œuvre 30–60 € selon la marque et le modèle. La pièce est en plus, et seulement si le devis la prévoit.' },
-  { ico:'🔋', titre:'Remplacement de batterie', desc:'Main-d’œuvre 40 €, selon marque et modèle. La pièce est annoncée dans le devis.' },
-  { ico:'🪟', titre:'Vitre arrière', desc:'Main-d’œuvre 30 €, selon marque et modèle. Je ne promets pas une pièce d’origine si elle n’est pas disponible.' },
-  { ico:'🔌', titre:'Connecteur de charge', desc:'Main-d’œuvre dès 20 €, selon marque et modèle. Le type de pièce (origine, équivalent ou compatible) est précisé dans le devis, quand il est connu.' },
-  { ico:'🔍', titre:'Diagnostic et autres pannes', desc:'Le diagnostic est gratuit. Caméra, contact avec l’eau ou panne non listée : devis personnalisé, sans tarif inventé.' },
-]
+function labor(rows, id) {
+  return rows.find((row) => row.id === id)?.price || 'Sur devis'
+}
 
 export default function ReparateurTelephoneLeMans() {
+  const rows = usePublishedTariffs()
+  const reparations = [
+    { ico:'📱', titre:'Remplacement d’écran', desc:`Main-d’œuvre ${labor(rows, 'ecran-telephone')} selon la marque et le modèle. La pièce est en plus, et seulement si le devis la prévoit.` },
+    { ico:'🔋', titre:'Remplacement de batterie', desc:`Main-d’œuvre ${labor(rows, 'batterie-telephone')}, selon marque et modèle. La pièce est annoncée dans le devis.` },
+    { ico:'🪟', titre:'Vitre arrière', desc:`Main-d’œuvre ${labor(rows, 'vitre-arriere')}, selon marque et modèle. Je ne promets pas une pièce d’origine si elle n’est pas disponible.` },
+    { ico:'🔌', titre:'Connecteur de charge', desc:`Main-d’œuvre ${labor(rows, 'connecteur-charge')}, selon marque et modèle. Le type de pièce est précisé dans le devis, quand il est connu.` },
+    { ico:'🔍', titre:'Diagnostic et autres pannes', desc:'Le diagnostic est gratuit. Caméra, contact avec l’eau ou panne non listée : devis personnalisé, sans tarif inventé.' },
+  ]
   return (
     <PageLayout
       title="Réparateur Téléphone Le Mans — iPhone & Android à domicile | Allotech72"
@@ -50,7 +56,7 @@ export default function ReparateurTelephoneLeMans() {
             <Link to="/#contact" className="bm bp">Décrire ma panne</Link>
           </div>
           <div style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap', marginTop:28 }}>
-            {['iPhone et Android','À domicile en Sarthe','Devis avant pièce','Écran 30–60 €'].map((b,i) => (
+            {['iPhone et Android','À domicile en Sarthe','Devis avant pièce',`Écran ${labor(rows, 'ecran-telephone')}`].map((b,i) => (
               <span key={i} style={{ background:'rgba(43,255,154,0.07)', border:'1px solid rgba(43,255,154,0.2)', color:'var(--tx)', padding:'6px 14px', borderRadius:100, fontSize:'.78rem', fontWeight:600 }}>{b}</span>
             ))}
           </div>
@@ -74,6 +80,7 @@ export default function ReparateurTelephoneLeMans() {
           <p style={{ color:'var(--dim)', fontSize:'.9rem', lineHeight:1.7, maxWidth:720, margin:'22px auto 0', textAlign:'center' }}>
             Pièce d’origine, Service Pack ou compatible : je ne le promets pas d’avance. Le devis indique le type de pièce réellement disponible pour votre modèle. Si une pièce d’origine n’est pas en stock, je le dis avant de lancer la réparation.
           </p>
+          <PartQualities />
         </div>
 
         <div style={{ marginBottom:64 }}>

@@ -15,6 +15,7 @@ export interface PersonaBundle {
 
 export interface AssemblePersonaOptions extends StyleOptions {
   isFirstTurn?: boolean
+  publishedPricing?: string
 }
 
 /** Assemble la personnalité complète d'Adam pour le prompt système */
@@ -23,7 +24,7 @@ export function assemblePersona(options: AssemblePersonaOptions): PersonaBundle 
   const sections = [
     buildPersonaBlock(),
     '',
-    buildOfficialBusinessFactsBlock(business),
+    buildOfficialBusinessFactsBlock(business, options.publishedPricing),
     '',
     '## Règles comportementales',
     buildRulesBlock(),
