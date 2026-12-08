@@ -3,6 +3,8 @@
 Site vitrine professionnel pour technicien informatique indépendant.
 Entièrement configurable via `src/config.js`.
 
+La maintenance, Supabase, Vercel, Adam, les tarifs et les sauvegardes sont décrits dans `docs/MAINTENANCE.md`.
+
 ---
 
 ## 🚀 Démarrage rapide
