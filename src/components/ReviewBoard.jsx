@@ -5,7 +5,7 @@ import { REVIEW_PLATFORMS, platformLabel, visibleReviews } from '../lib/reviews.
 const FILTERS = [
   { id: 'tous', label: 'Tous' },
   ...REVIEW_PLATFORMS.map((item) => ({ id: item.id, label: item.label })),
-  { id: 'inconnue', label: 'Provenance à confirmer' },
+  { id: 'inconnue', label: 'Témoignages' },
 ]
 
 function formatDate(value) {
@@ -60,7 +60,7 @@ export default function ReviewBoard({ reviews }) {
                     <div className="avis-type">{item.type}</div>
                   </div>
                   <p className={`review-badge${item.plateforme ? '' : ' review-badge--unknown'}`}>
-                    {item.plateforme ? platformLabel(item.plateforme) : 'Provenance à confirmer'}
+                    {item.plateforme ? platformLabel(item.plateforme) : 'Témoignage client'}
                   </p>
                 </div>
                 <p className="review-board__note">

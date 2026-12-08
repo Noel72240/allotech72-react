@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase.js'
 import config from '../config.js'
 import ReviewPlatforms from './ReviewPlatforms.jsx'
+import { platformLabel } from '../lib/reviews.js'
 
 function sourceHref(id) {
   if (id === 'google') return config.google || null
@@ -110,25 +111,25 @@ export default function Avis() {
                 <div className="avis-head">
                   <div className="avis-av">{a.initiales}</div>
                   <div>
-                    <h4>{a.nom}</h4>
+                    <h3>{a.nom}</h3>
                     <div className="avis-type">{a.type}</div>
                   </div>
                 </div>
                 <p className="avis-txt">{a.texte}</p>
-                <p className="review-board__note">{a.plateforme ? a.plateforme : 'Provenance à confirmer · note non renseignée'}</p>
+                <p className="review-board__note">{a.plateforme ? platformLabel(a.plateforme) : 'Témoignage client'}</p>
               </div>
             ))}
           </div>
         </div>
 
         <div className="cnav rev">
-          <button className="cbtn" onClick={() => go(slide - 1)}>◀</button>
+          <button className="cbtn" type="button" aria-label="Avis précédent" onClick={() => go(slide - 1)}>◀</button>
           <div className="cdots">
             {Array.from({ length: total }).map((_, i) => (
               <div key={i} className={`cdot${i === slide ? ' active' : ''}`} onClick={() => go(i)} />
             ))}
           </div>
-          <button className="cbtn" onClick={() => go((slide + 1) % total)}>▶</button>
+          <button className="cbtn" type="button" aria-label="Avis suivant" onClick={() => go((slide + 1) % total)}>▶</button>
         </div>
 
         <div className="avis-more rev">
