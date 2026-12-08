@@ -91,13 +91,6 @@ export default function AdminDashboard({ onChangePassword }) {
     setTimeout(() => setAvisMsg(null), 3000)
   }
 
-  // ── AVIS : supprimer ──
-  const deleteAvis = async (id) => {
-    if (!window.confirm('Supprimer cet avis ?')) return
-    await supabase.from('avis').delete().eq('id', id)
-    setAvis(prev => prev.filter(a => a.id !== id))
-  }
-
   // ── GALERIE : lire ──
   const fetchPhotos = async () => {
     setPhotoLoad(true)
@@ -289,7 +282,6 @@ export default function AdminDashboard({ onChangePassword }) {
                         <p className="admin-dash-avis-snippet" style={{ color:'var(--dim)', fontSize:'.8rem', lineHeight:1.6, fontStyle:'italic', overflow:'hidden', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical' }}>"{a.texte}"</p>
                       </div>
                       <button type="button" style={{ ...btnD, background:'rgba(0,207,255,0.12)', borderColor:'rgba(0,207,255,0.3)', color:'var(--c)' }} onClick={() => { setAvisEditId(a.id); setAvisForm({ nom:a.nom||'', type:a.type||'', texte:a.texte||'', plateforme:a.plateforme||'', note:a.note||'', date_avis:a.date_avis||'', url:a.url||'', visible:a.visible!==false }) }}>✎</button>
-                      <button style={btnD} onClick={() => deleteAvis(a.id)}>✕</button>
                     </div>
                   ))}
                 </div>
