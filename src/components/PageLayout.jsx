@@ -14,6 +14,7 @@ import MobileCartBar from './shop/MobileCartBar.jsx'
 import config       from '../config.js'
 import { isSeoHubPath } from '../data/seoPages.js'
 import { seoFor } from '../data/seoMeta.js'
+import { fillPublishedPrices, usePublishedTariffs } from '../lib/tariffs.js'
 import { useShopVisible } from '../hooks/useShopCatalog.jsx'
 
 function resolvePageTitle(title, brand) {
@@ -27,10 +28,11 @@ export default function PageLayout({ children, title, description }) {
   const location = useLocation()
   const base = config.siteUrl.replace(/\/$/, '')
   const canonical = `${base}${location.pathname === '/' ? '/' : location.pathname}`
+  const tariffRows = usePublishedTariffs()
   const routeMeta = seoFor(location.pathname)
   const resolvedTitle = resolvePageTitle(routeMeta?.title || title, config.brand)
   const ogImage = `${base}/og-image.png`
-  const desc = routeMeta?.description || description || config.seoDesc
+  const desc = fillPublishedPrices(routeMeta?.description || description || config.seoDesc, tariffRows)
   const showSeoAside = isSeoHubPath(location.pathname)
   const breadcrumb = {
     '@context': 'https://schema.org',

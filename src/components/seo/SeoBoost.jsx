@@ -3,11 +3,25 @@ import config from '../../config.js'
 import { SEO_LOCAL_CITIES } from '../../data/seoPages.js'
 import { getSeoBoost } from '../../data/seoBoostContent.js'
 import ServiceGuide, { guideFaqs } from './ServiceGuide.jsx'
+import { fillPublishedPrices, publishedPrice, usePublishedTariffs } from '../../lib/tariffs.js'
+
+const PRICE_IDS = {
+  'Diagnostic (tél. ou sur place)': 'diagnostic',
+  Diagnostic: 'diagnostic',
+  'Suppression virus / malware': 'virus-malware',
+  'Virus / malware': 'virus-malware',
+  'Nettoyage / entretien PC': 'nettoyage-pc',
+  'Entretien PC': 'nettoyage-pc',
+  'Réinstallation Windows': 'reinstall-windows',
+  'Déplacement ≤ 10 km': 'travel-free',
+}
 
 /**
  * Bloc SEO enrichi : preuves, article, tarifs, cas, étapes, FAQ, zone, maillage, avis, CTA.
  */
 export default function SeoBoost({ pageKey, showAvis = true }) {
+  const rows = usePublishedTariffs()
+  const text = (value) => fillPublishedPrices(value, rows)
   const data = getSeoBoost(pageKey)
   if (!data) return null
 
@@ -25,7 +39,7 @@ export default function SeoBoost({ pageKey, showAvis = true }) {
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
       name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.r },
+      acceptedAnswer: { '@type': 'Answer', text: text(f.r) },
     })),
   }
 
@@ -82,7 +96,7 @@ export default function SeoBoost({ pageKey, showAvis = true }) {
           </h2>
           <div className="div-line" style={{ marginLeft: 0 }} />
           {data.paragraphs.map((p, i) => (
-            <p key={i}>{p}</p>
+            <p key={i}>{text(p)}</p>
           ))}
         </section>
       )}
@@ -98,7 +112,7 @@ export default function SeoBoost({ pageKey, showAvis = true }) {
             {data.prices.map((row) => (
               <li key={row.label}>
                 <span>{row.label}</span>
-                <strong>{row.price}</strong>
+                <strong>{publishedPrice(rows, PRICE_IDS[row.label], row.price)}</strong>
               </li>
             ))}
           </ul>
@@ -159,8 +173,8 @@ export default function SeoBoost({ pageKey, showAvis = true }) {
           <div className="seo-boost__faq-list">
             {data.faq.map((f) => (
               <details key={f.q} className="seo-boost__faq-item">
-                <summary>{f.q}</summary>
-                <p>{f.r}</p>
+                <summary>{text(f.q)}</summary>
+                <p>{text(f.r)}</p>
               </details>
             ))}
           </div>

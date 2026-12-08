@@ -5,6 +5,18 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { PRERENDER_ROUTES, SITE_URL, OG_IMAGE } from './prerender-routes.js'
+import { OFFICIAL } from '../supabase/functions/_shared/adam/official-business.js'
+
+function officialPrice(id) {
+  if (id === 'diagnostic') return 'Gratuit'
+  if (id === 'travel-free') return 'Offert'
+  if (id === 'travel-beyond') return `dès ${OFFICIAL.travel.beyondFromPrice} €`
+  return OFFICIAL.prices.find((row) => row.id === id)?.price || 'Sur devis'
+}
+
+function fillOfficialPrices(text) {
+  return String(text || '').replace(/\{\{([a-z0-9-]+)\}\}/g, (_, id) => officialPrice(id))
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(__dirname, '..')
@@ -30,13 +42,14 @@ function setCanonical(html, url) {
 function applyRouteMeta(html, route) {
   const url = SITE_URL + route.path
   let out = setTitle(html, route.title)
-  out = setMeta(out, 'name', 'description', route.description)
+  const description = fillOfficialPrices(route.description)
+  out = setMeta(out, 'name', 'description', description)
   out = setCanonical(out, url)
   out = setMeta(out, 'property', 'og:title', route.ogTitle || route.title)
-  out = setMeta(out, 'property', 'og:description', route.description)
+  out = setMeta(out, 'property', 'og:description', description)
   out = setMeta(out, 'property', 'og:url', url)
   out = setMeta(out, 'name', 'twitter:title', route.ogTitle || route.title)
-  out = setMeta(out, 'name', 'twitter:description', route.description)
+  out = setMeta(out, 'name', 'twitter:description', description)
   if (route.robots) out = setMeta(out, 'name', 'robots', route.robots)
   out = setMeta(out, 'property', 'og:image', OG_IMAGE)
   out = setMeta(out, 'name', 'twitter:image', OG_IMAGE)

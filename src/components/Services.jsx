@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import config from '../config.js'
+import { fillPublishedPrices, usePublishedTariffs } from '../lib/tariffs.js'
 
 const isMobile = () => window.matchMedia('(hover: none) and (pointer: coarse)').matches
 
@@ -12,11 +13,12 @@ const tilt = (e) => {
 }
 const untilt = (e) => { e.currentTarget.style.transform = '' }
 
-function ServiceCard({ s, i }) {
-  const priceLabel = s.priceFrom
-    ? (['Devis', 'Sur devis', 'Selon la grille', 'Selon modèle'].includes(s.priceFrom)
-      ? s.priceFrom
-      : `Dès ${s.priceFrom}`)
+function ServiceCard({ s, i, rows }) {
+  const raw = s.priceFrom?.includes('{{') ? fillPublishedPrices(s.priceFrom, rows) : s.priceFrom
+  const priceLabel = raw
+    ? (['Devis', 'Sur devis', 'Selon la grille', 'Selon modèle'].includes(raw) || /dès|€/i.test(raw)
+      ? raw
+      : `Dès ${raw}`)
     : null
 
   const body = (
@@ -68,6 +70,7 @@ function ServiceCard({ s, i }) {
 }
 
 export default function Services() {
+  const rows = usePublishedTariffs()
   return (
     <section id="services" className="sp">
       <div className="container">
@@ -80,7 +83,7 @@ export default function Services() {
 
         <div className="sg">
           {config.services.map((s, i) => (
-            <ServiceCard key={i} s={s} i={i} />
+            <ServiceCard key={i} s={s} i={i} rows={rows} />
           ))}
         </div>
 

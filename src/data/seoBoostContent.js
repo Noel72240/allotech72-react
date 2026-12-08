@@ -11,7 +11,7 @@ const defaultRelated = (exclude = []) =>
 const commonFaqTail = [
   {
     q: `Combien coûte une intervention ${brand} ?`,
-    r: `Les tarifs sont transparents et annoncés avant réparation. Diagnostic gratuit, virus dès 25 €, entretien PC 40 € (hors pièces). Devis gratuit au ${tel}. Grille : /tarifs.`,
+    r: `Les tarifs sont transparents et annoncés avant réparation. Diagnostic gratuit, virus {{virus-malware}}, entretien PC {{nettoyage-pc}} (hors pièces). Devis gratuit au ${tel}. Grille : /tarifs.`,
   },
   {
     q: 'Dans quelles communes intervenez-vous ?',
@@ -102,7 +102,7 @@ export const SEO_BOOST = {
     stag: 'Guide département',
     paragraphs: [
       `Chercher un dépannage informatique en Sarthe, c’est souvent tomber sur des enseignes du Mans… ou sur un indépendant trop loin. ${brand} est basé à Lombron (72450) : ${prenom} se déplace à domicile dans les 352 communes du 72, sans vous faire transporter le PC.`,
-      `PC qui ne démarre plus, portable lent, virus, Wi-Fi qui coupe, téléphone à l’écran fissuré : le diagnostic est gratuit, le devis est annoncé avant toute réparation. Déplacement offert jusqu’à 10 km, au-delà dès 15 €. Délai habituel : 24 à 48h, urgences possibles le soir et le week-end.`,
+      `PC qui ne démarre plus, portable lent, virus, Wi-Fi qui coupe, téléphone à l’écran fissuré : le diagnostic est gratuit, le devis est annoncé avant toute réparation. Déplacement offert jusqu’à 10 km, au-delà {{travel-beyond}}. Délai habituel : 24 à 48h, urgences possibles le soir et le week-end.`,
       `Contrairement à un dépôt en magasin, l’intervention se fait chez vous : on voit l’usage réel (box, imprimante, sauvegardes, comptes). ${fullName()} explique la panne en français, répare si c’est rentable, et ne pousse pas au remplacement.`,
       `Particuliers, seniors et TPE : même grille, même garantie Proximité 30 jours sur la panne traitée. Pour Le Mans intra-muros, voir aussi la page dédiée ; ici, l’angle est tout le département — Flèche, Sablé, Connerré, Allonnes, Coulaines compris.`,
     ],
@@ -142,7 +142,7 @@ export const SEO_BOOST = {
       },
       {
         q: 'Combien coûte un dépannage informatique à domicile en Sarthe ?',
-        r: 'Diagnostic gratuit. Virus dès 25 €, entretien PC 40 €, Windows 50 € (hors pièces). Déplacement offert jusqu’à 10 km, au-delà dès 15 €. Devis avant réparation.',
+        r: 'Diagnostic gratuit. Virus {{virus-malware}}, entretien PC {{nettoyage-pc}}, Windows {{reinstall-windows}} (hors pièces). Déplacement offert jusqu’à 10 km, au-delà {{travel-beyond}}. Devis avant réparation.',
       },
       {
         q: 'Intervenez-vous le week-end en Sarthe ?',

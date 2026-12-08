@@ -62,7 +62,7 @@ export const SEO_META = {
   '/virus-malwares-depannage-le-mans': {
     title: 'Suppression virus PC Le Mans | Allotech72',
     description:
-      'Pubs qui s’ouvrent seules ou PC devenu lent d’un coup : suppression de virus à domicile au Mans et en Sarthe. Dès 25 €, devis avant.',
+      'Pubs qui s’ouvrent seules ou PC devenu lent d’un coup : suppression de virus à domicile au Mans et en Sarthe. {{virus-malware}}, devis avant.',
     ogTitle: 'Suppression virus Le Mans',
     crumb: 'Virus & malwares',
   },
@@ -90,7 +90,7 @@ export const SEO_META = {
   '/maintenance-informatique-sarthe': {
     title: 'Maintenance informatique Sarthe | Allotech72',
     description:
-      'Entretien PC en Sarthe : nettoyage, mises à jour, sauvegardes. 40 € pour un poste. Particuliers et TPE, à domicile depuis Lombron.',
+      'Entretien PC en Sarthe : nettoyage, mises à jour, sauvegardes. {{nettoyage-pc}} pour un poste. Particuliers et TPE, à domicile depuis Lombron.',
     ogTitle: 'Maintenance informatique Sarthe',
     crumb: 'Maintenance',
   },
@@ -111,7 +111,7 @@ export const SEO_META = {
   '/tarifs': {
     title: 'Tarifs dépannage informatique Sarthe | Allotech72',
     description:
-      'Grille Allotech72 : diagnostic gratuit, virus dès 25 €, entretien PC 40 €, Windows 50 €. Devis avant réparation, déplacement offert jusqu’à 10 km.',
+      'Grille Allotech72 : diagnostic gratuit, virus {{virus-malware}}, entretien PC {{nettoyage-pc}}, Windows {{reinstall-windows}}. Devis avant réparation, déplacement offert jusqu’à 10 km.',
     ogTitle: 'Tarifs Allotech72 — diagnostic gratuit',
     crumb: 'Tarifs',
   },

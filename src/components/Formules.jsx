@@ -1,7 +1,9 @@
 import config from '../config.js'
 import { Link } from 'react-router-dom'
+import { fillPublishedPrices, usePublishedTariffs } from '../lib/tariffs.js'
 
 export default function Formules() {
+  const rows = usePublishedTariffs()
   const formules = config.formules || []
   if (!formules.length) return null
 
@@ -27,12 +29,12 @@ export default function Formules() {
             >
               {f.badge && <span className="formule-card__badge">{f.badge}</span>}
               <h3>{f.nom}</h3>
-              <p className="formule-card__price">{f.price}</p>
+              <p className="formule-card__price">{fillPublishedPrices(f.price, rows)}</p>
               <p className="formule-card__desc">{f.desc}</p>
               {f.points?.length > 0 && (
                 <ul className="formule-card__points">
                   {f.points.map((p) => (
-                    <li key={p}>{p}</li>
+                    <li key={p}>{fillPublishedPrices(p, rows)}</li>
                   ))}
                 </ul>
               )}

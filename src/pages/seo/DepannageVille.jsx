@@ -4,8 +4,14 @@ import config, { fullName } from '../../config.js'
 import { SEO_PILLAR } from '../../data/seoPages.js'
 import { openAdamOrContact } from '../../lib/adamOpen.js'
 import { getCityByPath } from '../../data/seoCities.js'
+import { fillPublishedPrices, usePublishedTariffs } from '../../lib/tariffs.js'
 
 export default function DepannageVille() {
+  const rows = usePublishedTariffs()
+  const sync = (value) => fillPublishedPrices(
+    String(value || '').replaceAll('dès 25 €', '{{virus-malware}}').replaceAll('dès 15 €', '{{travel-beyond}}'),
+    rows,
+  )
   const { pathname } = useLocation()
   const city = getCityByPath(pathname)
   if (!city) return <Navigate to="/depannage-informatique-sarthe" replace />
@@ -67,10 +73,10 @@ export default function DepannageVille() {
           <h1>
             Dépannage informatique à <span className="c">{city.name}</span>
           </h1>
-          <p>{city.lead}</p>
+          <p>{sync(city.lead)}</p>
           <ul className="city-page__facts">
             <li>Délai : {city.delay}</li>
-            <li>Déplacement : {city.deplacement}</li>
+            <li>Déplacement : {sync(city.deplacement)}</li>
             <li>Trajet : ~{city.driveMin} min depuis {config.ville}</li>
           </ul>
           <div className="city-page__acts">
@@ -82,8 +88,8 @@ export default function DepannageVille() {
         <div className="city-page__grid">
           <article className="city-page__card">
             <h2>Pourquoi un technicien à {city.name} ?</h2>
-            <p>{city.angle}</p>
-            <p>{city.local}</p>
+            <p>{sync(city.angle)}</p>
+            <p>{sync(city.local)}</p>
             <p>
               {fullName()} ({config.brand}) : diagnostic gratuit, devis avant réparation, garantie Proximité 30 jours.
               Grille : <Link to="/tarifs">tarifs</Link>.
@@ -105,8 +111,8 @@ export default function DepannageVille() {
           <h2>Questions à {city.name}</h2>
           {city.faqs.map((f) => (
             <details key={f.q}>
-              <summary>{f.q}</summary>
-              <p>{f.r}</p>
+              <summary>{sync(f.q)}</summary>
+              <p>{sync(f.r)}</p>
             </details>
           ))}
         </section>

@@ -1,8 +1,13 @@
 import { Link } from 'react-router-dom'
 import config from '../config.js'
+import { fillPublishedPrices, usePublishedTariffs } from '../lib/tariffs.js'
 
 export default function FaqHome() {
-  const items = config.faq || []
+  const tariffs = usePublishedTariffs()
+  const items = (config.faq || []).map((item) => ({
+    ...item,
+    r: fillPublishedPrices(item.r, tariffs),
+  }))
   if (!items.length) return null
 
   return (

@@ -27,6 +27,14 @@ export function publishedRows(data) {
   }))
 }
 
+export function publishedPrice(rows, id, fallback = 'Sur devis') {
+  return (rows || []).find((item) => item.id === id)?.price || fallback
+}
+
+export function fillPublishedPrices(text, rows) {
+  return String(text || '').replace(/\{\{([a-z0-9-]+)\}\}/g, (_, id) => publishedPrice(rows, id))
+}
+
 export function usePublishedTariffs() {
   const [rows, setRows] = useState(config.tarifs || [])
 

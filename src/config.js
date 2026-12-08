@@ -19,9 +19,10 @@ const TARIFF_LINKS = {
 
 function officialTarifs() {
   const travel = [
-    { label: 'Diagnostic (tél. ou sur place)', price: 'Gratuit' },
-    { label: `Déplacement jusqu’à ${OFFICIAL.travel.freeWithinKm} km`, price: 'Offert' },
+    { id: 'diagnostic', label: 'Diagnostic (tél. ou sur place)', price: 'Gratuit' },
+    { id: 'travel-free', label: `Déplacement jusqu’à ${OFFICIAL.travel.freeWithinKm} km`, price: 'Offert' },
     {
+      id: 'travel-beyond',
       label: `Déplacement au-delà de ${OFFICIAL.travel.freeWithinKm} km`,
       price: `dès ${OFFICIAL.travel.beyondFromPrice}`,
       note: 'Selon distance',
@@ -170,7 +171,7 @@ const config = {
     {
       id: 'remise-en-route',
       nom: 'Remise en route',
-      price: 'Dès 25 €',
+      price: '{{virus-malware}}',
       badge: 'Le + demandé',
       featured: true,
       desc: 'Réparation complète chez vous : PC, virus, Wi-Fi, téléphone… prix annoncé avant action.',
@@ -179,10 +180,10 @@ const config = {
     {
       id: 'tranquillite-locale',
       nom: 'Tranquillité locale',
-      price: '40 €',
+      price: '{{nettoyage-pc}}',
       badge: 'Prévention',
       desc: 'Nettoyage / entretien PC pour particuliers & indépendants : prévenir plutôt que subir la panne.',
-      points: ['Nettoyage complet 40 €', 'Mises à jour & sauvegardes', 'Conseils personnalisés'],
+      points: ['Nettoyage complet {{nettoyage-pc}}', 'Mises à jour & sauvegardes', 'Conseils personnalisés'],
     },
   ],
 
@@ -193,7 +194,7 @@ const config = {
   faq: [
     {
       q: 'Combien coûte un dépannage informatique à domicile ?',
-      r: 'Le diagnostic est gratuit. La main-d’œuvre suit une grille claire (virus dès 25 €, entretien PC 40 €, Windows 50 €…). Pièces en supplément selon le modèle. Devis annoncé avant toute réparation.',
+      r: 'Le diagnostic est gratuit. La main-d’œuvre suit la grille publiée (virus {{virus-malware}}, entretien PC {{nettoyage-pc}}, Windows {{reinstall-windows}}). Pièces en supplément selon le modèle. Devis annoncé avant toute réparation.',
     },
     {
       q: 'Le diagnostic est-il vraiment gratuit ?',
@@ -201,7 +202,7 @@ const config = {
     },
     {
       q: 'Quelle est la zone d’intervention ?',
-      r: 'Toute la Sarthe (352 communes) : Le Mans, Lombron, Allonnes, Champagné, Montfort-le-Gesnois et alentours. Déplacement offert jusqu’à 10 km, au-delà dès 15 €.',
+      r: `Toute la Sarthe (352 communes) : Le Mans, Lombron, Allonnes, Champagné, Montfort-le-Gesnois et alentours. Déplacement {{travel-free}} jusqu’à ${OFFICIAL.travel.freeWithinKm} km, au-delà {{travel-beyond}}.`,
     },
     {
       q: 'Sous combien de temps intervenez-vous ?',
@@ -294,7 +295,7 @@ const config = {
       titre: 'Suppression Virus',
       desc: 'Nettoyage complet des malwares, sécurisation et conseils de prévention pour votre ordinateur.',
       tags: ['Antivirus', 'Malware', 'Optimisation'],
-      priceFrom: '25 €',
+      priceFrom: '{{virus-malware}}',
       to: '/virus-malwares-depannage-le-mans',
     },
     {

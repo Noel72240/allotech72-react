@@ -10,7 +10,7 @@ export default function Tarifs() {
   return (
     <PageLayout
       title="Tarifs dépannage informatique Le Mans & Sarthe"
-      description={`Grille tarifaire Allotech72 : diagnostic gratuit, virus dès 25 €, entretien PC 40 €. Devis avant réparation. ${config.telephone}`}
+      description={`Grille tarifaire Allotech72 : diagnostic gratuit, virus {{virus-malware}}, entretien PC {{nettoyage-pc}}. Devis avant réparation. ${config.telephone}`}
     >
       <div className="container tarifs-page">
         <div style={{ textAlign: 'center', marginBottom: 40 }}>

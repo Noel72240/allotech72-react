@@ -1,16 +1,18 @@
 import { Link } from 'react-router-dom'
 import config from '../config.js'
 import ReviewPlatforms from './ReviewPlatforms.jsx'
+import { publishedPrice, usePublishedTariffs } from '../lib/tariffs.js'
+import { OFFICIAL } from '../../supabase/functions/_shared/adam/official-business.js'
 
-const PRICE_LABELS = [
-  'Diagnostic (tél. ou sur place)',
-  'Déplacement jusqu’à 10 km',
-  'Déplacement au-delà de 10 km',
-  'Suppression virus / malware',
-  'Nettoyage / entretien PC',
-  'Réinstallation Windows',
-  'Écran téléphone',
-  'Connecteur de charge',
+const PRICE_IDS = [
+  'diagnostic',
+  'travel-free',
+  'travel-beyond',
+  'virus-malware',
+  'nettoyage-pc',
+  'reinstall-windows',
+  'ecran-telephone',
+  'connecteur-charge',
 ]
 
 function sourceLabel(id) {
@@ -22,10 +24,13 @@ function sourceLabel(id) {
 }
 
 export default function TrustBand() {
+  const rows = usePublishedTariffs()
   const reviews = (config.avis || []).slice(0, 3)
-  const prices = PRICE_LABELS
-    .map((label) => (config.tarifs || []).find((row) => row.label === label))
+  const prices = PRICE_IDS
+    .map((id) => rows.find((row) => row.id === id))
     .filter(Boolean)
+  const travelFree = publishedPrice(rows, 'travel-free', 'Offert')
+  const travelBeyond = publishedPrice(rows, 'travel-beyond', `dès ${OFFICIAL.travel.beyondFromPrice} €`)
   const g = config.garantie
   const sources = (config.avisSources || [])
     .map((s) => sourceLabel(s.id))
@@ -69,7 +74,7 @@ export default function TrustBand() {
             <ul>
               <li>Diagnostic gratuit, par téléphone ou sur place.</li>
               <li>Aucun travail lancé tant que vous n’avez pas validé le prix.</li>
-              <li>Déplacement offert jusqu’à 10 km, au-delà dès 15 € selon la distance.</li>
+              <li>Déplacement {travelFree === 'Offert' ? 'offert' : travelFree} jusqu’à {OFFICIAL.travel.freeWithinKm} km, au-delà {travelBeyond} selon la distance.</li>
               <li>Pièces en plus, seulement si le devis les prévoit.</li>
             </ul>
           </article>

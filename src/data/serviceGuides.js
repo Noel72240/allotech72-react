@@ -28,11 +28,11 @@ export const SERVICE_GUIDES = {
     faq: [
       {
         q: 'Un PC lent est-il forcément infecté ?',
-        r: 'Non. Ça peut être un disque plein, trop de programmes au démarrage, ou un disque à remplacer par un SSD. Le diagnostic est gratuit. Le nettoyage est à 40 €, la suppression de virus dès 25 €, l’installation d’un SSD à 30 € de main-d’œuvre hors pièce. Le devis est annoncé avant.',
+        r: 'Non. Ça peut être un disque plein, trop de programmes au démarrage, ou un disque à remplacer par un SSD. Le diagnostic est gratuit. Le nettoyage est à {{nettoyage-pc}}, la suppression de virus {{virus-malware}}, l’installation d’un SSD à {{ssd-labor}} de main-d’œuvre hors pièce. Le devis est annoncé avant.',
       },
       {
         q: 'Vous venez à la maison ?',
-        r: `Oui, à domicile sur ${ZONE}. Déplacement offert jusqu’à 10 km de Lombron, au-delà dès 15 €. Délai habituel : 24 à 48 h.`,
+        r: `Oui, à domicile sur ${ZONE}. Déplacement offert jusqu’à 10 km de Lombron, au-delà {{travel-beyond}}. Délai habituel : 24 à 48 h.`,
       },
       {
         q: 'Et si la même panne revient ?',
@@ -62,7 +62,7 @@ export const SERVICE_GUIDES = {
     faq: [
       {
         q: 'Un changement de clavier, ça coûte combien ?',
-        r: 'La main-d’œuvre pour un clavier de PC portable est à 30 €, hors pièce et hors déplacement. Le devis précise le prix de la pièce selon le modèle avant la commande.',
+        r: 'La main-d’œuvre pour un clavier de PC portable est à {{clavier-portable}}, hors pièce et hors déplacement. Le devis précise le prix de la pièce selon le modèle avant la commande.',
       },
       {
         q: 'Faut-il laisser le portable plusieurs jours ?',
@@ -96,7 +96,7 @@ export const SERVICE_GUIDES = {
     faq: [
       {
         q: 'Quel prix pour un écran ou une batterie ?',
-        r: 'Écran : 30 à 60 € selon la marque et le modèle. Batterie : 40 €. Connecteur de charge : dès 20 €. Vitre arrière : 30 €. Ce sont des prix de main-d’œuvre ou de prestation selon la grille ; la pièce dépend du modèle et le devis est validé avant.',
+        r: 'Écran : {{ecran-telephone}} selon la marque et le modèle. Batterie : {{batterie-telephone}}. Connecteur de charge : {{connecteur-charge}}. Vitre arrière : {{vitre-arriere}}. Ce sont des prix de main-d’œuvre ou de prestation selon la grille ; la pièce dépend du modèle et le devis est validé avant.',
       },
       {
         q: 'Vous réparez iPhone et Android ?',
@@ -130,7 +130,7 @@ export const SERVICE_GUIDES = {
     faq: [
       {
         q: 'Combien pour enlever un virus ?',
-        r: 'La suppression de virus ou malware est dès 25 €, hors pièce. Le diagnostic est gratuit. Si le poste est trop abîmé, une réinstallation Windows (50 €) peut être proposée, seulement après accord.',
+        r: 'La suppression de virus ou malware est {{virus-malware}}, hors pièce. Le diagnostic est gratuit. Si le poste est trop abîmé, une réinstallation Windows ({{reinstall-windows}}) peut être proposée, seulement après accord.',
       },
       {
         q: 'On me demande de payer pour débloquer mes fichiers. Je paie ?',
@@ -138,7 +138,7 @@ export const SERVICE_GUIDES = {
       },
       {
         q: 'Vous le faites à la maison ?',
-        r: 'Oui, à domicile en Sarthe. Déplacement offert jusqu’à 10 km, au-delà dès 15 €. Souvent sous 24 à 48 h.',
+        r: 'Oui, à domicile en Sarthe. Déplacement offert jusqu’à 10 km, au-delà {{travel-beyond}}. Souvent sous 24 à 48 h.',
       },
     ],
   },
@@ -172,7 +172,7 @@ export const SERVICE_GUIDES = {
       },
       {
         q: 'Vous vous déplacez ?',
-        r: 'Oui, il faut voir la box et les pièces. Déplacement offert jusqu’à 10 km de Lombron, au-delà dès 15 €.',
+        r: 'Oui, il faut voir la box et les pièces. Déplacement offert jusqu’à 10 km de Lombron, au-delà {{travel-beyond}}.',
       },
     ],
   },
@@ -221,7 +221,7 @@ export const SERVICE_GUIDES = {
     fournir: [
       'Windows 10 ou 11, si vous le savez.',
       'Si vous avez le mot de passe du compte Microsoft.',
-      'La liste des logiciels à remettre (pas plus de cinq dans le forfait installation à 15 €).',
+      'La liste des logiciels à remettre (pas plus de cinq dans le forfait installation à {{install-logiciels}}).',
       'Si une sauvegarde existe déjà.',
     ],
     links: [
@@ -232,7 +232,7 @@ export const SERVICE_GUIDES = {
     faq: [
       {
         q: 'Combien coûte la réinstallation ?',
-        r: '50 € pour la réinstallation Windows, hors pièce. L’installation de logiciels (jusqu’à 5) est à 15 €. Un SSD, s’il en faut un, est en plus : 30 € de main-d’œuvre hors disque.',
+        r: '{{reinstall-windows}} pour la réinstallation Windows, hors pièce. L’installation de logiciels (jusqu’à 5) est à {{install-logiciels}}. Un SSD, s’il en faut un, est en plus : {{ssd-labor}} de main-d’œuvre hors disque.',
       },
       {
         q: 'Mes documents seront-ils gardés ?',
@@ -246,7 +246,7 @@ export const SERVICE_GUIDES = {
   },
 
   maintenance: {
-    adamPrompt: 'Je veux un entretien de PC avant qu’il ne tombe en panne. Qu’est-ce qui est inclus à 40 € ?',
+    adamPrompt: 'Je veux un entretien de PC avant qu’il ne tombe en panne. Qu’est-ce qui est inclus à {{nettoyage-pc}} ?',
     pannes: [
       { t: 'PC poussiéreux et bruyant', d: 'Ventilateurs encrassés, températures hautes, lenteur légère.' },
       { t: 'Mises à jour en retard', d: 'Windows et logiciels qui demandent sans cesse un redémarrage.' },
@@ -265,8 +265,8 @@ export const SERVICE_GUIDES = {
     ],
     faq: [
       {
-        q: 'L’entretien est-il à 40 € ?',
-        r: 'Oui : nettoyage / entretien PC à 40 €, hors pièces. Le diagnostic reste gratuit si on découvre une autre panne. Une pièce (pâte thermique, ventilateur) n’est changée qu’après devis.',
+        q: 'L’entretien est-il à {{nettoyage-pc}} ?',
+        r: 'Oui : nettoyage / entretien PC à {{nettoyage-pc}}, hors pièces. Le diagnostic reste gratuit si on découvre une autre panne. Une pièce (pâte thermique, ventilateur) n’est changée qu’après devis.',
       },
       {
         q: 'C’est un contrat mensuel ?',
@@ -368,7 +368,7 @@ export const SERVICE_GUIDES = {
     faq: [
       {
         q: 'Vous n’êtes pas un magasin du Mans : vous venez quand même ?',
-        r: 'Oui. Allotech72 est basé à Lombron et se déplace au Mans. Le diagnostic est gratuit. Le déplacement est offert jusqu’à 10 km, puis dès 15 € selon la distance.',
+        r: 'Oui. Allotech72 est basé à Lombron et se déplace au Mans. Le diagnostic est gratuit. Le déplacement est offert jusqu’à 10 km, puis {{travel-beyond}} selon la distance.',
       },
       {
         q: 'Sous quel délai au Mans ?',
@@ -402,11 +402,11 @@ export const SERVICE_GUIDES = {
     faq: [
       {
         q: 'Vous vous déplacez hors du Mans ?',
-        r: 'Oui, dans toute la Sarthe, depuis Lombron. Déplacement offert jusqu’à 10 km, au-delà dès 15 € selon la distance, annoncé avant de partir.',
+        r: 'Oui, dans toute la Sarthe, depuis Lombron. Déplacement offert jusqu’à 10 km, au-delà {{travel-beyond}} selon la distance, annoncé avant de partir.',
       },
       {
         q: 'C’est le même prix qu’au Mans ?',
-        r: 'La main-d’œuvre est la même (virus dès 25 €, entretien 40 €, Windows 50 €…). Seul le déplacement change avec la distance.',
+        r: 'La main-d’œuvre est la même (virus {{virus-malware}}, entretien {{nettoyage-pc}}, Windows {{reinstall-windows}}…). Seul le déplacement change avec la distance.',
       },
       {
         q: 'Comment savoir si ma commune est desservie ?',
@@ -440,7 +440,7 @@ export const SERVICE_GUIDES = {
       },
       {
         q: 'Les cours et l’aide simple ont un tarif ?',
-        r: 'L’aide qui correspond à une ligne de la grille est chiffrée (par exemple installation de logiciels jusqu’à 5 : 15 €). Le reste est sur devis, annoncé avant.',
+        r: 'L’aide qui correspond à une ligne de la grille est chiffrée (par exemple installation de logiciels jusqu’à 5 : {{install-logiciels}}). Le reste est sur devis, annoncé avant.',
       },
       {
         q: 'Le crédit d’impôt est-il appliqué ?',
@@ -475,11 +475,11 @@ export const SERVICE_GUIDES = {
       },
       {
         q: 'Où voir les prix ?',
-        r: 'Sur la page Tarifs : diagnostic gratuit, virus dès 25 €, entretien 40 €, Windows 50 €, écran de téléphone 30 à 60 €. Ce qui n’est pas dans la grille est sur devis.',
+        r: 'Sur la page Tarifs : diagnostic gratuit, virus {{virus-malware}}, entretien {{nettoyage-pc}}, Windows {{reinstall-windows}}, écran de téléphone {{ecran-telephone}}. Ce qui n’est pas dans la grille est sur devis.',
       },
       {
         q: 'Quelle zone ?',
-        r: 'Toute la Sarthe, depuis Lombron. Le Mans compris. Déplacement offert jusqu’à 10 km, ensuite dès 15 €.',
+        r: 'Toute la Sarthe, depuis Lombron. Le Mans compris. Déplacement offert jusqu’à 10 km, ensuite {{travel-beyond}}.',
       },
     ],
   },

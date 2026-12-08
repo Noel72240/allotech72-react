@@ -2,11 +2,17 @@ import { Link } from 'react-router-dom'
 import config from '../../config.js'
 import { SERVICE_GUIDES } from '../../data/serviceGuides.js'
 import { openAdamOrContact } from '../../lib/adamOpen.js'
+import { fillPublishedPrices, publishedPrice, usePublishedTariffs } from '../../lib/tariffs.js'
+import { OFFICIAL } from '../../../supabase/functions/_shared/adam/official-business.js'
 
 export default function ServiceGuide({ pageKey }) {
+  const rows = usePublishedTariffs()
   const guide = SERVICE_GUIDES[pageKey]
   if (!guide) return null
   const g = config.garantie
+  const text = (value) => fillPublishedPrices(value, rows)
+  const travelFree = publishedPrice(rows, 'travel-free', 'Offert')
+  const travelBeyond = publishedPrice(rows, 'travel-beyond', `dès ${OFFICIAL.travel.beyondFromPrice} €`)
 
   return (
     <section className="svc-guide" aria-labelledby={`guide-${pageKey}`}>
@@ -19,8 +25,8 @@ export default function ServiceGuide({ pageKey }) {
       <ul className="svc-guide__pannes">
         {guide.pannes.map((p) => (
           <li key={p.t}>
-            <h3>{p.t}</h3>
-            <p>{p.d}</p>
+            <h3>{text(p.t)}</h3>
+            <p>{text(p.d)}</p>
           </li>
         ))}
       </ul>
@@ -30,7 +36,7 @@ export default function ServiceGuide({ pageKey }) {
           <h3>À indiquer dans le message</h3>
           <ul className="svc-guide__list">
             {guide.fournir.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item}>{text(item)}</li>
             ))}
           </ul>
         </div>
@@ -40,7 +46,7 @@ export default function ServiceGuide({ pageKey }) {
             <li>Décrivez la panne dans le formulaire, ou appelez le {config.telephone}.</li>
             <li>Le diagnostic est gratuit. Le prix est annoncé avant toute réparation.</li>
             <li>
-              {config.delai}. Déplacement offert jusqu’à 10 km, au-delà dès 15 €.
+              {config.delai}. Déplacement {travelFree === 'Offert' ? 'offert' : travelFree} jusqu’à {OFFICIAL.travel.freeWithinKm} km, au-delà {travelBeyond}.
             </li>
           </ol>
           {g && (
@@ -75,8 +81,8 @@ export default function ServiceGuide({ pageKey }) {
       <div className="svc-guide__faq">
         {guide.faq.map((f) => (
           <details key={f.q}>
-            <summary>{f.q}</summary>
-            <p>{f.r}</p>
+            <summary>{text(f.q)}</summary>
+            <p>{text(f.r)}</p>
           </details>
         ))}
       </div>
