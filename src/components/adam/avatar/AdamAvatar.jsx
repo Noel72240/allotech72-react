@@ -53,7 +53,9 @@ export default function AdamAvatar({
       || motion === 'replying'
       || expression === ADAM_AVATAR_STATES.WAVE
     ))
-  const videoSrc = !videoFailed && !reduceMotion && videoAllowed
+  const narrow = typeof window !== 'undefined'
+    && window.matchMedia('(max-width: 760px)').matches
+  const videoSrc = !videoFailed && !reduceMotion && !narrow && videoAllowed
     ? getAvatarVideoSrc(expression, motion)
     : null
   const useVideo = Boolean(alive && videoSrc)
@@ -77,9 +79,11 @@ export default function AdamAvatar({
 
   useEffect(() => {
     if (assetsPreloaded) return undefined
-    preloadAvatarAssets()
-    assetsPreloaded = true
-    return undefined
+    const id = window.setTimeout(() => {
+      assetsPreloaded = true
+      preloadAvatarAssets()
+    }, 8000)
+    return () => window.clearTimeout(id)
   }, [])
 
   useEffect(() => {
@@ -158,9 +162,9 @@ export default function AdamAvatar({
               muted
               loop
               playsInline
-              preload="auto"
+              preload="metadata"
               disablePictureInPicture
-              aria-label={alt}
+              aria-hidden="true"
               onError={() => setVideoFailed(true)}
             />
           ) : (

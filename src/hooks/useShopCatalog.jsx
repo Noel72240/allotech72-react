@@ -1,5 +1,8 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react'
+import { useLocation } from 'react-router-dom'
 import { fetchShopProducts, fetchShopSettings } from '../lib/shop.js'
+
+const SHOP_PATH = /^\/(boutique|panier|admin|vente)/
 
 const ShopCatalogContext = createContext(null)
 
@@ -31,7 +34,24 @@ export function ShopCatalogProvider({ children }) {
   }, [])
 
   useEffect(() => {
-    refresh()
+    if (SHOP_PATH.test(window.location.pathname)) {
+      refresh()
+      return undefined
+    }
+    let cancelled = false
+    fetchShopSettings()
+      .then((sett) => {
+        if (!cancelled) setSettings(sett)
+      })
+      .catch((e) => {
+        if (!cancelled) setError(e?.message || 'Erreur chargement boutique')
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
   }, [refresh])
 
   const getProducts = useCallback(
@@ -62,6 +82,16 @@ export function ShopCatalogProvider({ children }) {
       {children}
     </ShopCatalogContext.Provider>
   )
+}
+
+/** Charge les fiches produits seulement sur les pages boutique, panier, vente ou admin. */
+export function ShopCatalogRoute() {
+  const { pathname } = useLocation()
+  const { refresh, products } = useShopCatalog()
+  useEffect(() => {
+    if (SHOP_PATH.test(pathname) && products.length === 0) refresh()
+  }, [pathname, products.length, refresh])
+  return null
 }
 
 export function useShopCatalog() {

@@ -194,7 +194,7 @@ export default function Background() {
         }
       }
 
-      animId = requestAnimationFrame(frame)
+      if (!mobile && !reduce) animId = requestAnimationFrame(frame)
     }
     frame()
 

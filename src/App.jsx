@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Helmet }                        from 'react-helmet-async'
 import config, { siteDomainForEmail, fullName } from './config.js'
 import { getActiveHomeNews } from './lib/shop.js'
-import { useShopCatalog } from './hooks/useShopCatalog.jsx'
+import { ShopCatalogRoute, useShopCatalog } from './hooks/useShopCatalog.jsx'
 
 import Background   from './components/Background.jsx'
 import Cursor       from './components/Cursor.jsx'
@@ -11,22 +11,22 @@ import Nav          from './components/Nav.jsx'
 import Hero         from './components/Hero.jsx'
 import DirectLine   from './components/DirectLine.jsx'
 import TrustBand    from './components/TrustBand.jsx'
-import NewsCarousel from './components/NewsCarousel.jsx'
-import Services     from './components/Services.jsx'
 import ProblemMatch from './components/ProblemMatch.jsx'
-import Formules     from './components/Formules.jsx'
-import TarifsPreview from './components/TarifsPreview.jsx'
-import Engagements  from './components/Engagements.jsx'
 import PortalTeaser from './components/PortalTeaser.jsx'
-import QreateurPromo from './components/QreateurPromo.jsx'
-import Avantages    from './components/Avantages.jsx'
-import About        from './components/About.jsx'
-import Zone         from './components/Zone.jsx'
-import SeoLocalTeaser from './components/SeoLocalTeaser.jsx'
-import Clients      from './components/Clients.jsx'
-import Avis         from './components/Avis.jsx'
-import FaqHome      from './components/FaqHome.jsx'
-import Contact      from './components/Contact.jsx'
+const NewsCarousel = lazy(() => import('./components/NewsCarousel.jsx'))
+const Services = lazy(() => import('./components/Services.jsx'))
+const Formules = lazy(() => import('./components/Formules.jsx'))
+const TarifsPreview = lazy(() => import('./components/TarifsPreview.jsx'))
+const Engagements = lazy(() => import('./components/Engagements.jsx'))
+const QreateurPromo = lazy(() => import('./components/QreateurPromo.jsx'))
+const Avantages = lazy(() => import('./components/Avantages.jsx'))
+const About = lazy(() => import('./components/About.jsx'))
+const Zone = lazy(() => import('./components/Zone.jsx'))
+const SeoLocalTeaser = lazy(() => import('./components/SeoLocalTeaser.jsx'))
+const Clients = lazy(() => import('./components/Clients.jsx'))
+const Avis = lazy(() => import('./components/Avis.jsx'))
+const FaqHome = lazy(() => import('./components/FaqHome.jsx'))
+const Contact = lazy(() => import('./components/Contact.jsx'))
 import Footer       from './components/Footer.jsx'
 import Modals       from './components/Modals.jsx'
 import CookieBanner from './components/CookieBanner.jsx'
@@ -259,6 +259,28 @@ function SeoHome() {
 // ─────────────────────────────────────────────
 // Page d'accueil
 // ─────────────────────────────────────────────
+function AfterPaint({ children }) {
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    const reveal = () => setShow(true)
+    if (window.location.hash) reveal()
+    window.addEventListener('hashchange', reveal)
+    const id = window.setTimeout(reveal, 700)
+    return () => {
+      window.clearTimeout(id)
+      window.removeEventListener('hashchange', reveal)
+    }
+  }, [])
+  useEffect(() => {
+    if (!show || !window.location.hash) return undefined
+    const target = document.getElementById(window.location.hash.slice(1))
+    target?.scrollIntoView()
+    return undefined
+  }, [show])
+  if (!show) return null
+  return <Suspense fallback={null}>{children}</Suspense>
+}
+
 function Home() {
   const { settings } = useShopCatalog()
   const newsSlides = useMemo(() => {
@@ -306,22 +328,24 @@ function Home() {
         <TrustBand />
         <PortalTeaser />
         <ProblemMatch />
-        <NewsCarousel slides={newsSlides} />
-        <div className="container qreateur-home-wrap">
-          <QreateurPromo variant="home" />
-        </div>
-        <Formules />
-        <TarifsPreview />
-        <Services />
-        <Engagements />
-        <Avantages /><About /><Zone /><SeoLocalTeaser /><Clients /><Avis />
-        <FaqHome />
-        <Contact />
+        <AfterPaint>
+          <NewsCarousel slides={newsSlides} />
+          <div className="container qreateur-home-wrap">
+            <QreateurPromo variant="home" />
+          </div>
+          <Formules />
+          <TarifsPreview />
+          <Services />
+          <Engagements />
+          <Avantages /><About /><Zone /><SeoLocalTeaser /><Clients /><Avis />
+          <FaqHome />
+          <Contact />
+        </AfterPaint>
       </main>
       <Footer />
       <Modals />
       <CookieBanner />
-      <button id="btt" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>▲</button>
+      <button id="btt" type="button" aria-label="Haut de page" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>▲</button>
     </>
   )
 }
@@ -351,6 +375,7 @@ function DeferredAdam() {
 export default function App() {
   return (
     <BrowserRouter>
+      <ShopCatalogRoute />
       <ScrollToTop />
       <GoogleAnalytics />
       <ConfigBanner />
