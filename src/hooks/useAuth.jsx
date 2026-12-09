@@ -100,8 +100,16 @@ export function AuthProvider({ children }) {
   )
 }
 
+const AUTH_PENDING = {
+  session: null,
+  isLoggedIn: false,
+  authLoading: true,
+  loginError: '',
+  login: async () => false,
+  logout: async () => {},
+  changePassword: async () => ({ ok: false, msg: 'Connexion en cours.' }),
+}
+
 export function useAuth() {
-  const ctx = useContext(AuthContext)
-  if (!ctx) throw new Error('useAuth doit être utilisé dans <AuthProvider>')
-  return ctx
+  return useContext(AuthContext) || AUTH_PENDING
 }

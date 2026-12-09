@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import config from '../config.js'
-import { supabase, isSupabaseConfigured } from './supabase.js'
+import { isSupabaseConfigured } from './supabaseEnv.js'
 
 const LINKS = {
   'virus-malware': '/virus-malwares-depannage-le-mans',
@@ -41,14 +41,18 @@ export function usePublishedTariffs() {
   useEffect(() => {
     if (!isSupabaseConfigured) return undefined
     let cancelled = false
-    supabase
-      .from('tariff_items')
-      .select('id,label,price,note,requires_model,needs_part,part_price,sort_order')
-      .order('sort_order')
-      .then(({ data, error }) => {
-        if (cancelled || error || !data?.length) return
-        setRows(publishedRows(data))
-      })
+    import('./supabase.js').then(({ supabase }) => {
+      if (cancelled) return undefined
+      supabase
+        .from('tariff_items')
+        .select('id,label,price,note,requires_model,needs_part,part_price,sort_order')
+        .order('sort_order')
+        .then(({ data, error }) => {
+          if (cancelled || error || !data?.length) return
+          setRows(publishedRows(data))
+        })
+      return undefined
+    })
     return () => {
       cancelled = true
     }

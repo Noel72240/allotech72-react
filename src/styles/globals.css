@@ -7007,3 +7007,11 @@ button.bm {
   font-weight: 700;
 }
 
+@media (max-width: 950px) {
+  .home-later > *,
+  footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
+  }
+}
+

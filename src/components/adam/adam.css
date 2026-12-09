@@ -421,6 +421,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.adam-fab__avatar .adam-avatar__frame { background: transparent; }
+
 .adam-fab:hover {
   transform: translateY(-3px);
   filter: drop-shadow(0 8px 20px rgba(0, 207, 255, 0.22));

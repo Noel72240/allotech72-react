@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useShopCatalog } from '../../hooks/useShopCatalog.jsx'
+import { useShopCatalog } from '../../hooks/shopState.js'
 import config from '../../config.js'
 
 /** Bloque /boutique et /panier quand la boutique est désactivée (admin). */

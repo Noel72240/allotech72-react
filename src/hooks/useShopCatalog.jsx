@@ -1,10 +1,8 @@
-import { createContext, useContext, useState, useEffect, useCallback } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useState, useEffect, useCallback } from 'react'
 import { fetchShopProducts, fetchShopSettings } from '../lib/shop.js'
+import { ShopCatalogContext } from './shopState.js'
 
 const SHOP_PATH = /^\/(boutique|panier|admin|vente)/
-
-const ShopCatalogContext = createContext(null)
 
 export function ShopCatalogProvider({ children }) {
   const [products, setProducts] = useState([])
@@ -84,24 +82,4 @@ export function ShopCatalogProvider({ children }) {
   )
 }
 
-/** Charge les fiches produits seulement sur les pages boutique, panier, vente ou admin. */
-export function ShopCatalogRoute() {
-  const { pathname } = useLocation()
-  const { refresh, products } = useShopCatalog()
-  useEffect(() => {
-    if (SHOP_PATH.test(pathname) && products.length === 0) refresh()
-  }, [pathname, products.length, refresh])
-  return null
-}
-
-export function useShopCatalog() {
-  const ctx = useContext(ShopCatalogContext)
-  if (!ctx) throw new Error('useShopCatalog doit être utilisé dans <ShopCatalogProvider>')
-  return ctx
-}
-
-/** true si la boutique doit apparaître (nav, hero, etc.) */
-export function useShopVisible() {
-  const { settings, loading } = useShopCatalog()
-  return { shopVisible: settings.shopEnabled === true, loading }
-}
+export { useShopCatalog, useShopVisible, ShopCatalogRoute } from './shopState.js'

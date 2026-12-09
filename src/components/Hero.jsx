@@ -1,6 +1,7 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import config, { fullName } from '../config.js'
-import { useShopVisible } from '../hooks/useShopCatalog.jsx'
+import { useShopVisible } from '../hooks/shopState.js'
 import { openAdamOrContact } from '../lib/adamOpen.js'
 
 const ADAM_EXAMPLE = 'Mon PC ralentit depuis quelques jours. Je ne sais pas si c’est un virus ou un disque plein.'
@@ -190,8 +191,22 @@ function HeroShowcase() {
   )
 }
 
+function useNarrowLayout() {
+  const [narrow, setNarrow] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 950px)').matches,
+  )
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 950px)')
+    const onChange = () => setNarrow(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return narrow
+}
+
 export default function Hero() {
   const { shopVisible } = useShopVisible()
+  const narrow = useNarrowLayout()
   const communeCount = (config.communes || []).filter((c) => c && !String(c).startsWith('…')).length
   const proofs = [
     ...(config.proofs || []).filter((p) => !/5\s*★|5\/5/i.test(p.label)),
@@ -208,7 +223,7 @@ export default function Hero() {
               À domicile · {config.ville} · Sarthe
             </div>
 
-            <h1>
+            <h1 className="hero-h1" aria-hidden="true">
               Réparation PC, Mac<br />
               et téléphone<br />
               <span className="gt">Le Mans &amp; Sarthe</span>
@@ -282,9 +297,11 @@ export default function Hero() {
             )}
           </div>
 
-          <div className="hr">
-            <HeroShowcase />
-          </div>
+          {narrow ? null : (
+            <div className="hr">
+              <HeroShowcase />
+            </div>
+          )}
         </div>
       </div>
     </section>

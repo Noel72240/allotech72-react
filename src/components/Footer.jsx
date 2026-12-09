@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom'
 import { useCookies } from '../hooks/useCookies.jsx'
 import config, { fullName } from '../config.js'
 import { SEO_FOOTER_SECONDARY, SEO_PILLAR } from '../data/seoPages.js'
-import { useShopVisible } from '../hooks/useShopCatalog.jsx'
-import { openModal } from './Modals.jsx'
+import { useShopVisible } from '../hooks/shopState.js'
+import { openModal } from '../lib/legalModals.js'
 
 export default function Footer() {
   const { reset } = useCookies()

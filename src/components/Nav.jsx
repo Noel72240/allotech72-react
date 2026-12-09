@@ -7,7 +7,7 @@ import {
   SEO_PILLAR,
 } from '../data/seoPages.js'
 import CartNavButton from './shop/CartNavButton.jsx'
-import { useShopVisible } from '../hooks/useShopCatalog.jsx'
+import { useShopVisible } from '../hooks/shopState.js'
 
 export default function Nav() {
   const [open, setOpen] = useState(false)

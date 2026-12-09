@@ -46,10 +46,16 @@
 
     <style>
       body{margin:0;background:#040B14;color:#C8E8FF}
-      .boot-hero{max-width:920px;margin:0 auto;padding:110px 24px 48px}
-      .boot-hero h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.08;margin:0 0 20px;color:#fff}
-      .boot-hero .gt{color:#00CFFF}
-      .boot-hero a{color:#00CFFF}
+      .boot-title{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);color:#fff;font-family:Orbitron,sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:900;line-height:1.08}
+      .boot-title .gt{color:#00CFFF}
+      @media (max-width:950px){
+        .boot-title{position:fixed;top:157px;left:14px;right:14px;width:auto;height:auto;overflow:visible;clip:auto;z-index:5}
+        .hero-h1{visibility:hidden}
+      }
+      .boot-face{position:fixed;right:16px;bottom:109px;z-index:97000;width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:center 30%;pointer-events:none}
+      @media (min-width:481px) and (max-width:950px){.boot-face{bottom:111px}}
+      @media (min-width:951px){.boot-face{right:24px;bottom:118px}}
+      body:has(.adam-fab--open) .boot-face,body:has(.adam-avatar__video) .boot-face{visibility:hidden}
     </style>
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
@@ -85,13 +91,9 @@
     </script>
   </head>
   <body>
-    <div id="root">
-      <section class="boot-hero">
-        <h1>Réparation PC, Mac<br>et téléphone<br><span class="gt">Le Mans &amp; Sarthe</span></h1>
-        <p>Un PC qui ralentit, un téléphone qui ne charge plus, un virus ou un Wi-Fi qui coupe : Noël Liebault répare ça à domicile.</p>
-        <p><a href="/#contact">Décrire ma panne</a> · <a href="tel:+33613893967">Appeler — 06 13 89 39 67</a></p>
-      </section>
-    </div>
+    <img id="boot-face" class="boot-face" src="/adam/avatar/adam-wave-fab.webp" alt="" width="132" height="132" fetchpriority="high" decoding="async" />
+    <h1 class="boot-title">Réparation PC, Mac<br>et téléphone<br><span class="gt">Le Mans &amp; Sarthe</span></h1>
+    <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

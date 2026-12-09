@@ -1,4 +1,9 @@
-import { supabase, isSupabaseConfigured } from './supabase.js'
+import { supabase } from './supabase.js'
+import { isSupabaseConfigured } from './supabaseEnv.js'
+import { getProductStock } from './productStock.js'
+import { getActiveHomeNews, HOME_NEWS_SLOTS, normalizeHomeNews } from './homeNews.js'
+
+export { getProductStock, getActiveHomeNews, HOME_NEWS_SLOTS, normalizeHomeNews }
 import {
   SHOP_CATEGORIES,
   SHOP_PRODUCTS,
@@ -160,27 +165,6 @@ export function normalizeShopBanners(raw) {
 
 export function getActiveShopBanners(banners) {
   return normalizeShopBanners(banners).filter(b => b.enabled && b.image)
-}
-
-export const HOME_NEWS_SLOTS = 3
-
-export function normalizeHomeNews(raw) {
-  const list = Array.isArray(raw) ? raw : []
-  return Array.from({ length: HOME_NEWS_SLOTS }, (_, i) => ({
-    image: list[i]?.image?.trim() || '',
-    kicker: list[i]?.kicker?.trim() || '',
-    title: list[i]?.title?.trim() || '',
-    text: list[i]?.text?.trim() || '',
-    cta: list[i]?.cta?.trim() || '',
-    link: list[i]?.link?.trim() || '',
-    enabled: list[i]?.enabled !== false,
-  }))
-}
-
-export function getActiveHomeNews(raw) {
-  return normalizeHomeNews(raw).filter(
-    s => s.enabled && s.image && (s.title || s.text),
-  )
 }
 
 export async function fetchShopSettings() {
@@ -396,13 +380,6 @@ export async function uploadProductImage(file) {
   if (error) throw error
   const { data } = supabase.storage.from(SHOP_BUCKET).getPublicUrl(path)
   return data.publicUrl
-}
-
-/** null = stock illimité (pas de suivi) */
-export function getProductStock(product) {
-  if (!product || product.stock == null) return null
-  const n = Number(product.stock)
-  return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0
 }
 
 export function canAddToCart(product) {

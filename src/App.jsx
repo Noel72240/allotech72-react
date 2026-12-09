@@ -1,9 +1,9 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Helmet }                        from 'react-helmet-async'
 import config, { siteDomainForEmail, fullName } from './config.js'
-import { getActiveHomeNews } from './lib/shop.js'
-import { ShopCatalogRoute, useShopCatalog } from './hooks/useShopCatalog.jsx'
+import { getActiveHomeNews } from './lib/homeNews.js'
+import { ShopCatalogRoute, useShopCatalog } from './hooks/shopState.js'
 
 import Background   from './components/Background.jsx'
 import Cursor       from './components/Cursor.jsx'
@@ -28,14 +28,14 @@ const Avis = lazy(() => import('./components/Avis.jsx'))
 const FaqHome = lazy(() => import('./components/FaqHome.jsx'))
 const Contact = lazy(() => import('./components/Contact.jsx'))
 import Footer       from './components/Footer.jsx'
-import Modals       from './components/Modals.jsx'
+const Modals = lazy(() => import('./components/Modals.jsx'))
 import CookieBanner from './components/CookieBanner.jsx'
 
 import ConfigBanner from './components/ConfigBanner.jsx'
 import ScrollToTop  from './components/ScrollToTop.jsx'
 import GoogleAnalytics from './components/GoogleAnalytics.jsx'
 import ContactRedirect from './components/ContactRedirect.jsx'
-import NotFound  from './pages/NotFound.jsx'
+const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 import ShopGate from './components/shop/ShopGate.jsx'
 import StickyCallBar from './components/StickyCallBar.jsx'
 
@@ -261,14 +261,21 @@ function SeoHome() {
 // ─────────────────────────────────────────────
 function AfterPaint({ children }) {
   const [show, setShow] = useState(false)
+  const sentinel = useRef(null)
   useEffect(() => {
     const reveal = () => setShow(true)
     if (window.location.hash) reveal()
     window.addEventListener('hashchange', reveal)
-    const id = window.setTimeout(reveal, 700)
+    const el = sentinel.current
+    const obs = el
+      ? new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) reveal()
+        })
+      : null
+    if (el) obs.observe(el)
     return () => {
-      window.clearTimeout(id)
       window.removeEventListener('hashchange', reveal)
+      obs?.disconnect()
     }
   }, [])
   useEffect(() => {
@@ -277,8 +284,12 @@ function AfterPaint({ children }) {
     target?.scrollIntoView()
     return undefined
   }, [show])
-  if (!show) return null
-  return <Suspense fallback={null}>{children}</Suspense>
+  return (
+    <>
+      <div ref={sentinel} aria-hidden="true" />
+      {show ? <Suspense fallback={null}>{children}</Suspense> : null}
+    </>
+  )
 }
 
 function Home() {
@@ -329,21 +340,23 @@ function Home() {
         <PortalTeaser />
         <ProblemMatch />
         <AfterPaint>
-          <NewsCarousel slides={newsSlides} />
-          <div className="container qreateur-home-wrap">
-            <QreateurPromo variant="home" />
+          <div className="home-later">
+            <NewsCarousel slides={newsSlides} />
+            <div className="container qreateur-home-wrap">
+              <QreateurPromo variant="home" />
+            </div>
+            <Formules />
+            <TarifsPreview />
+            <Services />
+            <Engagements />
+            <Avantages /><About /><Zone /><SeoLocalTeaser /><Clients /><Avis />
+            <FaqHome />
+            <Contact />
           </div>
-          <Formules />
-          <TarifsPreview />
-          <Services />
-          <Engagements />
-          <Avantages /><About /><Zone /><SeoLocalTeaser /><Clients /><Avis />
-          <FaqHome />
-          <Contact />
         </AfterPaint>
       </main>
       <Footer />
-      <Modals />
+      <LegalModals />
       <CookieBanner />
       <button id="btt" type="button" aria-label="Haut de page" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>▲</button>
     </>
@@ -353,6 +366,21 @@ function Home() {
 // ─────────────────────────────────────────────
 // App Root
 // ─────────────────────────────────────────────
+function LegalModals() {
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    const open = () => setShow(true)
+    window.addEventListener('at72-load-modals', open)
+    return () => window.removeEventListener('at72-load-modals', open)
+  }, [])
+  if (!show) return null
+  return (
+    <Suspense fallback={null}>
+      <Modals />
+    </Suspense>
+  )
+}
+
 function DeferredAdam() {
   const [ready, setReady] = useState(false)
   useEffect(() => {

@@ -1,4 +1,4 @@
-import { isSupabaseConfigured } from '../lib/supabase.js'
+import { isSupabaseConfigured } from '../lib/supabaseEnv.js'
 
 /** Affiché si le build n’a pas reçu VITE_SUPABASE_* (sinon l’app plantait avant tout rendu). */
 export default function ConfigBanner() {

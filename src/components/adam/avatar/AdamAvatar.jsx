@@ -55,6 +55,7 @@ export default function AdamAvatar({
     ))
   const narrow = typeof window !== 'undefined'
     && window.matchMedia('(max-width: 760px)').matches
+  const isFab = className.includes('adam-fab__avatar')
   const videoSrc = !videoFailed && !reduceMotion && !narrow && videoAllowed
     ? getAvatarVideoSrc(expression, motion)
     : null
@@ -167,7 +168,7 @@ export default function AdamAvatar({
               aria-hidden="true"
               onError={() => setVideoFailed(true)}
             />
-          ) : (
+          ) : isFab && narrow ? null : (
             <>
               <img
                 className="adam-avatar__img"

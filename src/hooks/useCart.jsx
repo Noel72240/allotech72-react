@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react'
-import { useShopCatalog } from './useShopCatalog.jsx'
-import { getProductStock } from '../lib/shop.js'
+import { useShopCatalog } from './shopState.js'
+import { getProductStock } from '../lib/productStock.js'
 
 const STORAGE_KEY = 'allotech72_cart_v1'
 const CartContext = createContext(null)

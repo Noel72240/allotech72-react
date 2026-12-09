@@ -7,7 +7,7 @@ import Background   from './Background.jsx'
 import Cursor       from './Cursor.jsx'
 import Nav          from './Nav.jsx'
 import Footer       from './Footer.jsx'
-import Modals       from './Modals.jsx'
+import Modals from './Modals.jsx'
 import CookieBanner from './CookieBanner.jsx'
 import SeoSidebar   from './SeoSidebar.jsx'
 import MobileCartBar from './shop/MobileCartBar.jsx'
@@ -15,7 +15,7 @@ import config       from '../config.js'
 import { isSeoHubPath } from '../data/seoPages.js'
 import { seoFor } from '../data/seoMeta.js'
 import { fillPublishedPrices, usePublishedTariffs } from '../lib/tariffs.js'
-import { useShopVisible } from '../hooks/useShopCatalog.jsx'
+import { useShopVisible } from '../hooks/shopState.js'
 
 function resolvePageTitle(title, brand) {
   if (!title) return brand

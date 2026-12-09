@@ -1,4 +1,4 @@
-import { isSupabaseConfigured } from './supabase.js'
+import { isSupabaseConfigured } from './supabaseEnv.js'
 import { ADAM_SESSION_KEY } from '../config/adam.js'
 
 /** Client Adam — interface unique front ↔ Edge Function (aucune logique agent) */
