@@ -1,0 +1,13 @@
+Activation serveur BV Mobilier
+
+1. Ajouter api/bv-mobilier.js au projet Noel72240/allotech72-react puis déployer sur Vercel.
+2. Le service utilise les variables Vercel déjà prévues VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY. Aucune clé service_role ni mot de passe dans le code.
+3. Exécuter supabase/bv-mobilier-catalogue.sql dans SQL Editor une seule fois. La fonction is_site_admin() doit exister.
+4. Sur chaque PC, ouvrir Synchronisation PC et connecter le même compte administrateur ALLOTECH72. Ne pas communiquer le mot de passe dans une conversation.
+5. Tester une nouvelle fiche publique ajoutée sur un poste, puis réception sur le second. Vérifier que les fichiers catalogue.json contenant les stocks restent inchangés.
+
+La connexion travaille via https://www.allotech72.fr/api/bv-mobilier. Les jetons sont protégés par DPAPI sur le compte Windows du poste. La synchronisation automatique est active toutes les 5 minutes pendant que BV Mobilier est ouvert et connecté. Catalogue de base inclus sur les deux postes : seules les nouvelles fiches publiques sont échangées.
+
+Limites actuelles : 3 Mo par instantané et réponse, 100 connexions/postes maximum, pas de propagation des suppressions ni des modifications locales, pas de synchronisation des prix magasin, stocks, exposition, notes ou inventaires. Une erreur laisse les données locales intactes.
+
+Validation locale : vérification réelle du listing Bureau Vallée, tests de séparation des stocks et notifications, fenêtre native testée séparément. La connexion distante complète doit être testée après déploiement et migration avec le compte administrateur.
