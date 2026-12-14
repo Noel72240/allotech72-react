@@ -56,7 +56,7 @@ export default function About() {
               <div className="sbn">{config.services.length}+</div>
               <div><h3>Types de services</h3><p>PC, Mac, téléphones, tablettes, sites internet, apps mobiles.</p></div>
             </div>
-            <div style={{ padding: 20, background: 'rgba(43,255,154,.05)', border: '1px solid rgba(43,255,154,.18)', borderRadius: 14 }}>
+            <div style={{ padding: 20, background: 'rgba(20, 201, 138,.05)', border: '1px solid rgba(20, 201, 138,.18)', borderRadius: 14 }}>
               <p style={{ color: 'var(--g)', fontSize: '.85rem', fontWeight: 700, marginBottom: 6 }}>
                 ✓ {config.garantie?.titre || 'Garantie Proximité'}
               </p>

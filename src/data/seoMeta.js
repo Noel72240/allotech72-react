@@ -3,6 +3,13 @@
  * Titres ~50–60 car. (sans téléphone). Descriptions ~150–160 car.
  */
 export const SEO_META = {
+  '/assistance': {
+    title: 'Assistance à distance Windows | Allotech72',
+    description:
+      'Téléchargez Allotech72 Assistance pour Windows. Noël prend la main sur votre PC après votre accord : identifiant à communiquer, puis clic sur Accepter.',
+    ogTitle: 'Assistance à distance Allotech72',
+    crumb: 'Assistance',
+  },
   '/': {
     title: 'Dépannage informatique Le Mans & Sarthe | Allotech72',
     description:

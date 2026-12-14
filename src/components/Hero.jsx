@@ -121,8 +121,8 @@ function HeroShowcase() {
                       <path d="M0 22 C12 18 18 8 30 12 S48 26 60 16 S84 2 96 10 S112 20 120 14" fill="none" stroke="url(#heroChartGrad)" strokeWidth="2" />
                       <defs>
                         <linearGradient id="heroChartGrad" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
-                          <stop stopColor="#00CFFF" />
-                          <stop offset="1" stopColor="#2BFF9A" />
+                          <stop stopColor="#00B4E0" />
+                          <stop offset="1" stopColor="#14C98A" />
                         </linearGradient>
                       </defs>
                     </svg>

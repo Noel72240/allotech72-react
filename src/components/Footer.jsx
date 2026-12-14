@@ -52,6 +52,7 @@ export default function Footer() {
               {shopVisible && (
                 <li><Link to="/boutique">Boutique (neuf &amp; occasion)</Link></li>
               )}
+              <li><Link to="/assistance">Assistance à distance</Link></li>
               <li><a href="/qreateur/">Qréateur Pro — logiciel QR</a></li>
               <li><Link to="/location">Location de matériel</Link></li>
               <li><Link to="/depannage-informatique-lombron">Dépannage Lombron</Link></li>

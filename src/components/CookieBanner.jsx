@@ -11,7 +11,7 @@ export default function CookieBanner() {
   const btnBase = {
     padding: '11px 24px', borderRadius: 8,
     cursor: 'pointer', fontWeight: 700, fontSize: '.82rem',
-    fontFamily: "'Outfit',sans-serif",
+    fontFamily: "'Manrope',sans-serif",
     transition: 'all .2s',
     outline: 'none',
     WebkitTapHighlightColor: 'transparent',
@@ -22,9 +22,9 @@ export default function CookieBanner() {
     <div style={{
       position: 'fixed', bottom: 0, left: 0, right: 0,
       zIndex: 99000,
-      background: 'rgba(5,14,28,0.97)',
+      background: 'rgba(255, 255, 255, 0.97)',
       backdropFilter: 'blur(20px)',
-      borderTop: '1px solid rgba(0,207,255,0.2)',
+      borderTop: '1px solid rgba(0, 180, 224,0.2)',
       padding: '18px 20px',
       boxShadow: '0 -8px 40px rgba(0,0,0,0.5)',
     }}>
@@ -34,7 +34,7 @@ export default function CookieBanner() {
           /* ── VUE SIMPLE ── */
           <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:14 }}>
             <div style={{ flex:1, minWidth:260 }}>
-              <p style={{ color:'#fff', fontWeight:700, marginBottom:6, fontFamily:"'Orbitron',sans-serif", fontSize:'.82rem' }}>
+              <p style={{ color:'#152033', fontWeight:700, marginBottom:6, fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'.82rem' }}>
                 🍪 Ce site utilise des cookies
               </p>
               <p style={{ color:'var(--dim)', fontSize:'.8rem', lineHeight:1.6 }}>
@@ -55,7 +55,7 @@ export default function CookieBanner() {
                 style={{
                   ...btnBase,
                   background: 'transparent',
-                  border: '1px solid rgba(0,207,255,0.35)',
+                  border: '1px solid rgba(0, 180, 224,0.35)',
                   color: 'var(--tx)',
                 }}
               >
@@ -67,12 +67,12 @@ export default function CookieBanner() {
                 onClick={accept}
                 style={{
                   ...btnBase,
-                  background: 'linear-gradient(135deg,#00CFFF,#00AEEF)',
+                  background: 'linear-gradient(135deg,#00B4E0,#0096C4)',
                   border: 'none',
-                  color: '#040B14',
-                  fontFamily: "'Orbitron',sans-serif",
+                  color: '#F4F6FB',
+                  fontFamily: "'Plus Jakarta Sans',sans-serif",
                   fontSize: '.78rem',
-                  boxShadow: '0 4px 16px rgba(0,207,255,0.35)',
+                  boxShadow: '0 4px 16px rgba(0, 180, 224,0.35)',
                 }}
               >
                 Accepter
@@ -84,7 +84,7 @@ export default function CookieBanner() {
           /* ── VUE DÉTAILLÉE ── */
           <div>
             <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
-              <p style={{ color:'#fff', fontWeight:700, fontFamily:"'Orbitron',sans-serif", fontSize:'.85rem' }}>
+              <p style={{ color:'#152033', fontWeight:700, fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'.85rem' }}>
                 🍪 Gestion des cookies
               </p>
               <button
@@ -108,9 +108,9 @@ export default function CookieBanner() {
                 },
                 { titre:'Marketing',   badge:'Non actifs',     badgeColor:'var(--dim)', txt:'Aucun cookie publicitaire ou de retargeting utilisé.' },
               ].map(c => (
-                <div key={c.titre} style={{ background:'rgba(0,207,255,0.04)', border:'1px solid rgba(0,207,255,0.14)', borderRadius:10, padding:'12px 14px' }}>
+                <div key={c.titre} style={{ background:'rgba(0, 180, 224,0.04)', border:'1px solid rgba(0, 180, 224,0.14)', borderRadius:10, padding:'12px 14px' }}>
                   <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:6 }}>
-                    <span style={{ color:'#fff', fontWeight:700, fontSize:'.8rem' }}>{c.titre}</span>
+                    <span style={{ color:'#152033', fontWeight:700, fontSize:'.8rem' }}>{c.titre}</span>
                     <span style={{ color:c.badgeColor, fontSize:'.7rem', fontWeight:600 }}>{c.badge}</span>
                   </div>
                   <p style={{ color:'var(--dim)', fontSize:'.76rem', lineHeight:1.5 }}>{c.txt}</p>
@@ -123,10 +123,10 @@ export default function CookieBanner() {
             </p>
 
             <div style={{ display:'flex', gap:10, justifyContent:'flex-end', flexWrap:'wrap' }}>
-              <button onClick={reject} style={{ ...btnBase, background:'transparent', border:'1px solid rgba(0,207,255,0.3)', color:'var(--tx)' }}>
+              <button onClick={reject} style={{ ...btnBase, background:'transparent', border:'1px solid rgba(0, 180, 224,0.3)', color:'var(--tx)' }}>
                 Refuser tout
               </button>
-              <button onClick={accept} style={{ ...btnBase, background:'linear-gradient(135deg,#00CFFF,#00AEEF)', border:'none', color:'#040B14', fontFamily:"'Orbitron',sans-serif", fontSize:'.78rem', boxShadow:'0 4px 16px rgba(0,207,255,0.3)' }}>
+              <button onClick={accept} style={{ ...btnBase, background:'linear-gradient(135deg,#00B4E0,#0096C4)', border:'none', color:'#F4F6FB', fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'.78rem', boxShadow:'0 4px 16px rgba(0, 180, 224,0.3)' }}>
                 Accepter
               </button>
             </div>

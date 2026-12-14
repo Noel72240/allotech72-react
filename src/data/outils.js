@@ -6,9 +6,9 @@ export const ANYDESK = {
 }
 
 export const ANYDESK_STEPS = [
-  { n: '1', title: 'Téléchargez AnyDesk', desc: 'Installez le logiciel gratuit sur votre PC ou Mac.' },
-  { n: '2', title: 'Appelez ALLOTECH72', desc: 'Contactez-moi au 06 13 89 39 67 ou via le formulaire.' },
-  { n: '3', title: 'Connexion sécurisée', desc: 'Vous me communiquez votre code — j\'interviens à distance.' },
+  { n: '1', title: 'Téléchargez Allotech72 Assistance', desc: 'Installez le logiciel sur le PC Windows à dépanner.' },
+  { n: '2', title: 'Appelez ALLOTECH72', desc: 'Contactez-moi au 06 13 89 39 67 et donnez l’identifiant affiché.' },
+  { n: '3', title: 'Votre accord', desc: 'Cliquez sur Accepter. Sans ce clic, la prise en main ne démarre pas.' },
 ]
 
 export const OUTILS_CATEGORIES = [
@@ -370,13 +370,24 @@ export const OUTILS = [
 
   // ── Assistance à distance ────────────────────────────────
   {
+    id: 'allotech-assistance',
+    name: 'Allotech72 Assistance',
+    icon: '🖥️',
+    category: 'distance',
+    featured: true,
+    recommended: true,
+    description: 'Le logiciel d’Allotech72 pour une prise en main à distance sur Windows. Vous donnez votre identifiant, puis vous cliquez sur Accepter.',
+    features: ['Avec votre accord', 'Windows 10 et 11', 'Sans limite de temps', 'Édité par Allotech72'],
+    url: '/telechargements/Allotech72-Assistance-Setup.exe',
+  },
+  {
     id: 'anydesk',
     name: 'AnyDesk',
     icon: '🖥️',
     logo: ANYDESK.logo,
     category: 'distance',
-    featured: true,
-    recommended: true,
+    featured: false,
+    recommended: false,
     description: 'Permet à ALLOTECH72 de prendre la main à distance sur votre ordinateur pour diagnostiquer et résoudre rapidement certains problèmes sans déplacement.',
     features: ['Assistance rapide', 'Connexion sécurisée', 'Windows / Mac / Linux', 'Très simple à utiliser'],
     url: ANYDESK.url,
@@ -434,8 +445,8 @@ export const OUTILS_FAQ = [
     a: 'LibreOffice remplace Word / Excel / PowerPoint. 7-Zip gère les archives. SumatraPDF lit les PDF rapidement. VLC lit presque toutes les vidéos. Notepad++ est idéal pour notes et fichiers techniques.',
   },
   {
-    q: 'AnyDesk est-il sûr ? Dois-je laisser la session ouverte ?',
-    a: 'AnyDesk est sûr si vous validez la connexion et ne communiquez votre code qu’à une personne de confiance (ALLOTECH72). Fermez la session après l’intervention. Ne laissez jamais un accès permanent sans votre accord.',
+    q: 'Allotech72 Assistance est-il sûr ?',
+    a: 'La prise en main ne démarre qu’après votre clic sur Accepter. Communiquez l’identifiant uniquement à Allotech72. Fermez l’application à la fin de l’intervention.',
   },
   {
     q: 'Puis-je utiliser ces outils sur un Mac ?',
@@ -447,11 +458,11 @@ export const OUTILS_FAQ = [
   },
   {
     q: 'Comment obtenir une assistance informatique à distance ?',
-    a: 'Téléchargez AnyDesk, installez-le, puis contactez ALLOTECH72 au 06 13 89 39 67 ou via le formulaire. Vous communiquez votre code pour une prise en main sécurisée.',
+    a: 'Téléchargez Allotech72 Assistance sur cette page, installez-le, puis appelez le 06 13 89 39 67. Donnez l’identifiant affiché et cliquez sur Accepter.',
   },
   {
     q: 'Comment ALLOTECH72 intervient à distance ?',
-    a: 'Après installation d’AnyDesk, vous me communiquez votre code de session. Je me connecte avec votre accord pour messagerie, virus, Windows, imprimantes ou bureautique — sans déplacement.',
+    a: 'Après installation d’Allotech72 Assistance, vous me communiquez l’identifiant. Je me connecte avec votre accord pour messagerie, virus, Windows, imprimantes ou bureautique — sans déplacement.',
   },
   {
     q: 'Combien-vous aussi intervenir à domicile en Sarthe ?',

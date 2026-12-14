@@ -10,8 +10,8 @@ import {
   REMOTE_SERVICES,
   ALLOTECH_SERVICES,
   ANYDESK,
-  ANYDESK_STEPS,
 } from '../data/outils.js'
+import { ASSISTANCE_DOWNLOAD, ASSISTANCE_STEPS } from '../data/assistance.js'
 
 const SEO_TITLE = 'Outils informatiques gratuits - Diagnostic PC et assistance à distance | ALLOTECH72'
 const SEO_DESC =
@@ -38,11 +38,12 @@ function AnyDeskShowcase() {
         <div className="anydesk-showcase-main">
           <p className="anydesk-eyebrow">Assistance informatique à distance</p>
           <h2 id="anydesk-title">
-            Intervention rapide avec <span className="anydesk-red">AnyDesk</span>
+            Intervention rapide avec <span className="anydesk-red">Allotech72 Assistance</span>
           </h2>
           <p className="anydesk-lead">
-            <strong>{config.brand}</strong> peut prendre la main sur votre ordinateur à distance pour résoudre
+            <strong>{config.brand}</strong> prend la main sur votre PC Windows à distance pour résoudre
             de nombreux problèmes <strong>sans déplacement</strong> — messagerie, virus, Windows, imprimantes…
+            La connexion ne démarre qu’après votre clic sur Accepter.
           </p>
           <ul className="outils-check-list anydesk-services">
             {REMOTE_SERVICES.map(s => (
@@ -51,7 +52,7 @@ function AnyDeskShowcase() {
           </ul>
 
           <ol className="anydesk-steps">
-            {ANYDESK_STEPS.map(step => (
+            {ASSISTANCE_STEPS.map(step => (
               <li key={step.n}>
                 <span className="anydesk-step-n">{step.n}</span>
                 <div>
@@ -65,13 +66,11 @@ function AnyDeskShowcase() {
 
         <div className="anydesk-showcase-cta">
           <a
-            href={ANYDESK.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={ASSISTANCE_DOWNLOAD}
             className="anydesk-btn-primary"
+            download
           >
-            <img src={ANYDESK.logo} alt="" className="anydesk-btn-logo" aria-hidden />
-            Télécharger AnyDesk
+            Télécharger Allotech72 Assistance
           </a>
           <Link to="/contact" className="bm bo anydesk-btn-secondary">
             Contacter ALLOTECH72
@@ -79,7 +78,7 @@ function AnyDeskShowcase() {
           <a href={`tel:${config.telBrut}`} className="anydesk-phone">
             📞 {config.telephone}
           </a>
-          <p className="anydesk-cta-hint">Gratuit · Windows · Mac · Linux</p>
+          <p className="anydesk-cta-hint">Windows 10 et 11 · avec votre accord</p>
         </div>
       </div>
     </section>

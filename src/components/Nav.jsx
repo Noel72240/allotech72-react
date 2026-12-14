@@ -48,11 +48,11 @@ export default function Nav() {
 
           <Link to="/" className="nav-brand" style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
             <img src="/logoat72.png" alt="Allotech72" style={{ width: 44, height: 44, objectFit: 'contain' }} />
-            <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
-              <span style={{ fontFamily: "'Orbitron',sans-serif", fontWeight: 800, fontSize: '1.15rem', background: 'linear-gradient(90deg,#00CFFF,#2BFF9A)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+            <div className="nav-brand__text">
+              <span className="nav-brand__name">
                 Allotech72
               </span>
-              <span style={{ fontSize: '.55rem', color: 'rgba(180,205,230,0.55)', letterSpacing: '.18em', textTransform: 'uppercase', fontFamily: "'Outfit',sans-serif", fontWeight: 600, marginTop: 4 }}>
+              <span className="nav-brand__tag">
                 Dépannage & Web
               </span>
             </div>
@@ -152,6 +152,7 @@ export default function Nav() {
               {shopVisible && (
                 <Link to="/boutique" className={`nav-shop-cta${pageActive('/boutique') ? ' is-active' : ''}`}>Boutique</Link>
               )}
+              <Link to="/assistance" className={`nav-assist-cta${pageActive('/assistance') ? ' is-active' : ''}`}>Assistance</Link>
               <a href="/qreateur/" className="nav-qreateur-cta">Qréateur · 9,90&nbsp;€</a>
               <Link to="/location" className={`nav-shop-cta nav-location-cta${pageActive('/location') ? ' is-active' : ''}`}>Location</Link>
               {shopVisible && <CartNavButton />}
@@ -164,14 +165,14 @@ export default function Nav() {
               href={`tel:${config.telBrut}`}
               className="tel-mobile"
               style={{
-                background: 'linear-gradient(135deg,#00CFFF,#00AEEF)',
-                color: '#040B14',
+                background: 'linear-gradient(135deg,#00B4E0,#0096C4)',
+                color: '#F4F6FB',
                 fontWeight: 700,
                 padding: '7px 12px',
                 borderRadius: 8,
                 textDecoration: 'none',
                 fontSize: '.78rem',
-                fontFamily: "'Orbitron',sans-serif",
+                fontFamily: "'Plus Jakarta Sans',sans-serif",
                 whiteSpace: 'nowrap',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -202,6 +203,7 @@ export default function Nav() {
         {shopVisible && (
           <Link to="/boutique" className="mob-shop-cta" onClick={close}>🛒 Voir la boutique</Link>
         )}
+        <Link to="/assistance" className="mob-assist-cta" onClick={close}>Assistance à distance</Link>
         <a href="/qreateur/" className="mob-qreateur-cta" onClick={close}>✦ Qréateur Pro — 9,90&nbsp;€ à vie</a>
         <Link to="/location" className="mob-shop-cta mob-location-cta" onClick={close}>📦 Location matériel</Link>
         {config.portalRegister && (
@@ -244,7 +246,7 @@ export default function Nav() {
         <Link to="/actu" className={pageActive('/actu') ? 'nav-page-active' : ''} onClick={close}>Actu</Link>
         {shopVisible && <Link to="/panier" onClick={close}>Panier 🛒</Link>}
         <a href={home ? '#contact' : '/#contact'} onClick={close}>Contact</a>
-        <a href={`tel:${config.telBrut}`} style={{ color: 'var(--c)', fontFamily: "'Orbitron',sans-serif", fontSize: '1.2rem' }}>
+        <a href={`tel:${config.telBrut}`} style={{ color: 'var(--c)', fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '1.2rem' }}>
           📞 {config.telephone}
         </a>
       </div>

@@ -10,12 +10,12 @@ export default function NotFound() {
         textAlign: 'center', padding: '40px 20px',
       }}>
         <div style={{
-          fontFamily: "'Orbitron',sans-serif", fontSize: 'clamp(5rem,15vw,10rem)',
+          fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: 'clamp(5rem,15vw,10rem)',
           fontWeight: 900, color: 'var(--c)', opacity: .15, lineHeight: 1,
-          textShadow: '0 0 60px rgba(0,207,255,0.3)',
+          textShadow: '0 0 60px rgba(0, 180, 224,0.3)',
         }}>404</div>
         <div style={{ marginTop: -60 }}>
-          <h1 style={{ fontFamily: "'Orbitron',sans-serif", fontSize: 'clamp(1.4rem,3vw,2rem)', color: '#fff', marginBottom: 16 }}>
+          <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: 'clamp(1.4rem,3vw,2rem)', color:'#152033', marginBottom: 16 }}>
             Page introuvable
           </h1>
           <p style={{ color: 'var(--dim)', fontSize: '1rem', maxWidth: 400, marginBottom: 32 }}>

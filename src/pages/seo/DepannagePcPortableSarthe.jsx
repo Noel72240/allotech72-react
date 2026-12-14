@@ -38,7 +38,7 @@ export default function DepannagePcPortableSarthe() {
             <span>Dépannage PC portable</span>
           </nav>
           <div className="stag">Laptop & notebook — Sarthe</div>
-          <h1 style={{ fontFamily: "'Orbitron',sans-serif", fontSize: 'clamp(1.8rem,4vw,3rem)', fontWeight: 900, color: '#fff', lineHeight: 1.1, marginBottom: 20 }}>
+          <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: 'clamp(1.8rem,4vw,3rem)', fontWeight: 900, color:'#152033', lineHeight: 1.1, marginBottom: 20 }}>
             Dépannage <span style={{ color: 'var(--c)' }}>PC portable</span><br />en Sarthe
           </h1>
           <p style={{ color: 'var(--dim)', fontSize: '1rem', maxWidth: 600, margin: '0 auto 28px', lineHeight: 1.8 }}>
@@ -68,7 +68,7 @@ export default function DepannagePcPortableSarthe() {
           <Link to="/reparation-ordinateur-le-mans" style={{ color: 'var(--c)' }}>Réparation ordinateur Le Mans</Link>.
         </p>
 
-        <div style={{ textAlign: 'center', background: 'linear-gradient(135deg,rgba(0,207,255,0.08),rgba(43,255,154,0.05))', border: '1px solid rgba(0,207,255,0.2)', borderRadius: 24, padding: '36px 24px' }}>
+        <div style={{ textAlign: 'center', background: 'linear-gradient(135deg,rgba(0, 180, 224,0.08),rgba(20, 201, 138,0.05))', border: '1px solid rgba(0, 180, 224,0.2)', borderRadius: 24, padding: '36px 24px' }}>
           <h2 style={{ marginBottom: 12 }}>Portable en panne en <span className="c">Sarthe</span> ?</h2>
           <a href={`tel:${config.telBrut}`} className="bm bp">📞 {config.telephone}</a>
         </div>

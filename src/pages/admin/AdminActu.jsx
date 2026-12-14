@@ -13,10 +13,10 @@ import {
   formatActuDate,
 } from '../../lib/actu.js'
 
-const card = { background:'rgba(5,14,28,0.85)', border:'1px solid rgba(0,207,255,0.15)', borderRadius:20, padding:32, backdropFilter:'blur(20px)' }
-const inp  = { width:'100%', background:'rgba(0,207,255,0.04)', border:'1px solid rgba(0,207,255,0.18)', borderRadius:10, padding:'11px 15px', color:'var(--tx)', fontFamily:"'Outfit',sans-serif", fontSize:'.92rem', outline:'none' }
+const card = { background:'rgba(255, 255, 255, 0.85)', border:'1px solid rgba(0, 180, 224,0.15)', borderRadius:20, padding:32, backdropFilter:'blur(20px)' }
+const inp  = { width:'100%', background:'rgba(0, 180, 224,0.04)', border:'1px solid rgba(0, 180, 224,0.18)', borderRadius:10, padding:'11px 15px', color:'var(--tx)', fontFamily:"'Manrope',sans-serif", fontSize:'.92rem', outline:'none' }
 const lbl  = { display:'block', fontSize:'.72rem', fontWeight:700, color:'var(--dim)', marginBottom:6, letterSpacing:'.08em', textTransform:'uppercase' }
-const btnP = { background:'linear-gradient(135deg,#00CFFF,#00AEEF)', border:'none', color:'#040B14', padding:'11px 28px', borderRadius:10, fontFamily:"'Orbitron',sans-serif", fontWeight:700, fontSize:'.82rem', cursor:'pointer', transition:'all .2s' }
+const btnP = { background:'linear-gradient(135deg,#00B4E0,#0096C4)', border:'none', color:'#F4F6FB', padding:'11px 28px', borderRadius:10, fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:700, fontSize:'.82rem', cursor:'pointer', transition:'all .2s' }
 const btnD = { background:'rgba(255,80,80,0.12)', border:'1px solid rgba(255,80,80,0.3)', color:'#ff6b6b', width:34, height:34, borderRadius:'50%', cursor:'pointer', fontSize:'.85rem', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }
 
 const emptyForm = () => ({
@@ -30,8 +30,8 @@ const emptyForm = () => ({
 
 const Msg = ({ msg }) => msg ? (
   <div style={{ padding:'10px 14px', borderRadius:8, marginBottom:16, fontSize:'.82rem', fontWeight:600,
-    background: msg.ok ? 'rgba(43,255,154,0.1)' : 'rgba(255,80,80,0.1)',
-    border:`1px solid ${msg.ok ? 'rgba(43,255,154,0.3)':'rgba(255,80,80,0.3)'}`,
+    background: msg.ok ? 'rgba(20, 201, 138,0.1)' : 'rgba(255,80,80,0.1)',
+    border:`1px solid ${msg.ok ? 'rgba(20, 201, 138,0.3)':'rgba(255,80,80,0.3)'}`,
     color: msg.ok ? 'var(--g)' : '#ff6b6b',
   }}>{msg.txt}</div>
 ) : null
@@ -174,7 +174,7 @@ export default function AdminActu() {
   return (
     <div className="admin-dash-two-col" style={{ display:'grid', gridTemplateColumns:'1fr 1.4fr', gap:24, alignItems:'start' }}>
       <div className="admin-dash-card" style={card}>
-        <h3 style={{ color:'#fff', marginBottom:8, fontFamily:"'Orbitron',sans-serif", fontSize:'1rem' }}>
+        <h3 style={{ color:'#152033', marginBottom:8, fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1rem' }}>
           {editId ? '✏️ Modifier l\'actu' : '➕ Nouvelle actu'}
         </h3>
         <p style={{ color:'var(--dim)', fontSize:'.78rem', marginBottom:24, lineHeight:1.5 }}>
@@ -214,12 +214,12 @@ export default function AdminActu() {
             style={{ ...inp, padding:'9px 12px', cursor:'pointer' }}
           />
           {displayImage && (
-            <div style={{ marginTop:10, position:'relative', borderRadius:12, overflow:'hidden', height:140, border:'1px solid rgba(0,207,255,0.2)' }}>
+            <div style={{ marginTop:10, position:'relative', borderRadius:12, overflow:'hidden', height:140, border:'1px solid rgba(0, 180, 224,0.2)' }}>
               <img src={displayImage} alt="Aperçu" style={{ width:'100%', height:'100%', objectFit:'cover' }} />
               <button
                 type="button"
                 onClick={removeImage}
-                style={{ position:'absolute', top:8, right:8, ...btnD, width:30, height:30, fontSize:'.75rem', background:'rgba(4,11,20,0.85)' }}
+                style={{ position:'absolute', top:8, right:8, ...btnD, width:30, height:30, fontSize:'.75rem', background:'rgba(255, 255, 255, 0.85)' }}
                 title="Retirer l'image"
               >
                 ✕
@@ -275,7 +275,7 @@ export default function AdminActu() {
             <button
               type="button"
               onClick={resetForm}
-              style={{ ...btnP, background:'rgba(0,207,255,0.1)', color:'var(--tx)', border:'1px solid rgba(0,207,255,0.25)' }}
+              style={{ ...btnP, background:'rgba(0, 180, 224,0.1)', color:'var(--tx)', border:'1px solid rgba(0, 180, 224,0.25)' }}
             >
               Annuler
             </button>
@@ -286,7 +286,7 @@ export default function AdminActu() {
       <div>
         <div style={{ color:'var(--dim)', fontSize:'.78rem', fontWeight:700, letterSpacing:'.1em', textTransform:'uppercase', marginBottom:14, display:'flex', alignItems:'center', gap:10 }}>
           Actualités ({posts.length})
-          <button onClick={fetchPosts} style={{ background:'rgba(0,207,255,0.08)', border:'1px solid rgba(0,207,255,0.2)', color:'var(--c)', padding:'4px 12px', borderRadius:6, cursor:'pointer', fontSize:'.72rem' }}>🔄</button>
+          <button onClick={fetchPosts} style={{ background:'rgba(0, 180, 224,0.08)', border:'1px solid rgba(0, 180, 224,0.2)', color:'var(--c)', padding:'4px 12px', borderRadius:6, cursor:'pointer', fontSize:'.72rem' }}>🔄</button>
         </div>
 
         {loading ? (
@@ -296,10 +296,10 @@ export default function AdminActu() {
         ) : (
           <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
             {posts.map(p => (
-              <div key={p.id} style={{ background:'rgba(5,14,28,0.7)', border:'1px solid rgba(0,207,255,0.1)', borderRadius:14, padding:'16px 18px' }}>
+              <div key={p.id} style={{ background:'rgba(255, 255, 255, 0.7)', border:'1px solid rgba(0, 180, 224,0.1)', borderRadius:14, padding:'16px 18px' }}>
                 <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', gap:12 }}>
                   {p.imageUrl && (
-                    <div style={{ width:72, height:72, borderRadius:10, overflow:'hidden', flexShrink:0, border:'1px solid rgba(0,207,255,0.15)' }}>
+                    <div style={{ width:72, height:72, borderRadius:10, overflow:'hidden', flexShrink:0, border:'1px solid rgba(0, 180, 224,0.15)' }}>
                       <img src={p.imageUrl} alt="" style={{ width:'100%', height:'100%', objectFit:'cover' }} />
                     </div>
                   )}
@@ -307,16 +307,16 @@ export default function AdminActu() {
                     <div style={{ display:'flex', gap:8, alignItems:'center', flexWrap:'wrap', marginBottom:6 }}>
                       <span style={{
                         fontSize:'.65rem', fontWeight:700, padding:'3px 8px', borderRadius:4,
-                        background: p.published ? 'rgba(43,255,154,0.12)' : 'rgba(255,184,0,0.12)',
+                        background: p.published ? 'rgba(20, 201, 138,0.12)' : 'rgba(255,184,0,0.12)',
                         color: p.published ? 'var(--g)' : '#FFB800',
-                        border: `1px solid ${p.published ? 'rgba(43,255,154,0.3)' : 'rgba(255,184,0,0.3)'}`,
+                        border: `1px solid ${p.published ? 'rgba(20, 201, 138,0.3)' : 'rgba(255,184,0,0.3)'}`,
                       }}>
                         {p.published ? 'En ligne' : 'Brouillon'}
                       </span>
                       <span style={{ color:'var(--dim)', fontSize:'.72rem' }}>{formatActuDate(p.publishedAt)}</span>
                       <span style={{ color:'var(--dim)', fontSize:'.72rem' }}>{p.body.length} car.</span>
                     </div>
-                    <p style={{ color:'#fff', fontWeight:600, fontSize:'.9rem', marginBottom:6 }}>{p.title}</p>
+                    <p style={{ color:'#152033', fontWeight:600, fontSize:'.9rem', marginBottom:6 }}>{p.title}</p>
                     <p style={{ color:'var(--dim)', fontSize:'.78rem', lineHeight:1.5, overflow:'hidden', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical' }}>
                       {p.excerpt}
                     </p>
@@ -330,7 +330,7 @@ export default function AdminActu() {
                     <button
                       onClick={() => togglePublished(p)}
                       title={p.published ? 'Dépublier' : 'Publier'}
-                      style={{ ...btnD, width:36, borderRadius:8, background:'rgba(0,207,255,0.08)', border:'1px solid rgba(0,207,255,0.2)', color:'var(--c)' }}
+                      style={{ ...btnD, width:36, borderRadius:8, background:'rgba(0, 180, 224,0.08)', border:'1px solid rgba(0, 180, 224,0.2)', color:'var(--c)' }}
                     >
                       {p.published ? '👁' : '📝'}
                     </button>

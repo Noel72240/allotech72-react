@@ -102,9 +102,9 @@ export default function DepannageLeMansSEO() {
 
           {/* H1 optimisé */}
           <h1 style={{
-            fontFamily: "'Orbitron',sans-serif",
+            fontFamily: "'Plus Jakarta Sans',sans-serif",
             fontSize: 'clamp(1.8rem,4vw,3rem)',
-            fontWeight: 900, color: '#fff',
+            fontWeight: 900, color:'#152033',
             lineHeight: 1.1, marginBottom: 24,
           }}>
             Dépannage Informatique<br />
@@ -130,8 +130,8 @@ export default function DepannageLeMansSEO() {
               '⚡ Disponible 6j/7',
             ].map((b, i) => (
               <span key={i} style={{
-                background: 'rgba(0,207,255,0.07)',
-                border: '1px solid rgba(0,207,255,0.2)',
+                background: 'rgba(0, 180, 224,0.07)',
+                border: '1px solid rgba(0, 180, 224,0.2)',
                 color: 'var(--tx)', padding: '7px 16px',
                 borderRadius: 100, fontSize: '.8rem', fontWeight: 600,
               }}>{b}</span>
@@ -152,7 +152,7 @@ export default function DepannageLeMansSEO() {
               <div key={i} className="svc-card rev">
                 <div style={{ fontSize: '2.4rem', marginBottom: 16 }}>{s.ico}</div>
                 <h2 style={{
-                  fontFamily: "'Orbitron',sans-serif", color: 'var(--c)',
+                  fontFamily: "'Plus Jakarta Sans',sans-serif", color: 'var(--c)',
                   fontSize: '.95rem', fontWeight: 700, marginBottom: 12,
                 }}>{s.h2}</h2>
                 <p style={{ color: 'var(--dim)', fontSize: '.88rem', lineHeight: 1.75 }}>{s.texte}</p>
@@ -166,10 +166,10 @@ export default function DepannageLeMansSEO() {
 
         {/* ═══ ZONE D'INTERVENTION ═══ */}
         <div style={{
-          background: 'rgba(0,207,255,0.04)', border: '1px solid rgba(0,207,255,0.15)',
+          background: 'rgba(0, 180, 224,0.04)', border: '1px solid rgba(0, 180, 224,0.15)',
           borderRadius: 20, padding: '36px', marginBottom: 72,
         }}>
-          <h2 style={{ fontFamily: "'Orbitron',sans-serif", color: '#fff', fontSize: '1.2rem', marginBottom: 16 }}>
+          <h2 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", color:'#152033', fontSize: '1.2rem', marginBottom: 16 }}>
             Zone d'intervention — <span style={{ color: 'var(--c)' }}>Le Mans & Sarthe</span>
           </h2>
           <p style={{ color: 'var(--dim)', fontSize: '.92rem', lineHeight: 1.8, marginBottom: 20 }}>
@@ -191,14 +191,14 @@ export default function DepannageLeMansSEO() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {faq.map((f, i) => (
               <details key={i} style={{
-                background: 'rgba(5,14,28,0.7)',
-                border: '1px solid rgba(0,207,255,0.12)',
+                background: 'rgba(255, 255, 255, 0.7)',
+                border: '1px solid rgba(0, 180, 224,0.12)',
                 borderRadius: 14, overflow: 'hidden',
               }}>
                 <summary style={{
                   padding: '18px 22px', cursor: 'pointer',
-                  fontFamily: "'Orbitron',sans-serif", fontSize: '.88rem',
-                  fontWeight: 700, color: '#fff',
+                  fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '.88rem',
+                  fontWeight: 700, color:'#152033',
                   listStyle: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                 }}>
                   {f.q}
@@ -244,8 +244,8 @@ export default function DepannageLeMansSEO() {
         {/* ═══ CTA FINAL ═══ */}
         <div style={{
           textAlign: 'center',
-          background: 'linear-gradient(135deg,rgba(0,207,255,0.08),rgba(43,255,154,0.05))',
-          border: '1px solid rgba(0,207,255,0.2)',
+          background: 'linear-gradient(135deg,rgba(0, 180, 224,0.08),rgba(20, 201, 138,0.05))',
+          border: '1px solid rgba(0, 180, 224,0.2)',
           borderRadius: 24, padding: '48px 32px',
         }}>
           <h2 style={{ marginBottom: 16 }}>

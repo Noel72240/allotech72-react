@@ -40,7 +40,7 @@ export default function ReparationPCLeMans() {
             <span>Réparation ordinateur Le Mans</span>
           </nav>
           <div className="stag">PC & Mac — Le Mans & Sarthe</div>
-          <h1 style={{ fontFamily:"'Orbitron',sans-serif", fontSize:'clamp(1.8rem,4vw,3rem)', fontWeight:900, color:'#fff', lineHeight:1.1, marginBottom:20 }}>
+          <h1 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'clamp(1.8rem,4vw,3rem)', fontWeight:900, color:'#152033', lineHeight:1.1, marginBottom:20 }}>
             Réparation <span style={{ color:'var(--c)' }}>Ordinateur</span><br />Le Mans & Sarthe
           </h1>
           <p style={{ color:'var(--dim)', fontSize:'1rem', maxWidth:580, margin:'0 auto 32px', lineHeight:1.8 }}>
@@ -52,7 +52,7 @@ export default function ReparationPCLeMans() {
           </div>
           <div style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap', marginTop:28 }}>
             {['Diagnostic gratuit','Devis avant réparation','Garantie 30 jours','À domicile en Sarthe'].map((b,i) => (
-              <span key={i} style={{ background:'rgba(0,207,255,0.07)', border:'1px solid rgba(0,207,255,0.2)', color:'var(--tx)', padding:'6px 14px', borderRadius:100, fontSize:'.78rem', fontWeight:600 }}>{b}</span>
+              <span key={i} style={{ background:'rgba(0, 180, 224,0.07)', border:'1px solid rgba(0, 180, 224,0.2)', color:'var(--tx)', padding:'6px 14px', borderRadius:100, fontSize:'.78rem', fontWeight:600 }}>{b}</span>
             ))}
           </div>
         </div>
@@ -93,7 +93,7 @@ export default function ReparationPCLeMans() {
           </div>
         </div>
 
-        <div style={{ textAlign:'center', background:'linear-gradient(135deg,rgba(0,207,255,0.08),rgba(43,255,154,0.05))', border:'1px solid rgba(0,207,255,0.2)', borderRadius:24, padding:'40px 28px' }}>
+        <div style={{ textAlign:'center', background:'linear-gradient(135deg,rgba(0, 180, 224,0.08),rgba(20, 201, 138,0.05))', border:'1px solid rgba(0, 180, 224,0.2)', borderRadius:24, padding:'40px 28px' }}>
           <h2 style={{ marginBottom:14 }}>Votre ordinateur en panne à <span className="c">Le Mans</span> ?</h2>
           <p style={{ color:'var(--dim)', marginBottom:28 }}>Intervention à domicile — diagnostic — tarif transparent</p>
           <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}>

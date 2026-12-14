@@ -80,7 +80,7 @@ export default function DepannageInformatiqueSarthe() {
             <span>Dépannage informatique Sarthe</span>
           </nav>
           <div className="stag">Sarthe (72) — 352 communes · à domicile</div>
-          <h1 style={{ fontFamily: "'Orbitron',sans-serif", fontSize: 'clamp(1.8rem,4vw,3rem)', fontWeight: 900, color: '#fff', lineHeight: 1.1, marginBottom: 20 }}>
+          <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: 'clamp(1.8rem,4vw,3rem)', fontWeight: 900, color:'#152033', lineHeight: 1.1, marginBottom: 20 }}>
             Dépannage <span style={{ color: 'var(--c)' }}>informatique</span><br />en Sarthe
           </h1>
           <p style={{ color: 'var(--dim)', fontSize: '1rem', maxWidth: 640, margin: '0 auto 28px', lineHeight: 1.8 }}>
@@ -137,7 +137,7 @@ export default function DepannageInformatiqueSarthe() {
           </p>
         </section>
 
-        <div style={{ textAlign: 'center', background: 'linear-gradient(135deg,rgba(0,207,255,0.08),rgba(43,255,154,0.05))', border: '1px solid rgba(0,207,255,0.2)', borderRadius: 24, padding: '36px 24px', marginBottom: 8 }}>
+        <div style={{ textAlign: 'center', background: 'linear-gradient(135deg,rgba(0, 180, 224,0.08),rgba(20, 201, 138,0.05))', border: '1px solid rgba(0, 180, 224,0.2)', borderRadius: 24, padding: '36px 24px', marginBottom: 8 }}>
           <h2 style={{ marginBottom: 12 }}>Besoin d&apos;un dépannage en <span className="c">Sarthe</span> ?</h2>
           <p style={{ color: 'var(--dim)', marginBottom: 20 }}>Diagnostic gratuit · devis avant réparation · {config.delai}</p>
           <Link to="/#contact" className="bm bp">Décrire ma panne</Link>

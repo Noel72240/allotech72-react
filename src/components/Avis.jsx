@@ -99,7 +99,7 @@ export default function Avis() {
         <div className="rb rev">
           <div className="rscore">{allAvis.length}</div>
           <div className="ri">
-            <p style={{ color: '#fff', fontWeight: 600, fontFamily: "'Orbitron',sans-serif", fontSize: '.9rem' }}>Textes sur cette page</p>
+            <p style={{ color:'#152033', fontWeight: 600, fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '.9rem' }}>Textes sur cette page</p>
             <p>Ce ne sont pas les avis Google. Les notes des plateformes sont au-dessus.</p>
           </div>
         </div>
