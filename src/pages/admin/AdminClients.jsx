@@ -5,11 +5,11 @@ import {
   uploadClientLogo,
 } from '../../lib/clients.js'
 
-const card = { background: 'rgba(5,14,28,0.85)', border: '1px solid rgba(0,207,255,0.15)', borderRadius: 20, padding: 32, backdropFilter: 'blur(20px)' }
-const inp = { width: '100%', background: 'rgba(0,207,255,0.04)', border: '1px solid rgba(0,207,255,0.18)', borderRadius: 10, padding: '11px 15px', color: 'var(--tx)', fontFamily: "'Outfit',sans-serif", fontSize: '.92rem', outline: 'none', boxSizing: 'border-box' }
+const card = { background: 'rgba(255, 255, 255, 0.85)', border: '1px solid rgba(0, 180, 224,0.15)', borderRadius: 20, padding: 32, backdropFilter: 'blur(20px)' }
+const inp = { width: '100%', background: 'rgba(0, 180, 224,0.04)', border: '1px solid rgba(0, 180, 224,0.18)', borderRadius: 10, padding: '11px 15px', color: 'var(--tx)', fontFamily: "'Manrope',sans-serif", fontSize: '.92rem', outline: 'none', boxSizing: 'border-box' }
 const lbl = { display: 'block', fontSize: '.72rem', fontWeight: 700, color: 'var(--dim)', marginBottom: 6, letterSpacing: '.08em', textTransform: 'uppercase' }
-const btnP = { background: 'linear-gradient(135deg,#00CFFF,#00AEEF)', border: 'none', color: '#040B14', padding: '11px 28px', borderRadius: 10, fontFamily: "'Orbitron',sans-serif", fontWeight: 700, fontSize: '.82rem', cursor: 'pointer' }
-const btnS = { background: 'rgba(0,207,255,0.08)', border: '1px solid rgba(0,207,255,0.2)', color: 'var(--c)', padding: '8px 14px', borderRadius: 8, cursor: 'pointer', fontSize: '.78rem', fontWeight: 600 }
+const btnP = { background: 'linear-gradient(135deg,#00B4E0,#0096C4)', border: 'none', color: '#F4F6FB', padding: '11px 28px', borderRadius: 10, fontFamily: "'Plus Jakarta Sans',sans-serif", fontWeight: 700, fontSize: '.82rem', cursor: 'pointer' }
+const btnS = { background: 'rgba(0, 180, 224,0.08)', border: '1px solid rgba(0, 180, 224,0.2)', color: 'var(--c)', padding: '8px 14px', borderRadius: 8, cursor: 'pointer', fontSize: '.78rem', fontWeight: 600 }
 const btnD = { background: 'rgba(255,80,80,0.12)', border: '1px solid rgba(255,80,80,0.3)', color: '#ff6b6b', width: 34, height: 34, borderRadius: '50%', cursor: 'pointer', fontSize: '.85rem', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }
 
 const emptyForm = () => ({
@@ -24,8 +24,8 @@ const emptyForm = () => ({
 const Msg = ({ msg }) => msg ? (
   <div style={{
     padding: '10px 14px', borderRadius: 8, marginBottom: 16, fontSize: '.82rem', fontWeight: 600,
-    background: msg.ok ? 'rgba(43,255,154,0.1)' : 'rgba(255,80,80,0.1)',
-    border: `1px solid ${msg.ok ? 'rgba(43,255,154,0.3)' : 'rgba(255,80,80,0.3)'}`,
+    background: msg.ok ? 'rgba(20, 201, 138,0.1)' : 'rgba(255,80,80,0.1)',
+    border: `1px solid ${msg.ok ? 'rgba(20, 201, 138,0.3)' : 'rgba(255,80,80,0.3)'}`,
     color: msg.ok ? 'var(--g)' : '#ff6b6b',
   }}
   >
@@ -175,7 +175,7 @@ export default function AdminClients() {
   return (
     <div className="admin-dash-two-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1.3fr', gap: 24, alignItems: 'start' }}>
       <div className="admin-dash-card" style={card}>
-        <h3 style={{ color: '#fff', marginBottom: 8, fontFamily: "'Orbitron',sans-serif", fontSize: '1rem' }}>
+        <h3 style={{ color:'#152033', marginBottom: 8, fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '1rem' }}>
           {editId ? '✏️ Modifier un client' : '➕ Ajouter un client web'}
         </h3>
         <p style={{ color: 'var(--dim)', fontSize: '.8rem', marginBottom: 20, lineHeight: 1.5 }}>
@@ -240,7 +240,7 @@ export default function AdminClients() {
               <img
                 src={displayLogo}
                 alt=""
-                style={{ maxWidth: 120, maxHeight: 56, objectFit: 'contain', background: 'rgba(255,255,255,0.04)', borderRadius: 8, padding: 8 }}
+                style={{ maxWidth: 120, maxHeight: 56, objectFit: 'contain', background: 'rgba(21, 32, 51, 0.04)', borderRadius: 8, padding: 8 }}
               />
               <button type="button" style={btnS} onClick={removeLogo}>Retirer</button>
             </div>
@@ -294,7 +294,7 @@ export default function AdminClients() {
                   ) : (
                     <span style={{
                       width: 40, height: 40, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      background: 'linear-gradient(135deg,#00CFFF,#2BFF9A)', color: '#040B14', fontWeight: 800, fontSize: '.8rem',
+                      background: 'linear-gradient(135deg,#00B4E0,#14C98A)', color: '#F4F6FB', fontWeight: 800, fontSize: '.8rem',
                     }}
                     >
                       {c.name.slice(0, 2).toUpperCase()}
@@ -302,7 +302,7 @@ export default function AdminClients() {
                   )}
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ color: '#fff', fontWeight: 700, fontSize: '.92rem' }}>{c.name}</div>
+                  <div style={{ color:'#152033', fontWeight: 700, fontSize: '.92rem' }}>{c.name}</div>
                   <div style={{ color: 'var(--dim)', fontSize: '.75rem', marginTop: 2 }}>
                     {c.sector || '—'}
                     {c.url ? ` · ${c.url.replace(/^https?:\/\//, '')}` : ''}

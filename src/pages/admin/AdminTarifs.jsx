@@ -89,12 +89,12 @@ export default function AdminTarifs() {
       <p style={{ color: 'var(--dim)', marginBottom: 16 }}>
         La grille affichée est celle déjà validée. Un brouillon ne change pas le site. La publication écrit l’historique puis met à jour l’accueil, la grille, le simulateur et Adam.
       </p>
-      {msg ? <p style={{ color: '#00FF94' }}>{msg}</p> : null}
+      {msg ? <p style={{ color: '#14C98A' }}>{msg}</p> : null}
       {items.map((item) => {
         const draft = drafts[item.id] || item
         return (
-          <div key={item.id} style={{ border: '1px solid rgba(0,207,255,0.15)', borderRadius: 12, padding: 12, marginBottom: 12 }}>
-            <strong style={{ color: '#fff' }}>{item.id}</strong>
+          <div key={item.id} style={{ border: '1px solid rgba(0, 180, 224,0.15)', borderRadius: 12, padding: 12, marginBottom: 12 }}>
+            <strong style={{ color:'#152033' }}>{item.id}</strong>
             <label style={{ display: 'block', marginTop: 8 }}>Libellé<input value={draft.label || ''} onChange={(e) => field(item.id, 'label', e.target.value)} /></label>
             <label style={{ display: 'block' }}>Prix publié ou brouillon<input value={draft.price || ''} onChange={(e) => field(item.id, 'price', e.target.value)} /></label>
             <label style={{ display: 'block' }}>Prix pièce (vide = sur devis)<input value={draft.part_price || ''} onChange={(e) => field(item.id, 'part_price', e.target.value)} /></label>
@@ -107,13 +107,13 @@ export default function AdminTarifs() {
         )
       })}
       <form onSubmit={addItem} style={{ marginTop: 20 }}>
-        <h3 style={{ color: '#fff' }}>Nouvelle prestation</h3>
+        <h3 style={{ color:'#152033' }}>Nouvelle prestation</h3>
         <input placeholder="identifiant" value={created.id} onChange={(e) => setCreated({ ...created, id: e.target.value })} required />
         <input placeholder="libellé" value={created.label} onChange={(e) => setCreated({ ...created, label: e.target.value })} required />
         <input placeholder="Sur devis" value={created.price} onChange={(e) => setCreated({ ...created, price: e.target.value })} />
         <button type="submit">Ajouter</button>
       </form>
-      <h3 style={{ color: '#fff', marginTop: 24 }}>Historique</h3>
+      <h3 style={{ color:'#152033', marginTop: 24 }}>Historique</h3>
       <ul>
         {history.map((row) => (
           <li key={row.id} style={{ color: 'var(--dim)' }}>

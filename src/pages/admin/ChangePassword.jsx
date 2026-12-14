@@ -35,7 +35,7 @@ export default function ChangePassword({ onDone }) {
             margin: '0 auto 20px',
             boxShadow: '0 0 30px rgba(255,184,0,0.4)',
           }}>🔑</div>
-          <h1 style={{ fontFamily: "'Orbitron',sans-serif", fontSize: '1.3rem', color: '#fff', marginBottom: 12 }}>
+          <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '1.3rem', color:'#152033', marginBottom: 12 }}>
             Changer le mot de passe
           </h1>
           <p style={{ color: 'var(--dim)', fontSize: '.85rem' }}>
@@ -44,7 +44,7 @@ export default function ChangePassword({ onDone }) {
         </div>
 
         <div style={{
-          background: 'rgba(5,14,28,0.85)',
+          background: 'rgba(255, 255, 255, 0.85)',
           border: '1px solid rgba(255,184,0,0.2)',
           borderRadius: 20, padding: 36,
           backdropFilter: 'blur(20px)',
@@ -92,8 +92,8 @@ export default function ChangePassword({ onDone }) {
               <div style={{
                 padding: '10px 14px', borderRadius: 8, marginBottom: 16,
                 fontSize: '.84rem', fontWeight: 600,
-                background: msg.ok ? 'rgba(43,255,154,0.1)' : 'rgba(255,80,80,0.1)',
-                border: `1px solid ${msg.ok ? 'rgba(43,255,154,0.3)' : 'rgba(255,80,80,0.3)'}`,
+                background: msg.ok ? 'rgba(20, 201, 138,0.1)' : 'rgba(255,80,80,0.1)',
+                border: `1px solid ${msg.ok ? 'rgba(20, 201, 138,0.3)' : 'rgba(255,80,80,0.3)'}`,
                 color: msg.ok ? 'var(--g)' : '#ff6b6b',
               }}>
                 {msg.ok ? '✅' : '⚠️'} {msg.text}
@@ -104,7 +104,7 @@ export default function ChangePassword({ onDone }) {
               type="submit"
               className="bsend"
               disabled={busy}
-              style={{ background: 'linear-gradient(135deg,#FFB800,#FF6B00)', color: '#040B14', opacity: busy ? 0.7 : 1 }}
+              style={{ background: 'linear-gradient(135deg,#FFB800,#FF6B00)', color: '#F4F6FB', opacity: busy ? 0.7 : 1 }}
             >
               {busy ? 'Enregistrement…' : 'Enregistrer →'}
             </button>
@@ -116,7 +116,7 @@ export default function ChangePassword({ onDone }) {
             onClick={onDone}
             style={{
               width: '100%', marginTop: 14, padding: '10px',
-              background: 'transparent', border: '1px solid rgba(0,207,255,0.25)',
+              background: 'transparent', border: '1px solid rgba(0, 180, 224,0.25)',
               color: 'var(--dim)', borderRadius: 10, cursor: 'pointer', fontSize: '.82rem',
             }}
           >

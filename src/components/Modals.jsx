@@ -123,7 +123,7 @@ export default function Modals() {
             </p>
           )}
 
-          <p style={{ fontSize: '.78rem', color: 'var(--dim)', marginTop: 20, borderTop: '1px solid rgba(0,207,255,0.1)', paddingTop: 16 }}>
+          <p style={{ fontSize: '.78rem', color: 'var(--dim)', marginTop: 20, borderTop: '1px solid rgba(0, 180, 224,0.1)', paddingTop: 16 }}>
             Dernière mise à jour : {year} — {config.brand}
           </p>
         </div>
@@ -134,7 +134,7 @@ export default function Modals() {
         <div className="modal-box" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
           <button className="modal-x" type="button" aria-label="Fermer la politique de confidentialité" onClick={() => closeModal('m-conf')}>✕</button>
           <h2 id="privacy-title">🔒 Politique de Confidentialité & Cookies</h2>
-          <p style={{ color: 'var(--g)', fontSize: '.8rem', background: 'rgba(43,255,154,0.07)', border: '1px solid rgba(43,255,154,0.2)', borderRadius: 8, padding: '8px 14px', marginBottom: 8 }}>
+          <p style={{ color: 'var(--g)', fontSize: '.8rem', background: 'rgba(20, 201, 138,0.07)', border: '1px solid rgba(20, 201, 138,0.2)', borderRadius: 8, padding: '8px 14px', marginBottom: 8 }}>
             Conforme au RGPD (Règlement UE 2016/679) et aux recommandations de la CNIL
           </p>
 
@@ -254,7 +254,7 @@ export default function Modals() {
           </p>
           <p>
             Vous pouvez à tout moment modifier vos préférences cookies :
-            <button onClick={() => { closeModal('m-conf'); reset() }} style={{ background: 'none', border: '1px solid rgba(0,207,255,0.3)', color: 'var(--c)', padding: '4px 12px', borderRadius: 6, cursor: 'pointer', marginLeft: 10, fontSize: '.8rem' }}>
+            <button onClick={() => { closeModal('m-conf'); reset() }} style={{ background: 'none', border: '1px solid rgba(0, 180, 224,0.3)', color: 'var(--c)', padding: '4px 12px', borderRadius: 6, cursor: 'pointer', marginLeft: 10, fontSize: '.8rem' }}>
               Gérer mes cookies
             </button>
           </p>
@@ -277,7 +277,7 @@ export default function Modals() {
             Vous pouvez obtenir une copie des garanties pertinentes sur demande auprès du responsable du traitement aux coordonnées indiquées ci-dessus, ou consulter les politiques des prestataires concernés (notamment Formspree, Vercel, Supabase).
           </p>
 
-          <p style={{ fontSize: '.78rem', color: 'var(--dim)', marginTop: 20, borderTop: '1px solid rgba(0,207,255,0.1)', paddingTop: 16 }}>
+          <p style={{ fontSize: '.78rem', color: 'var(--dim)', marginTop: 20, borderTop: '1px solid rgba(0, 180, 224,0.1)', paddingTop: 16 }}>
             Dernière mise à jour : {year} — Politique conforme RGPD & CNIL — {config.brand}
           </p>
         </div>
@@ -336,7 +336,7 @@ export default function Modals() {
             Vous pouvez utiliser le modèle ci-dessous (art. L221-5) — à envoyer par email à contact@{siteDomainForEmail()} ou par courrier :
           </p>
           <pre style={{
-            background: 'rgba(0,207,255,0.04)', border: '1px solid rgba(0,207,255,0.15)',
+            background: 'rgba(0, 180, 224,0.04)', border: '1px solid rgba(0, 180, 224,0.15)',
             borderRadius: 10, padding: '14px 16px', fontSize: '.78rem', lineHeight: 1.65,
             color: 'var(--dim)', whiteSpace: 'pre-wrap', overflowX: 'auto',
           }}>{`À l'attention de ${fullName()} – ${config.brand}
@@ -390,7 +390,7 @@ Date : [date]`}</pre>
             Droit applicable : droit français. Tribunaux compétents du ressort de la Sarthe.
           </p>
 
-          <p style={{ fontSize: '.78rem', color: 'var(--dim)', marginTop: 20, borderTop: '1px solid rgba(0,207,255,0.1)', paddingTop: 16 }}>
+          <p style={{ fontSize: '.78rem', color: 'var(--dim)', marginTop: 20, borderTop: '1px solid rgba(0, 180, 224,0.1)', paddingTop: 16 }}>
             Dernière mise à jour : {year} — {config.brand}
           </p>
         </div>

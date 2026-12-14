@@ -79,10 +79,10 @@ export default function References() {
           </nav>
           <div className="stag">Création de sites</div>
           <h1 style={{
-            fontFamily: "'Orbitron',sans-serif",
+            fontFamily: "'Plus Jakarta Sans',sans-serif",
             fontSize: 'clamp(1.7rem,4vw,2.6rem)',
             fontWeight: 900,
-            color: '#fff',
+            color:'#152033',
             lineHeight: 1.15,
             marginBottom: 16,
           }}
@@ -102,9 +102,9 @@ export default function References() {
           <div style={{
             textAlign: 'center',
             padding: '40px 20px',
-            border: '1px solid rgba(0,207,255,0.15)',
+            border: '1px solid rgba(0, 180, 224,0.15)',
             borderRadius: 16,
-            background: 'rgba(5,14,28,0.6)',
+            background: 'rgba(255, 255, 255, 0.6)',
           }}
           >
             <p style={{ color: 'var(--dim)', marginBottom: 20 }}>

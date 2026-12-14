@@ -7,15 +7,15 @@ import {
   uploadProductImage,
 } from '../../lib/shop.js'
 
-const card = { background:'rgba(5,14,28,0.85)', border:'1px solid rgba(0,207,255,0.15)', borderRadius:20, padding:32, backdropFilter:'blur(20px)' }
-const inp  = { width:'100%', background:'rgba(0,207,255,0.04)', border:'1px solid rgba(0,207,255,0.18)', borderRadius:10, padding:'11px 15px', color:'var(--tx)', fontFamily:"'Outfit',sans-serif", fontSize:'.92rem', outline:'none' }
+const card = { background:'rgba(255, 255, 255, 0.85)', border:'1px solid rgba(0, 180, 224,0.15)', borderRadius:20, padding:32, backdropFilter:'blur(20px)' }
+const inp  = { width:'100%', background:'rgba(0, 180, 224,0.04)', border:'1px solid rgba(0, 180, 224,0.18)', borderRadius:10, padding:'11px 15px', color:'var(--tx)', fontFamily:"'Manrope',sans-serif", fontSize:'.92rem', outline:'none' }
 const lbl  = { display:'block', fontSize:'.72rem', fontWeight:700, color:'var(--dim)', marginBottom:6, letterSpacing:'.08em', textTransform:'uppercase' }
-const btnP = { background:'linear-gradient(135deg,#00CFFF,#00AEEF)', border:'none', color:'#040B14', padding:'11px 28px', borderRadius:10, fontFamily:"'Orbitron',sans-serif", fontWeight:700, fontSize:'.82rem', cursor:'pointer' }
+const btnP = { background:'linear-gradient(135deg,#00B4E0,#0096C4)', border:'none', color:'#F4F6FB', padding:'11px 28px', borderRadius:10, fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:700, fontSize:'.82rem', cursor:'pointer' }
 
 const Msg = ({ msg }) => msg ? (
   <div style={{ padding:'10px 14px', borderRadius:8, marginBottom:16, fontSize:'.82rem', fontWeight:600,
-    background: msg.ok ? 'rgba(43,255,154,0.1)' : 'rgba(255,80,80,0.1)',
-    border:`1px solid ${msg.ok ? 'rgba(43,255,154,0.3)':'rgba(255,80,80,0.3)'}`,
+    background: msg.ok ? 'rgba(20, 201, 138,0.1)' : 'rgba(255,80,80,0.1)',
+    border:`1px solid ${msg.ok ? 'rgba(20, 201, 138,0.3)':'rgba(255,80,80,0.3)'}`,
     color: msg.ok ? 'var(--g)' : '#ff6b6b',
   }}>{msg.txt}</div>
 ) : null
@@ -83,7 +83,7 @@ export default function AdminHome() {
 
   return (
     <div className="admin-dash-card" style={{ ...card, maxWidth: 720 }}>
-      <h3 style={{ color:'#fff', marginBottom:8, fontFamily:"'Orbitron',sans-serif", fontSize:'1rem' }}>
+      <h3 style={{ color:'#152033', marginBottom:8, fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1rem' }}>
         Les nouveautés Allotech72
       </h3>
       <p style={{ color:'var(--dim)', fontSize:'.82rem', lineHeight:1.6, marginBottom:20 }}>
@@ -95,8 +95,8 @@ export default function AdminHome() {
         {normalizeHomeNews(homeNews).map((slide, idx) => (
           <div key={idx} style={{
             padding:16, borderRadius:14,
-            border:'1px solid rgba(0,207,255,0.15)',
-            background:'rgba(0,207,255,0.03)',
+            border:'1px solid rgba(0, 180, 224,0.15)',
+            background:'rgba(0, 180, 224,0.03)',
           }}>
             <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:12 }}>
               <strong style={{ color:'var(--c)', fontSize:'.85rem' }}>Emplacement {idx + 1}</strong>
@@ -110,7 +110,7 @@ export default function AdminHome() {
               </label>
             </div>
             {slide.image && (
-              <div style={{ marginBottom:12, borderRadius:10, overflow:'hidden', maxHeight:140, background:'#071120' }}>
+              <div style={{ marginBottom:12, borderRadius:10, overflow:'hidden', maxHeight:140, background:'#E7EDF6' }}>
                 <img src={slide.image} alt="" style={{ width:'100%', height:140, objectFit:'cover' }} />
               </div>
             )}

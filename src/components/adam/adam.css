@@ -4,21 +4,21 @@
 
 .adam-fab,
 .adam-panel {
-  --adam-bg: #0D0F1B;
-  --adam-bg-glass: rgba(13, 15, 27, 0.92);
-  --adam-bg-panel: linear-gradient(165deg, rgba(13, 15, 27, 0.98), rgba(8, 10, 20, 0.99));
-  --adam-cyan: #00CFFF;
-  --adam-green: #00FF94;
-  --adam-text: #E8F4FF;
-  --adam-text-dim: #7A9BB5;
-  --adam-border: rgba(0, 207, 255, 0.22);
-  --adam-border-strong: rgba(0, 207, 255, 0.42);
+  --adam-bg: #F7F9FC;
+  --adam-bg-glass: rgba(255, 255, 255, 0.92);
+  --adam-bg-panel: linear-gradient(165deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.99));
+  --adam-cyan: #00B4E0;
+  --adam-green: #14C98A;
+  --adam-text: #152033;
+  --adam-text-dim: #5C6E84;
+  --adam-border: rgba(0, 180, 224, 0.22);
+  --adam-border-strong: rgba(0, 180, 224, 0.42);
   --adam-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --adam-duration: 280ms;
   --adam-bubble-max: 68%;
   --adam-bubble-assistant-max: 720px;
   --adam-bubble-user-max: 520px;
-  --adam-glass: rgba(8, 14, 26, 0.72);
+  --adam-glass: rgba(255, 255, 255, 0.72);
 }
 
 /* ── Avatar ─────────────────────────────────────────────────────────────── */
@@ -76,7 +76,7 @@
   z-index: 2;
   border-radius: 50%;
   overflow: hidden;
-  background: #060a12;
+  background: #F4F6FB;
 }
 
 .adam-avatar__motion {
@@ -116,7 +116,7 @@
 
 .adam-avatar__video {
   z-index: 2;
-  background: #060a12;
+  background: #F4F6FB;
 }
 
 /* Dérive type plan vidéo (désync du bounce tête) */
@@ -157,8 +157,8 @@
   background: linear-gradient(
     118deg,
     transparent 36%,
-    rgba(255, 255, 255, 0.07) 48%,
-    rgba(0, 207, 255, 0.1) 52%,
+    rgba(21, 32, 51, 0.07) 48%,
+    rgba(0, 180, 224, 0.1) 52%,
     transparent 64%
   );
   mix-blend-mode: soft-light;
@@ -272,8 +272,8 @@
   inset: 0;
   border-radius: 50%;
   box-shadow:
-    0 0 10px rgba(0, 207, 255, 0.18),
-    0 0 16px rgba(0, 255, 148, 0.08);
+    0 0 10px rgba(0, 180, 224, 0.18),
+    0 0 16px rgba(20, 201, 138, 0.08);
   z-index: 1;
   pointer-events: none;
   animation: adam-halo-glow-soft 4s ease-in-out infinite;
@@ -292,12 +292,12 @@
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(0, 207, 255, 0.28) 0%,
-    rgba(0, 207, 255, 0.08) 45%,
+    rgba(0, 180, 224, 0.28) 0%,
+    rgba(0, 180, 224, 0.08) 45%,
     transparent 72%
   );
   pointer-events: none;
-  mix-blend-mode: screen;
+  mix-blend-mode:normal;
   opacity: 0.35;
   transition: opacity 0.45s var(--adam-ease);
   animation: none;
@@ -371,7 +371,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -384,7 +384,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--adam-green);
-  box-shadow: 0 0 8px rgba(0, 255, 148, 0.65);
+  box-shadow: 0 0 8px rgba(20, 201, 138, 0.65);
   animation: adam-status-pulse 2.4s ease-in-out infinite;
 }
 
@@ -423,11 +423,11 @@
 
 .adam-fab:hover {
   transform: translateY(-3px);
-  filter: drop-shadow(0 8px 20px rgba(0, 207, 255, 0.22));
+  filter: drop-shadow(0 8px 20px rgba(0, 180, 224, 0.22));
 }
 
 .adam-fab:hover .adam-fab__avatar {
-  filter: drop-shadow(0 0 16px rgba(0, 255, 148, 0.28));
+  filter: drop-shadow(0 0 16px rgba(20, 201, 138, 0.28));
 }
 
 .adam-fab:focus-visible {
@@ -439,9 +439,9 @@
 .adam-fab--open {
   padding: 10px 14px;
   border-radius: 16px;
-  background: rgba(13, 15, 27, 0.88);
-  border: 1px solid rgba(0, 207, 255, 0.28);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 207, 255, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(0, 180, 224, 0.28);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 180, 224, 0.12);
 }
 
 .adam-fab__brand {
@@ -454,7 +454,7 @@
 
 .adam-fab__name {
   position: relative;
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.88rem;
   font-weight: 900;
   letter-spacing: 0.16em;
@@ -462,27 +462,27 @@
   line-height: 1;
   background: linear-gradient(
     100deg,
-    #00CFFF 0%,
-    #2BFF9A 45%,
-    #00CFFF 90%
+    #00B4E0 0%,
+    #14C98A 45%,
+    #00B4E0 90%
   );
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: adam-name-shimmer 5s ease-in-out infinite;
-  filter: drop-shadow(0 0 10px rgba(0, 207, 255, 0.45));
+  filter: drop-shadow(0 0 10px rgba(0, 180, 224, 0.45));
 }
 
 .adam-fab__name--muted {
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   animation: none;
-  filter: drop-shadow(0 0 6px rgba(0, 207, 255, 0.25));
+  filter: drop-shadow(0 0 6px rgba(0, 180, 224, 0.25));
 }
 
 .adam-fab:hover .adam-fab__name:not(.adam-fab__name--muted) {
-  filter: drop-shadow(0 0 14px rgba(43, 255, 154, 0.55));
+  filter: drop-shadow(0 0 14px rgba(20, 201, 138, 0.55));
 }
 
 .adam-fab__brand .adam-status {
@@ -504,10 +504,10 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(0, 207, 255, 0.08);
-  border: 1px solid rgba(0, 207, 255, 0.35);
+  background: rgba(0, 180, 224, 0.08);
+  border: 1px solid rgba(0, 180, 224, 0.35);
   color: var(--adam-cyan);
-  box-shadow: 0 0 16px rgba(0, 207, 255, 0.2);
+  box-shadow: 0 0 16px rgba(0, 180, 224, 0.2);
 }
 
 .adam-fab__avatar {
@@ -537,7 +537,7 @@
 .adam-panel__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(4, 8, 16, 0.6);
+  background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(6px);
   pointer-events: auto;
   animation: adam-fade-in 220ms var(--adam-ease) both;
@@ -558,8 +558,8 @@
   border: 1px solid var(--adam-border);
   border-radius: 20px;
   background:
-    linear-gradient(165deg, rgba(8, 14, 28, 0.92) 0%, rgba(5, 10, 20, 0.96) 55%, rgba(4, 9, 18, 0.98) 100%);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), var(--adam-glow, 0 0 40px rgba(0, 207, 255, 0.12));
+    linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.96) 55%, rgba(255, 255, 255, 0.98) 100%);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), var(--adam-glow, 0 0 40px rgba(0, 180, 224, 0.12));
   overflow: hidden;
   animation: adam-panel-enter 280ms var(--adam-ease) both;
   isolation: isolate;
@@ -580,9 +580,9 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 80% at 50% 0%, rgba(0, 207, 255, 0.12), transparent 55%),
-    radial-gradient(100% 70% at 50% 100%, rgba(0, 255, 148, 0.08), transparent 50%),
-    linear-gradient(160deg, rgba(6, 16, 32, 0.4) 0%, transparent 45%, rgba(4, 20, 28, 0.35) 100%);
+    radial-gradient(120% 80% at 50% 0%, rgba(0, 180, 224, 0.12), transparent 55%),
+    radial-gradient(100% 70% at 50% 100%, rgba(20, 201, 138, 0.08), transparent 50%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.4) 0%, transparent 45%, rgba(255, 255, 255, 0.35) 100%);
   animation: adam-wash-breathe 10s ease-in-out infinite;
 }
 
@@ -599,7 +599,7 @@
 .adam-panel__glow--tl {
   top: -18%;
   left: -8%;
-  background: radial-gradient(circle, rgba(0, 207, 255, 0.35) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(0, 180, 224, 0.35) 0%, transparent 68%);
   animation: adam-glow-drift-a 12s ease-in-out infinite;
 }
 
@@ -613,14 +613,14 @@
 .adam-panel__glow--bl {
   bottom: -20%;
   left: -6%;
-  background: radial-gradient(circle, rgba(0, 255, 148, 0.2) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(20, 201, 138, 0.2) 0%, transparent 70%);
   animation: adam-glow-drift-b 16s ease-in-out infinite reverse;
 }
 
 .adam-panel__glow--br {
   bottom: -16%;
   right: -8%;
-  background: radial-gradient(circle, rgba(43, 255, 154, 0.26) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(20, 201, 138, 0.26) 0%, transparent 68%);
   animation: adam-glow-drift-a 13s ease-in-out infinite reverse;
 }
 
@@ -629,7 +629,7 @@
   height: 45%;
   top: 28%;
   left: 25%;
-  background: radial-gradient(circle, rgba(0, 207, 255, 0.12) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(0, 180, 224, 0.12) 0%, transparent 70%);
   animation: adam-glow-drift-c 18s ease-in-out infinite;
 }
 
@@ -640,9 +640,9 @@
     100deg,
     transparent 0%,
     transparent 40%,
-    rgba(0, 207, 255, 0.06) 48%,
-    rgba(0, 255, 148, 0.08) 50%,
-    rgba(0, 207, 255, 0.05) 52%,
+    rgba(0, 180, 224, 0.06) 48%,
+    rgba(20, 201, 138, 0.08) 50%,
+    rgba(0, 180, 224, 0.05) 52%,
     transparent 60%,
     transparent 100%
   );
@@ -735,8 +735,8 @@
   gap: 8px;
   padding: 8px clamp(12px, 3vw, 40px);
   min-height: 0;
-  border-bottom: 1px solid rgba(0, 207, 255, 0.1);
-  background: rgba(0, 207, 255, 0.03);
+  border-bottom: 1px solid rgba(0, 180, 224, 0.1);
+  background: rgba(0, 180, 224, 0.03);
   backdrop-filter: blur(10px);
 }
 
@@ -764,7 +764,7 @@
 }
 
 .adam-panel__title strong {
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.72rem;
   color: var(--adam-text);
   letter-spacing: 0.06em;
@@ -773,7 +773,7 @@
 
 .adam-panel__subtitle {
   display: block;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 0.62rem;
   color: var(--adam-text-dim);
   font-weight: 400;
@@ -796,9 +796,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(0, 207, 255, 0.18);
+  border: 1px solid rgba(0, 180, 224, 0.18);
   border-radius: 8px;
-  background: rgba(0, 207, 255, 0.04);
+  background: rgba(0, 180, 224, 0.04);
   color: var(--adam-text-dim);
   cursor: pointer;
   transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s;
@@ -806,8 +806,8 @@
 
 .adam-panel__icon-btn:hover {
   color: var(--adam-cyan);
-  border-color: rgba(0, 207, 255, 0.4);
-  background: rgba(0, 207, 255, 0.08);
+  border-color: rgba(0, 180, 224, 0.4);
+  background: rgba(0, 180, 224, 0.08);
   transform: translateY(-1px);
 }
 
@@ -828,7 +828,7 @@
   scroll-behavior: smooth;
   background: transparent;
   scrollbar-width: thin;
-  scrollbar-color: rgba(0, 207, 255, 0.28) transparent;
+  scrollbar-color: rgba(0, 180, 224, 0.28) transparent;
 }
 
 .adam-messages::-webkit-scrollbar {
@@ -840,12 +840,12 @@
 }
 
 .adam-messages::-webkit-scrollbar-thumb {
-  background: rgba(0, 207, 255, 0.22);
+  background: rgba(0, 180, 224, 0.22);
   border-radius: 999px;
 }
 
 .adam-messages::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 207, 255, 0.4);
+  background: rgba(0, 180, 224, 0.4);
 }
 
 .adam-message {
@@ -883,7 +883,7 @@
 .adam-message__avatar-wrap.adam-avatar--halo::after {
   inset: 0;
   animation: adam-halo-glow-soft 4s ease-in-out infinite;
-  box-shadow: 0 0 6px rgba(0, 207, 255, 0.14);
+  box-shadow: 0 0 6px rgba(0, 180, 224, 0.14);
 }
 
 .adam-message__avatar-wrap--thinking.adam-avatar--halo::before {
@@ -893,7 +893,7 @@
 .adam-message__bubble {
   padding: 14px 16px;
   border-radius: 18px;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 0.875rem;
   line-height: 1.6;
   max-width: 100%;
@@ -906,23 +906,23 @@
 .adam-message--assistant .adam-message__bubble {
   background: linear-gradient(
     145deg,
-    rgba(0, 207, 255, 0.09) 0%,
-    rgba(8, 14, 26, 0.55) 100%
+    rgba(0, 180, 224, 0.09) 0%,
+    rgba(255, 255, 255, 0.55) 100%
   );
-  border: 1px solid rgba(0, 207, 255, 0.14);
+  border: 1px solid rgba(0, 180, 224, 0.14);
   color: var(--adam-text);
   border-top-left-radius: 8px;
-  border-left: 2px solid rgba(0, 207, 255, 0.42);
+  border-left: 2px solid rgba(0, 180, 224, 0.42);
 }
 
 .adam-message--user .adam-message__bubble {
   background: linear-gradient(
     145deg,
-    rgba(0, 255, 148, 0.1) 0%,
-    rgba(8, 14, 26, 0.5) 100%
+    rgba(20, 201, 138, 0.1) 0%,
+    rgba(255, 255, 255, 0.5) 100%
   );
-  border: 1px solid rgba(0, 255, 148, 0.18);
-  color: #fff;
+  border: 1px solid rgba(20, 201, 138, 0.18);
+  color:#152033;
   border-top-right-radius: 8px;
 }
 
@@ -967,7 +967,7 @@
   height: 38px;
   padding: 0 16px;
   border-radius: 12px;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 0.76rem;
   font-weight: 600;
   text-decoration: none;
@@ -990,19 +990,19 @@
 
 .adam-action-btn--primary {
   background: linear-gradient(135deg, var(--adam-green), #00d4a8);
-  border: 1px solid rgba(0, 255, 148, 0.35);
+  border: 1px solid rgba(20, 201, 138, 0.35);
   color: #0a1218;
-  box-shadow: 0 3px 12px rgba(0, 255, 148, 0.2);
+  box-shadow: 0 3px 12px rgba(20, 201, 138, 0.2);
 }
 
 .adam-action-btn--primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 5px 18px rgba(0, 255, 148, 0.32);
+  box-shadow: 0 5px 18px rgba(20, 201, 138, 0.32);
 }
 
 .adam-action-btn--secondary {
-  background: rgba(0, 207, 255, 0.06);
-  border: 1px solid rgba(0, 207, 255, 0.22);
+  background: rgba(0, 180, 224, 0.06);
+  border: 1px solid rgba(0, 180, 224, 0.22);
   color: var(--adam-cyan);
   font-weight: 600;
   backdrop-filter: blur(6px);
@@ -1010,8 +1010,8 @@
 
 .adam-action-btn--secondary:hover {
   color: var(--adam-green);
-  border-color: rgba(0, 255, 148, 0.35);
-  background: rgba(0, 255, 148, 0.08);
+  border-color: rgba(20, 201, 138, 0.35);
+  background: rgba(20, 201, 138, 0.08);
   transform: translateY(-1px);
 }
 
@@ -1070,10 +1070,10 @@
   height: 38px;
   padding: 0 14px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 207, 255, 0.28);
-  background: rgba(0, 207, 255, 0.06);
+  border: 1px solid rgba(0, 180, 224, 0.28);
+  background: rgba(0, 180, 224, 0.06);
   color: var(--adam-cyan);
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
@@ -1083,8 +1083,8 @@
 }
 
 .adam-quick-prompts__chip:hover:not(:disabled) {
-  background: rgba(0, 207, 255, 0.14);
-  border-color: rgba(0, 207, 255, 0.45);
+  background: rgba(0, 180, 224, 0.14);
+  border-color: rgba(0, 180, 224, 0.45);
   transform: translateY(-1px);
 }
 
@@ -1102,8 +1102,8 @@
 
 .adam-panel__footer {
   padding: 14px clamp(16px, 3vw, 40px) 16px;
-  border-top: 1px solid rgba(0, 207, 255, 0.08);
-  background: rgba(4, 8, 16, 0.55);
+  border-top: 1px solid rgba(0, 180, 224, 0.08);
+  background: rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(10px);
 }
 
@@ -1124,20 +1124,20 @@
   gap: 6px;
   width: 100%;
   padding: 5px 5px 5px 16px;
-  border: 1px solid rgba(0, 207, 255, 0.2);
+  border: 1px solid rgba(0, 180, 224, 0.2);
   border-radius: 999px;
   background: var(--adam-glass);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 2px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: inset 0 1px 0 rgba(21, 32, 51, 0.04), 0 2px 12px rgba(0, 0, 0, 0.15);
   transition: border-color 0.22s, box-shadow 0.22s;
 }
 
 .adam-input__shell:focus-within {
-  border-color: rgba(0, 207, 255, 0.42);
+  border-color: rgba(0, 180, 224, 0.42);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 0 0 3px rgba(0, 207, 255, 0.08),
+    inset 0 1px 0 rgba(21, 32, 51, 0.05),
+    0 0 0 3px rgba(0, 180, 224, 0.08),
     0 2px 16px rgba(0, 0, 0, 0.2);
 }
 
@@ -1149,8 +1149,8 @@
   border: none;
   border-radius: 0;
   background: transparent;
-  color: #fff;
-  font-family: 'Outfit', sans-serif;
+  color:#152033;
+  font-family: 'Manrope', sans-serif;
   font-size: 0.875rem;
   line-height: 1.45;
   resize: none;
@@ -1175,12 +1175,12 @@
   cursor: pointer;
   flex-shrink: 0;
   transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 2px 10px rgba(0, 207, 255, 0.25);
+  box-shadow: 0 2px 10px rgba(0, 180, 224, 0.25);
 }
 
 .adam-input__send:hover:not(:disabled) {
   transform: scale(1.05);
-  box-shadow: 0 4px 14px rgba(0, 207, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 180, 224, 0.35);
 }
 
 .adam-input__send:disabled {
@@ -1195,7 +1195,7 @@
 
 .adam-panel__disclaimer {
   margin: 8px 0 0;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 0.65rem;
   color: var(--adam-text-dim);
   line-height: 1.4;
@@ -1209,7 +1209,7 @@
   background: rgba(255, 80, 80, 0.1);
   border: 1px solid rgba(255, 80, 80, 0.28);
   color: #ffb4b4;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 0.8rem;
 }
 

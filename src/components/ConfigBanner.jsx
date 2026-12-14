@@ -19,7 +19,7 @@ export default function ConfigBanner() {
         fontSize: '.85rem',
         lineHeight: 1.5,
         textAlign: 'center',
-        fontFamily: "'Outfit',system-ui,sans-serif",
+        fontFamily: "'Manrope',system-ui,sans-serif",
         boxShadow: '0 4px 24px rgba(0,0,0,0.35)',
       }}
     >

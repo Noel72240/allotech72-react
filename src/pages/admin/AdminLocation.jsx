@@ -11,11 +11,11 @@ import {
   locationAvailabilityLabel,
 } from '../../lib/location.js'
 
-const card = { background:'rgba(5,14,28,0.85)', border:'1px solid rgba(0,207,255,0.15)', borderRadius:20, padding:32, backdropFilter:'blur(20px)' }
-const inp  = { width:'100%', background:'rgba(0,207,255,0.04)', border:'1px solid rgba(0,207,255,0.18)', borderRadius:10, padding:'11px 15px', color:'var(--tx)', fontFamily:"'Outfit',sans-serif", fontSize:'.92rem', outline:'none', boxSizing:'border-box' }
+const card = { background:'rgba(255, 255, 255, 0.85)', border:'1px solid rgba(0, 180, 224,0.15)', borderRadius:20, padding:32, backdropFilter:'blur(20px)' }
+const inp  = { width:'100%', background:'rgba(0, 180, 224,0.04)', border:'1px solid rgba(0, 180, 224,0.18)', borderRadius:10, padding:'11px 15px', color:'var(--tx)', fontFamily:"'Manrope',sans-serif", fontSize:'.92rem', outline:'none', boxSizing:'border-box' }
 const lbl  = { display:'block', fontSize:'.72rem', fontWeight:700, color:'var(--dim)', marginBottom:6, letterSpacing:'.08em', textTransform:'uppercase' }
-const btnP = { background:'linear-gradient(135deg,#00CFFF,#00AEEF)', border:'none', color:'#040B14', padding:'11px 28px', borderRadius:10, fontFamily:"'Orbitron',sans-serif", fontWeight:700, fontSize:'.82rem', cursor:'pointer' }
-const btnS = { background:'rgba(0,207,255,0.08)', border:'1px solid rgba(0,207,255,0.2)', color:'var(--c)', padding:'8px 14px', borderRadius:8, cursor:'pointer', fontSize:'.78rem', fontWeight:600 }
+const btnP = { background:'linear-gradient(135deg,#00B4E0,#0096C4)', border:'none', color:'#F4F6FB', padding:'11px 28px', borderRadius:10, fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:700, fontSize:'.82rem', cursor:'pointer' }
+const btnS = { background:'rgba(0, 180, 224,0.08)', border:'1px solid rgba(0, 180, 224,0.2)', color:'var(--c)', padding:'8px 14px', borderRadius:8, cursor:'pointer', fontSize:'.78rem', fontWeight:600 }
 const btnD = { background:'rgba(255,80,80,0.12)', border:'1px solid rgba(255,80,80,0.3)', color:'#ff6b6b', width:34, height:34, borderRadius:'50%', cursor:'pointer', fontSize:'.85rem', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }
 
 const AVAILABILITY = [
@@ -51,8 +51,8 @@ function textToHighlights(text) {
 const Msg = ({ msg }) => msg ? (
   <div style={{
     padding:'10px 14px', borderRadius:8, marginBottom:16, fontSize:'.82rem', fontWeight:600,
-    background: msg.ok ? 'rgba(43,255,154,0.1)' : 'rgba(255,80,80,0.1)',
-    border:`1px solid ${msg.ok ? 'rgba(43,255,154,0.3)':'rgba(255,80,80,0.3)'}`,
+    background: msg.ok ? 'rgba(20, 201, 138,0.1)' : 'rgba(255,80,80,0.1)',
+    border:`1px solid ${msg.ok ? 'rgba(20, 201, 138,0.3)':'rgba(255,80,80,0.3)'}`,
     color: msg.ok ? 'var(--g)' : '#ff6b6b',
   }}>{msg.txt}</div>
 ) : null
@@ -194,7 +194,7 @@ export default function AdminLocation() {
     <div>
       <div style={{
         marginBottom: 20, padding: '14px 18px', borderRadius: 12,
-        background: 'rgba(0,207,255,0.06)', border: '1px solid rgba(0,207,255,0.2)',
+        background: 'rgba(0, 180, 224,0.06)', border: '1px solid rgba(0, 180, 224,0.2)',
         color: 'var(--tx)', fontSize: '.88rem', lineHeight: 1.5,
       }}>
         Gère le catalogue de la page <strong style={{ color: 'var(--c)' }}>/location</strong>.
@@ -204,7 +204,7 @@ export default function AdminLocation() {
 
       <div className="admin-dash-two-col" style={{ display:'grid', gridTemplateColumns:'1fr 1.2fr', gap:24, alignItems:'start' }}>
         <div style={card}>
-          <h3 style={{ color:'#fff', marginBottom:20, fontFamily:"'Orbitron',sans-serif", fontSize:'1rem' }}>
+          <h3 style={{ color:'#152033', marginBottom:20, fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1rem' }}>
             {form.id ? '✏️ Modifier le matériel' : '➕ Nouveau matériel de location'}
           </h3>
 
@@ -261,7 +261,7 @@ export default function AdminLocation() {
           <div style={{ marginBottom:14 }}>
             <label style={lbl}>Photo</label>
             {form.image ? (
-              <div style={{ marginBottom:10, position:'relative', width:'100%', maxWidth:220, height:140, borderRadius:12, overflow:'hidden', border:'1px solid rgba(0,207,255,0.2)' }}>
+              <div style={{ marginBottom:10, position:'relative', width:'100%', maxWidth:220, height:140, borderRadius:12, overflow:'hidden', border:'1px solid rgba(0, 180, 224,0.2)' }}>
                 <img src={form.image} alt="" style={{ width:'100%', height:'100%', objectFit:'cover' }} />
               </div>
             ) : null}
@@ -308,8 +308,8 @@ export default function AdminLocation() {
           ) : (
             <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
               {items.map(item => (
-                <div key={item.id} style={{ background:'rgba(5,14,28,0.7)', border:'1px solid rgba(0,207,255,0.1)', borderRadius:14, padding:'14px 16px', display:'flex', gap:14, alignItems:'center' }}>
-                  <div style={{ width:64, height:64, borderRadius:10, overflow:'hidden', background:'#071120', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center' }}>
+                <div key={item.id} style={{ background:'rgba(255, 255, 255, 0.7)', border:'1px solid rgba(0, 180, 224,0.1)', borderRadius:14, padding:'14px 16px', display:'flex', gap:14, alignItems:'center' }}>
+                  <div style={{ width:64, height:64, borderRadius:10, overflow:'hidden', background:'#E7EDF6', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center' }}>
                     {item.image ? (
                       <img src={item.image} alt="" style={{ width:'100%', height:'100%', objectFit:'cover' }} />
                     ) : (
@@ -317,7 +317,7 @@ export default function AdminLocation() {
                     )}
                   </div>
                   <div style={{ flex:1, minWidth:0 }}>
-                    <div style={{ color:'#fff', fontWeight:700, fontSize:'.92rem' }}>{item.title}</div>
+                    <div style={{ color:'#152033', fontWeight:700, fontSize:'.92rem' }}>{item.title}</div>
                     <div style={{ color:'var(--c)', fontSize:'.75rem', marginTop:2 }}>
                       {catLabel(item.categoryId)} · {formatLocationPrice(item)} · {locationAvailabilityLabel(item.availability)}
                       {!item.published ? ' · brouillon' : ''}

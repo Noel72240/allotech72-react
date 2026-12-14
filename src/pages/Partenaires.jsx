@@ -114,7 +114,7 @@ export default function Partenaires() {
                         className="partenaires-menu__icon"
                         style={{
                           borderColor: p.accent || 'var(--c)',
-                          boxShadow: `0 0 16px ${(p.accent || '#00CFFF')}33`,
+                          boxShadow: `0 0 16px ${(p.accent || '#00B4E0')}33`,
                         }}
                       >
                         <img src={p.logo} alt="" />

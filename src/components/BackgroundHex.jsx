@@ -102,12 +102,12 @@ export default function BackgroundHex() {
           const breath = 0.035 + Math.sin(t * 0.8 + col * 0.3 + row * 0.2) * 0.015
 
           hexPath(cx, cy, size * 0.52)
-          ctx.strokeStyle = `rgba(0, 207, 255, ${breath + glow * 0.08})`
+          ctx.strokeStyle = `rgba(0, 180, 224, ${breath + glow * 0.08})`
           ctx.lineWidth = 1
           ctx.stroke()
 
           if (glow > 0.55 && !mobile) {
-            ctx.fillStyle = `rgba(43, 255, 154, ${glow * 0.035})`
+            ctx.fillStyle = `rgba(20, 201, 138, ${glow * 0.035})`
             ctx.fill()
           }
         }
@@ -127,16 +127,16 @@ export default function BackgroundHex() {
         const alpha = (1 - k) * 0.35
         hexPath(p.x, p.y, r)
         ctx.strokeStyle = p.green
-          ? `rgba(43, 255, 154, ${alpha})`
-          : `rgba(0, 207, 255, ${alpha})`
+          ? `rgba(20, 201, 138, ${alpha})`
+          : `rgba(0, 180, 224, ${alpha})`
         ctx.lineWidth = 1.5
         ctx.stroke()
 
         ctx.beginPath()
         ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2)
         ctx.fillStyle = p.green
-          ? `rgba(43, 255, 154, ${alpha * 1.4})`
-          : `rgba(0, 207, 255, ${alpha * 1.4})`
+          ? `rgba(20, 201, 138, ${alpha * 1.4})`
+          : `rgba(0, 180, 224, ${alpha * 1.4})`
         ctx.fill()
       }
     }
@@ -151,11 +151,11 @@ export default function BackgroundHex() {
         }
         const g = ctx.createLinearGradient(tr.x, tr.y - tr.len, tr.x, tr.y)
         if (tr.green) {
-          g.addColorStop(0, 'rgba(43, 255, 154, 0)')
-          g.addColorStop(1, `rgba(43, 255, 154, ${tr.a})`)
+          g.addColorStop(0, 'rgba(20, 201, 138, 0)')
+          g.addColorStop(1, `rgba(20, 201, 138, ${tr.a})`)
         } else {
-          g.addColorStop(0, 'rgba(0, 207, 255, 0)')
-          g.addColorStop(1, `rgba(0, 207, 255, ${tr.a})`)
+          g.addColorStop(0, 'rgba(0, 180, 224, 0)')
+          g.addColorStop(1, `rgba(0, 180, 224, ${tr.a})`)
         }
         ctx.strokeStyle = g
         ctx.lineWidth = 1.5
@@ -171,9 +171,9 @@ export default function BackgroundHex() {
 
       // Voile de base
       const bg = ctx.createRadialGradient(W * mx, H * my, 40, W * 0.5, H * 0.4, Math.max(W, H) * 0.75)
-      bg.addColorStop(0, 'rgba(0, 40, 60, 0.22)')
-      bg.addColorStop(0.55, 'rgba(4, 11, 20, 0.05)')
-      bg.addColorStop(1, 'rgba(4, 11, 20, 0)')
+      bg.addColorStop(0, 'rgba(255, 255, 255, 0.22)')
+      bg.addColorStop(0.55, 'rgba(21, 32, 51, 0.05)')
+      bg.addColorStop(1, 'rgba(21, 32, 51, 0)')
       ctx.fillStyle = bg
       ctx.fillRect(0, 0, W, H)
 

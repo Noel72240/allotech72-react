@@ -19,10 +19,10 @@ import {
   formatShopDbError,
 } from '../../lib/shop.js'
 
-const card = { background:'rgba(5,14,28,0.85)', border:'1px solid rgba(0,207,255,0.15)', borderRadius:20, padding:32, backdropFilter:'blur(20px)' }
-const inp  = { width:'100%', background:'rgba(0,207,255,0.04)', border:'1px solid rgba(0,207,255,0.18)', borderRadius:10, padding:'11px 15px', color:'var(--tx)', fontFamily:"'Outfit',sans-serif", fontSize:'.92rem', outline:'none' }
+const card = { background:'rgba(255, 255, 255, 0.85)', border:'1px solid rgba(0, 180, 224,0.15)', borderRadius:20, padding:32, backdropFilter:'blur(20px)' }
+const inp  = { width:'100%', background:'rgba(0, 180, 224,0.04)', border:'1px solid rgba(0, 180, 224,0.18)', borderRadius:10, padding:'11px 15px', color:'var(--tx)', fontFamily:"'Manrope',sans-serif", fontSize:'.92rem', outline:'none' }
 const lbl  = { display:'block', fontSize:'.72rem', fontWeight:700, color:'var(--dim)', marginBottom:6, letterSpacing:'.08em', textTransform:'uppercase' }
-const btnP = { background:'linear-gradient(135deg,#00CFFF,#00AEEF)', border:'none', color:'#040B14', padding:'11px 28px', borderRadius:10, fontFamily:"'Orbitron',sans-serif", fontWeight:700, fontSize:'.82rem', cursor:'pointer' }
+const btnP = { background:'linear-gradient(135deg,#00B4E0,#0096C4)', border:'none', color:'#F4F6FB', padding:'11px 28px', borderRadius:10, fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:700, fontSize:'.82rem', cursor:'pointer' }
 const btnD = { background:'rgba(255,80,80,0.12)', border:'1px solid rgba(255,80,80,0.3)', color:'#ff6b6b', width:34, height:34, borderRadius:'50%', cursor:'pointer', fontSize:'.85rem', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }
 
 const AVAILABILITY = [
@@ -58,8 +58,8 @@ function textToHighlights(text) {
 
 const Msg = ({ msg }) => msg ? (
   <div style={{ padding:'10px 14px', borderRadius:8, marginBottom:16, fontSize:'.82rem', fontWeight:600,
-    background: msg.ok ? 'rgba(43,255,154,0.1)' : 'rgba(255,80,80,0.1)',
-    border:`1px solid ${msg.ok ? 'rgba(43,255,154,0.3)':'rgba(255,80,80,0.3)'}`,
+    background: msg.ok ? 'rgba(20, 201, 138,0.1)' : 'rgba(255,80,80,0.1)',
+    border:`1px solid ${msg.ok ? 'rgba(20, 201, 138,0.3)':'rgba(255,80,80,0.3)'}`,
     color: msg.ok ? 'var(--g)' : '#ff6b6b',
   }}>{msg.txt}</div>
 ) : null
@@ -370,8 +370,8 @@ export default function AdminShop() {
         marginBottom: 20,
         padding: '18px 20px',
         borderRadius: 14,
-        border: `2px solid ${settings.shopEnabled ? 'rgba(43,255,154,0.55)' : 'rgba(255,140,60,0.65)'}`,
-        background: settings.shopEnabled ? 'rgba(8,40,28,0.97)' : 'rgba(40,22,8,0.97)',
+        border: `2px solid ${settings.shopEnabled ? 'rgba(20, 201, 138,0.55)' : 'rgba(255,140,60,0.65)'}`,
+        background: settings.shopEnabled ? 'rgba(255, 255, 255, 0.97)' : 'rgba(40,22,8,0.97)',
         boxShadow: '0 12px 40px rgba(0,0,0,0.45)',
         display: 'flex',
         alignItems: 'center',
@@ -380,10 +380,10 @@ export default function AdminShop() {
         flexWrap: 'wrap',
       }}>
         <div style={{ minWidth: 0 }}>
-          <div style={{ color: '#fff', fontFamily: "'Orbitron',sans-serif", fontWeight: 800, fontSize: '1.05rem' }}>
+          <div style={{ color:'#152033', fontFamily: "'Plus Jakarta Sans',sans-serif", fontWeight: 800, fontSize: '1.05rem' }}>
             {settings.shopEnabled ? '🟢 Boutique VISIBLE sur le site' : '🟠 Boutique MASQUÉE sur le site'}
           </div>
-          <div style={{ color: 'rgba(220,235,255,0.85)', fontSize: '.85rem', marginTop: 6, lineHeight: 1.45 }}>
+          <div style={{ color: 'rgba(21, 32, 51, 0.85)', fontSize: '.85rem', marginTop: 6, lineHeight: 1.45 }}>
             Clique le bouton à droite pour afficher ou cacher la boutique (menu, hero, panier, /boutique).
           </div>
         </div>
@@ -398,7 +398,7 @@ export default function AdminShop() {
             opacity: togglingShop ? 0.6 : 1,
             background: settings.shopEnabled
               ? 'linear-gradient(135deg,#ff8a4c,#ff5c5c)'
-              : 'linear-gradient(135deg,#00CFFF,#2BFF9A)',
+              : 'linear-gradient(135deg,#00B4E0,#14C98A)',
             whiteSpace: 'nowrap',
           }}
         >
@@ -410,34 +410,34 @@ export default function AdminShop() {
       <div style={{ display:'flex', gap:10, marginBottom:24, flexWrap:'wrap' }}>
         <button type="button" onClick={() => setSubTab('visibility')} style={{
           padding:'8px 16px', borderRadius:8, border:'none', cursor:'pointer', fontWeight:700,
-          background: subTab === 'visibility' ? 'rgba(0,207,255,0.2)' : 'rgba(0,207,255,0.06)',
+          background: subTab === 'visibility' ? 'rgba(0, 180, 224,0.2)' : 'rgba(0, 180, 224,0.06)',
           color: subTab === 'visibility' ? 'var(--c)' : 'var(--dim)',
         }}>👁 Visibilité</button>
         <button type="button" onClick={() => setSubTab('products')} style={{
           padding:'8px 16px', borderRadius:8, border:'none', cursor:'pointer', fontWeight:700,
-          background: subTab === 'products' ? 'rgba(0,207,255,0.2)' : 'rgba(0,207,255,0.06)',
+          background: subTab === 'products' ? 'rgba(0, 180, 224,0.2)' : 'rgba(0, 180, 224,0.06)',
           color: subTab === 'products' ? 'var(--c)' : 'var(--dim)',
         }}>Produits</button>
         <button type="button" onClick={() => setSubTab('settings')} style={{
           padding:'8px 16px', borderRadius:8, border:'none', cursor:'pointer', fontWeight:700,
-          background: subTab === 'settings' ? 'rgba(0,207,255,0.2)' : 'rgba(0,207,255,0.06)',
+          background: subTab === 'settings' ? 'rgba(0, 180, 224,0.2)' : 'rgba(0, 180, 224,0.06)',
           color: subTab === 'settings' ? 'var(--c)' : 'var(--dim)',
         }}>SumUp & livraison</button>
         <button type="button" onClick={() => setSubTab('orders')} style={{
           padding:'8px 16px', borderRadius:8, border:'none', cursor:'pointer', fontWeight:700,
-          background: subTab === 'orders' ? 'rgba(0,207,255,0.2)' : 'rgba(0,207,255,0.06)',
+          background: subTab === 'orders' ? 'rgba(0, 180, 224,0.2)' : 'rgba(0, 180, 224,0.06)',
           color: subTab === 'orders' ? 'var(--c)' : 'var(--dim)',
         }}>Commandes</button>
         <button type="button" onClick={() => setSubTab('banners')} style={{
           padding:'8px 16px', borderRadius:8, border:'none', cursor:'pointer', fontWeight:700,
-          background: subTab === 'banners' ? 'rgba(0,207,255,0.2)' : 'rgba(0,207,255,0.06)',
+          background: subTab === 'banners' ? 'rgba(0, 180, 224,0.2)' : 'rgba(0, 180, 224,0.06)',
           color: subTab === 'banners' ? 'var(--c)' : 'var(--dim)',
         }}>Bannières</button>
       </div>
 
       {subTab === 'visibility' && (
         <div className="admin-dash-card" style={{ ...card, maxWidth: 640 }}>
-          <h3 style={{ color:'#fff', marginBottom:14, fontFamily:"'Orbitron',sans-serif", fontSize:'1.05rem' }}>
+          <h3 style={{ color:'#152033', marginBottom:14, fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.05rem' }}>
             Afficher / masquer la boutique
           </h3>
           <p style={{ color:'var(--dim)', fontSize:'.9rem', lineHeight:1.6, marginBottom:18 }}>
@@ -456,7 +456,7 @@ export default function AdminShop() {
               opacity: togglingShop ? 0.6 : 1,
               background: settings.shopEnabled
                 ? 'linear-gradient(135deg,#ff8a4c,#ff5c5c)'
-                : 'linear-gradient(135deg,#00CFFF,#2BFF9A)',
+                : 'linear-gradient(135deg,#00B4E0,#14C98A)',
             }}
           >
             {togglingShop
@@ -475,7 +475,7 @@ export default function AdminShop() {
 
       {subTab === 'banners' && (
         <div className="admin-dash-card" style={{ ...card, maxWidth: 720 }}>
-          <h3 style={{ color:'#fff', marginBottom:8, fontFamily:"'Orbitron',sans-serif", fontSize:'1rem' }}>
+          <h3 style={{ color:'#152033', marginBottom:8, fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1rem' }}>
             Bannières page boutique
           </h3>
           <p style={{ color:'var(--dim)', fontSize:'.82rem', lineHeight:1.6, marginBottom:20 }}>
@@ -486,8 +486,8 @@ export default function AdminShop() {
             {normalizeShopBanners(settings.banners).map((banner, idx) => (
               <div key={idx} style={{
                 padding:16, borderRadius:14,
-                border:'1px solid rgba(0,207,255,0.15)',
-                background:'rgba(0,207,255,0.03)',
+                border:'1px solid rgba(0, 180, 224,0.15)',
+                background:'rgba(0, 180, 224,0.03)',
               }}>
                 <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:12 }}>
                   <strong style={{ color:'var(--c)', fontSize:'.85rem' }}>Bannière {idx + 1}</strong>
@@ -501,7 +501,7 @@ export default function AdminShop() {
                   </label>
                 </div>
                 {banner.image && (
-                  <div style={{ marginBottom:12, borderRadius:10, overflow:'hidden', maxHeight:140, background:'#071120' }}>
+                  <div style={{ marginBottom:12, borderRadius:10, overflow:'hidden', maxHeight:140, background:'#E7EDF6' }}>
                     <img src={banner.image} alt="" style={{ width:'100%', height:140, objectFit:'cover' }} />
                   </div>
                 )}
@@ -545,7 +545,7 @@ export default function AdminShop() {
 
       {subTab === 'settings' && (
         <div className="admin-dash-card" style={{ ...card, maxWidth: 560 }}>
-          <h3 style={{ color:'#fff', marginBottom:20, fontFamily:"'Orbitron',sans-serif", fontSize:'1rem' }}>Réglages boutique</h3>
+          <h3 style={{ color:'#152033', marginBottom:20, fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1rem' }}>Réglages boutique</h3>
           <Msg msg={settingsMsg} />
           <div style={{ marginBottom:14 }}>
             <label style={lbl}>Code marchand SumUp</label>
@@ -560,7 +560,7 @@ export default function AdminShop() {
             <span style={{ color:'var(--tx)', fontSize:'.9rem' }}>Boutique visible sur le site (nav, hero, /boutique)</span>
           </label>
 
-          <h4 style={{ color:'#fff', margin:'24px 0 14px', fontFamily:"'Orbitron',sans-serif", fontSize:'.9rem' }}>Livraison</h4>
+          <h4 style={{ color:'#152033', margin:'24px 0 14px', fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'.9rem' }}>Livraison</h4>
           <label style={{ display:'flex', alignItems:'center', gap:10, marginBottom:12, cursor:'pointer' }}>
             <input type="checkbox" checked={settings.pickupEnabled !== false} onChange={e => setSettings(s => ({ ...s, pickupEnabled: e.target.checked }))} />
             <span style={{ color:'var(--tx)', fontSize:'.9rem' }}>Proposer le retrait sur place (gratuit)</span>
@@ -588,8 +588,8 @@ export default function AdminShop() {
         <div className="admin-dash-card" style={card}>
           <Msg msg={msg} />
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:20, flexWrap:'wrap', gap:10 }}>
-            <h3 style={{ color:'#fff', margin:0, fontFamily:"'Orbitron',sans-serif", fontSize:'1rem' }}>Commandes payées</h3>
-            <button type="button" onClick={loadOrders} style={{ background:'rgba(0,207,255,0.08)', border:'1px solid rgba(0,207,255,0.2)', color:'var(--c)', padding:'6px 14px', borderRadius:8, cursor:'pointer', fontSize:'.78rem' }}>🔄 Actualiser</button>
+            <h3 style={{ color:'#152033', margin:0, fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1rem' }}>Commandes payées</h3>
+            <button type="button" onClick={loadOrders} style={{ background:'rgba(0, 180, 224,0.08)', border:'1px solid rgba(0, 180, 224,0.2)', color:'var(--c)', padding:'6px 14px', borderRadius:8, cursor:'pointer', fontSize:'.78rem' }}>🔄 Actualiser</button>
           </div>
           {ordersLoad ? (
             <div style={{ color:'var(--dim)', padding:40, textAlign:'center' }}>Chargement…</div>
@@ -608,8 +608,8 @@ export default function AdminShop() {
                 const needsStockRestore = isCancelled && !o.stock_restored
                 return (
                   <div key={o.checkout_reference} style={{
-                    background: isCancelled ? 'rgba(255,80,80,0.06)' : 'rgba(5,14,28,0.7)',
-                    border: isCancelled ? '1px solid rgba(255,80,80,0.25)' : '1px solid rgba(0,207,255,0.12)',
+                    background: isCancelled ? 'rgba(255,80,80,0.06)' : 'rgba(255, 255, 255, 0.7)',
+                    border: isCancelled ? '1px solid rgba(255,80,80,0.25)' : '1px solid rgba(0, 180, 224,0.12)',
                     borderRadius:14, padding:16, opacity: isCancelled ? 0.85 : 1,
                   }}>
                     <div style={{ display:'flex', justifyContent:'space-between', gap:12, flexWrap:'wrap', marginBottom:10, alignItems:'flex-start' }}>
@@ -630,7 +630,7 @@ export default function AdminShop() {
                         )}
                       </span>
                     </div>
-                    <div style={{ color:'#fff', fontSize:'.88rem', marginBottom:8 }}>
+                    <div style={{ color:'#152033', fontSize:'.88rem', marginBottom:8 }}>
                       {c.name || '—'} · {c.email || '—'} · {c.phone || '—'}
                     </div>
                     {(c.address || c.postCode || c.city) && (
@@ -686,7 +686,7 @@ export default function AdminShop() {
                         disabled={restoringRef === o.checkout_reference}
                         style={{
                           marginTop:12, padding:'8px 14px', borderRadius:8, cursor:'pointer', fontSize:'.78rem', fontWeight:600,
-                          background:'rgba(43,255,154,0.1)', border:'1px solid rgba(43,255,154,0.35)', color:'var(--g)',
+                          background:'rgba(20, 201, 138,0.1)', border:'1px solid rgba(20, 201, 138,0.35)', color:'var(--g)',
                           opacity: restoringRef === o.checkout_reference ? 0.6 : 1,
                         }}
                       >
@@ -704,7 +704,7 @@ export default function AdminShop() {
       {subTab === 'products' && (
         <div className="admin-dash-two-col" style={{ display:'grid', gridTemplateColumns:'1fr 1.5fr', gap:24, alignItems:'start' }}>
           <div className="admin-dash-card" style={card}>
-            <h3 style={{ color:'#fff', marginBottom:8, fontFamily:"'Orbitron',sans-serif", fontSize:'1rem' }}>
+            <h3 style={{ color:'#152033', marginBottom:8, fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1rem' }}>
               {form.id ? '✏️ Modifier le produit' : '➕ Nouveau produit'}
             </h3>
             {form.id && (
@@ -803,7 +803,7 @@ export default function AdminShop() {
           <div>
             <div style={{ color:'var(--dim)', fontSize:'.78rem', fontWeight:700, letterSpacing:'.1em', textTransform:'uppercase', marginBottom:14, display:'flex', alignItems:'center', gap:10 }}>
               Produits ({products.length})
-              <button type="button" onClick={loadAll} style={{ background:'rgba(0,207,255,0.08)', border:'1px solid rgba(0,207,255,0.2)', color:'var(--c)', padding:'4px 12px', borderRadius:6, cursor:'pointer', fontSize:'.72rem' }}>🔄</button>
+              <button type="button" onClick={loadAll} style={{ background:'rgba(0, 180, 224,0.08)', border:'1px solid rgba(0, 180, 224,0.2)', color:'var(--c)', padding:'4px 12px', borderRadius:6, cursor:'pointer', fontSize:'.72rem' }}>🔄</button>
             </div>
             {load ? <div style={{ color:'var(--dim)', padding:40, textAlign:'center' }}>Chargement…</div> : products.length === 0 ? (
               <div style={{ color:'var(--dim)', padding:40, textAlign:'center', lineHeight:1.7 }}>
@@ -821,16 +821,16 @@ export default function AdminShop() {
               <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
                 {products.map(p => (
                   <div key={p.id} style={{
-                    background: p.availability === 'vendu' ? 'rgba(255,80,80,0.06)' : 'rgba(5,14,28,0.7)',
-                    border: p.availability === 'vendu' ? '1px solid rgba(255,80,80,0.2)' : '1px solid rgba(0,207,255,0.1)',
+                    background: p.availability === 'vendu' ? 'rgba(255,80,80,0.06)' : 'rgba(255, 255, 255, 0.7)',
+                    border: p.availability === 'vendu' ? '1px solid rgba(255,80,80,0.2)' : '1px solid rgba(0, 180, 224,0.1)',
                     borderRadius:14, padding:12, display:'flex', gap:12, alignItems:'center',
                     opacity: p.availability === 'vendu' ? 0.85 : 1,
                   }}>
-                    <div style={{ width:56, height:56, borderRadius:10, overflow:'hidden', flexShrink:0, background:'#071120' }}>
+                    <div style={{ width:56, height:56, borderRadius:10, overflow:'hidden', flexShrink:0, background:'#E7EDF6' }}>
                       {p.image ? <img src={p.image} alt="" style={{ width:'100%', height:'100%', objectFit:'cover' }} /> : <div style={{ width:'100%', height:'100%', display:'flex', alignItems:'center', justifyContent:'center' }}>📦</div>}
                     </div>
                     <div style={{ flex:1, minWidth:0 }}>
-                      <div style={{ color:'#fff', fontWeight:600, fontSize:'.88rem' }}>{p.title}</div>
+                      <div style={{ color:'#152033', fontWeight:600, fontSize:'.88rem' }}>{p.title}</div>
                       <div style={{ color:'var(--dim)', fontSize:'.72rem' }}>
                         {p.section} · {p.categoryId}
                         {p.availability === 'vendu' && ' · vendu'}

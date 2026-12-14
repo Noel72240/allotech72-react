@@ -45,7 +45,7 @@ export default function ReparateurTelephoneLeMans() {
             <span>Réparateur téléphone Le Mans</span>
           </nav>
           <div className="stag">iPhone & Android — Le Mans & Sarthe</div>
-          <h1 style={{ fontFamily:"'Orbitron',sans-serif", fontSize:'clamp(1.8rem,4vw,3rem)', fontWeight:900, color:'#fff', lineHeight:1.1, marginBottom:20 }}>
+          <h1 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'clamp(1.8rem,4vw,3rem)', fontWeight:900, color:'#152033', lineHeight:1.1, marginBottom:20 }}>
             Réparateur <span style={{ color:'var(--g)' }}>Téléphone</span><br />Le Mans & Sarthe
           </h1>
           <p style={{ color:'var(--dim)', fontSize:'1rem', maxWidth:580, margin:'0 auto 32px', lineHeight:1.8 }}>
@@ -57,7 +57,7 @@ export default function ReparateurTelephoneLeMans() {
           </div>
           <div style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap', marginTop:28 }}>
             {['iPhone et Android','À domicile en Sarthe','Devis avant pièce',`Écran ${labor(rows, 'ecran-telephone')}`].map((b,i) => (
-              <span key={i} style={{ background:'rgba(43,255,154,0.07)', border:'1px solid rgba(43,255,154,0.2)', color:'var(--tx)', padding:'6px 14px', borderRadius:100, fontSize:'.78rem', fontWeight:600 }}>{b}</span>
+              <span key={i} style={{ background:'rgba(20, 201, 138,0.07)', border:'1px solid rgba(20, 201, 138,0.2)', color:'var(--tx)', padding:'6px 14px', borderRadius:100, fontSize:'.78rem', fontWeight:600 }}>{b}</span>
             ))}
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function ReparateurTelephoneLeMans() {
           </div>
         </div>
 
-        <div style={{ textAlign:'center', background:'linear-gradient(135deg,rgba(43,255,154,0.07),rgba(0,207,255,0.04))', border:'1px solid rgba(43,255,154,0.2)', borderRadius:24, padding:'40px 28px' }}>
+        <div style={{ textAlign:'center', background:'linear-gradient(135deg,rgba(20, 201, 138,0.07),rgba(0, 180, 224,0.04))', border:'1px solid rgba(20, 201, 138,0.2)', borderRadius:24, padding:'40px 28px' }}>
           <h2 style={{ marginBottom:14 }}>Votre téléphone cassé à <span className="g">Le Mans</span> ?</h2>
           <p style={{ color:'var(--dim)', marginBottom:28 }}>Réparation à domicile — toutes marques — tarif transparent</p>
           <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}>

@@ -96,15 +96,15 @@ export default function Background() {
           const dy = cy / H - my
           const dist = Math.sqrt(dx * dx + dy * dy)
           const glow = Math.max(0, 1 - dist * 2.2)
-          const breath = 0.035 + Math.sin(t * 0.8 + col * 0.3 + row * 0.2) * 0.015
+          const breath = 0.34 + Math.sin(t * 0.8 + col * 0.3 + row * 0.2) * 0.06
 
           hexPath(cx, cy, size * 0.52)
-          ctx.strokeStyle = `rgba(0, 207, 255, ${breath + glow * 0.08})`
-          ctx.lineWidth = 1
+          ctx.strokeStyle = `rgba(0, 196, 255, ${Math.min(0.48, breath + glow * 0.22)})`
+          ctx.lineWidth = 1.15
           ctx.stroke()
 
-          if (glow > 0.55 && !mobile) {
-            ctx.fillStyle = `rgba(43, 255, 154, ${glow * 0.035})`
+          if (glow > 0.45 && !mobile) {
+            ctx.fillStyle = `rgba(45, 255, 176, ${glow * 0.14})`
             ctx.fill()
           }
         }
@@ -121,10 +121,10 @@ export default function Background() {
           continue
         }
         const r = size * (0.3 + k * 2.2)
-        const alpha = (1 - k) * 0.35
+        const alpha = (1 - k) * 0.55
         hexPath(p.x, p.y, r)
         ctx.strokeStyle = p.green
-          ? `rgba(43, 255, 154, ${alpha})`
+          ? `rgba(45, 255, 176, ${alpha})`
           : `rgba(0, 207, 255, ${alpha})`
         ctx.lineWidth = 1.5
         ctx.stroke()
@@ -132,7 +132,7 @@ export default function Background() {
         ctx.beginPath()
         ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2)
         ctx.fillStyle = p.green
-          ? `rgba(43, 255, 154, ${alpha * 1.4})`
+          ? `rgba(45, 255, 176, ${alpha * 1.4})`
           : `rgba(0, 207, 255, ${alpha * 1.4})`
         ctx.fill()
       }
@@ -148,11 +148,11 @@ export default function Background() {
         }
         const g = ctx.createLinearGradient(tr.x, tr.y - tr.len, tr.x, tr.y)
         if (tr.green) {
-          g.addColorStop(0, 'rgba(43, 255, 154, 0)')
-          g.addColorStop(1, `rgba(43, 255, 154, ${tr.a})`)
+          g.addColorStop(0, 'rgba(45, 255, 176, 0)')
+          g.addColorStop(1, `rgba(45, 255, 176, ${Math.min(0.55, tr.a * 1.6)})`)
         } else {
           g.addColorStop(0, 'rgba(0, 207, 255, 0)')
-          g.addColorStop(1, `rgba(0, 207, 255, ${tr.a})`)
+          g.addColorStop(1, `rgba(0, 207, 255, ${Math.min(0.55, tr.a * 1.6)})`)
         }
         ctx.strokeStyle = g
         ctx.lineWidth = 1.5
@@ -166,13 +166,20 @@ export default function Background() {
     const frame = () => {
       ctx.clearRect(0, 0, W, H)
 
-      // Voile de base
-      const bg = ctx.createRadialGradient(W * mx, H * my, 40, W * 0.5, H * 0.4, Math.max(W, H) * 0.75)
-      bg.addColorStop(0, 'rgba(0, 40, 60, 0.22)')
-      bg.addColorStop(0.55, 'rgba(4, 11, 20, 0.05)')
-      bg.addColorStop(1, 'rgba(4, 11, 20, 0)')
-      ctx.fillStyle = bg
-      ctx.fillRect(0, 0, W, H)
+      const corners = [
+        { x: 0, y: 0, rgb: '0, 207, 255', a: 0.46 },
+        { x: W, y: 0, rgb: '45, 255, 176', a: 0.4 },
+        { x: W, y: H, rgb: '0, 196, 255', a: 0.34 },
+        { x: 0, y: H, rgb: '45, 255, 176', a: 0.32 },
+      ]
+      for (const c of corners) {
+        const wash = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, Math.max(W, H) * 0.62)
+        wash.addColorStop(0, `rgba(${c.rgb}, ${c.a})`)
+        wash.addColorStop(0.55, `rgba(${c.rgb}, ${c.a * 0.28})`)
+        wash.addColorStop(1, `rgba(${c.rgb}, 0)`)
+        ctx.fillStyle = wash
+        ctx.fillRect(0, 0, W, H)
+      }
 
       if (!reduce) t += 0.016
 

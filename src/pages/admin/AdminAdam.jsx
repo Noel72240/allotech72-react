@@ -14,15 +14,15 @@ import {
 } from '../../lib/adamAdmin.js'
 import { ADAM_ADMIN_AVATAR } from '../../config/adamAvatar.js'
 
-const card = { background:'rgba(5,14,28,0.85)', border:'1px solid rgba(0,207,255,0.15)', borderRadius:20, padding:32, backdropFilter:'blur(20px)' }
-const btnP = { background:'linear-gradient(135deg,#00CFFF,#00AEEF)', border:'none', color:'#040B14', padding:'8px 18px', borderRadius:8, fontFamily:"'Orbitron',sans-serif", fontWeight:700, fontSize:'.75rem', cursor:'pointer' }
-const btnS = { background:'rgba(0,207,255,0.08)', border:'1px solid rgba(0,207,255,0.2)', color:'var(--c)', padding:'4px 12px', borderRadius:6, cursor:'pointer', fontSize:'.72rem' }
+const card = { background:'rgba(255, 255, 255, 0.85)', border:'1px solid rgba(0, 180, 224,0.15)', borderRadius:20, padding:32, backdropFilter:'blur(20px)' }
+const btnP = { background:'linear-gradient(135deg,#00B4E0,#0096C4)', border:'none', color:'#F4F6FB', padding:'8px 18px', borderRadius:8, fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:700, fontSize:'.75rem', cursor:'pointer' }
+const btnS = { background:'rgba(0, 180, 224,0.08)', border:'1px solid rgba(0, 180, 224,0.2)', color:'var(--c)', padding:'4px 12px', borderRadius:6, cursor:'pointer', fontSize:'.72rem' }
 const btnD = { background:'rgba(255,80,80,0.12)', border:'1px solid rgba(255,80,80,0.3)', color:'#ff6b6b', padding:'4px 10px', borderRadius:6, cursor:'pointer', fontSize:'.72rem', fontWeight:700 }
 
 const Msg = ({ msg }) => msg ? (
   <div style={{ padding:'10px 14px', borderRadius:8, marginBottom:16, fontSize:'.82rem', fontWeight:600,
-    background: msg.ok ? 'rgba(43,255,154,0.1)' : 'rgba(255,80,80,0.1)',
-    border:`1px solid ${msg.ok ? 'rgba(43,255,154,0.3)':'rgba(255,80,80,0.3)'}`,
+    background: msg.ok ? 'rgba(20, 201, 138,0.1)' : 'rgba(255,80,80,0.1)',
+    border:`1px solid ${msg.ok ? 'rgba(20, 201, 138,0.3)':'rgba(255,80,80,0.3)'}`,
     color: msg.ok ? 'var(--g)' : '#ff6b6b',
   }}>{msg.txt}</div>
 ) : null
@@ -204,7 +204,7 @@ export default function AdminAdam() {
           { val: stats.messagesToday, lbl: 'Messages aujourd\'hui' },
         ].map(s => (
           <div key={s.lbl} style={{ ...card, padding:'18px 20px' }}>
-            <div style={{ fontFamily:"'Orbitron',sans-serif", fontSize:'1.6rem', fontWeight:900, color:'var(--c)' }}>{s.val}</div>
+            <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.6rem', fontWeight:900, color:'var(--c)' }}>{s.val}</div>
             <div style={{ color:'var(--dim)', fontSize:'.75rem', marginTop:4 }}>{s.lbl}</div>
           </div>
         ))}
@@ -213,13 +213,13 @@ export default function AdminAdam() {
       <div className="admin-dash-two-col" style={{ display:'grid', gridTemplateColumns:'1fr 1.4fr', gap:24, alignItems:'start' }}>
         <div style={card}>
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16, gap:10, flexWrap:'wrap' }}>
-            <h3 style={{ color:'#fff', fontFamily:"'Orbitron',sans-serif", fontSize:'1rem', margin:0, display:'flex', alignItems:'center', gap:10 }}>
+            <h3 style={{ color:'#152033', fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1rem', margin:0, display:'flex', alignItems:'center', gap:10 }}>
               <img
                 src={ADAM_ADMIN_AVATAR}
                 alt="Adam"
                 width={40}
                 height={40}
-                style={{ borderRadius: '50%', objectFit: 'cover', boxShadow: '0 0 0 1.5px rgba(0,207,255,0.4), 0 0 12px rgba(0,207,255,0.25)' }}
+                style={{ borderRadius: '50%', objectFit: 'cover', boxShadow: '0 0 0 1.5px rgba(0, 180, 224,0.4), 0 0 12px rgba(0, 180, 224,0.25)' }}
               />
               Conversations Adam
             </h3>
@@ -323,7 +323,7 @@ export default function AdminAdam() {
             <>
               <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:20, gap:12, flexWrap:'wrap' }}>
                 <div>
-                  <h3 style={{ color:'#fff', fontFamily:"'Orbitron',sans-serif", fontSize:'.95rem', margin:0 }}>
+                  <h3 style={{ color:'#152033', fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'.95rem', margin:0 }}>
                     Conversation
                   </h3>
                   <p style={{ color:'var(--dim)', fontSize:'.75rem', marginTop:4 }}>
@@ -348,7 +348,7 @@ export default function AdminAdam() {
               </div>
 
               {diagnostic && (
-                <div style={{ background:'rgba(0,207,255,0.06)', border:'1px solid rgba(0,207,255,0.15)', borderRadius:10, padding:'12px 14px', marginBottom:16, fontSize:'.78rem' }}>
+                <div style={{ background:'rgba(0, 180, 224,0.06)', border:'1px solid rgba(0, 180, 224,0.15)', borderRadius:10, padding:'12px 14px', marginBottom:16, fontSize:'.78rem' }}>
                   <strong style={{ color:'var(--c)' }}>Diagnostic</strong>
                   <div style={{ color:'var(--dim)', marginTop:6, lineHeight:1.6 }}>
                     Confiance : {Math.round((diagnostic.confidence || 0) * 100)}% ·
@@ -365,7 +365,7 @@ export default function AdminAdam() {
                   <div style={{ color:'var(--dim)', fontSize:'.7rem', fontWeight:700, textTransform:'uppercase', letterSpacing:'.08em', marginBottom:8 }}>Mémoires</div>
                   <div style={{ display:'flex', flexWrap:'wrap', gap:6 }}>
                     {memories.map((m, i) => (
-                      <span key={i} style={{ background:'rgba(43,255,154,0.08)', border:'1px solid rgba(43,255,154,0.2)', color:'var(--g)', fontSize:'.68rem', padding:'4px 10px', borderRadius:6 }}>
+                      <span key={i} style={{ background:'rgba(20, 201, 138,0.08)', border:'1px solid rgba(20, 201, 138,0.2)', color:'var(--g)', fontSize:'.68rem', padding:'4px 10px', borderRadius:6 }}>
                         {m.key}: {m.value}
                       </span>
                     ))}
@@ -382,8 +382,8 @@ export default function AdminAdam() {
                       maxWidth:'88%',
                       padding:'10px 14px',
                       borderRadius:12,
-                      background: m.role === 'user' ? 'rgba(43,255,154,0.1)' : 'rgba(0,207,255,0.08)',
-                      border: `1px solid ${m.role === 'user' ? 'rgba(43,255,154,0.2)' : 'rgba(0,207,255,0.15)'}`,
+                      background: m.role === 'user' ? 'rgba(20, 201, 138,0.1)' : 'rgba(0, 180, 224,0.08)',
+                      border: `1px solid ${m.role === 'user' ? 'rgba(20, 201, 138,0.2)' : 'rgba(0, 180, 224,0.15)'}`,
                     }}
                   >
                     <div style={{ fontSize:'.65rem', color:'var(--dim)', marginBottom:4, fontWeight:700 }}>

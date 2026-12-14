@@ -9,6 +9,7 @@ import Background   from './components/Background.jsx'
 import Cursor       from './components/Cursor.jsx'
 import Nav          from './components/Nav.jsx'
 import Hero         from './components/Hero.jsx'
+import AssistanceFront from './components/AssistanceFront.jsx'
 import DirectLine   from './components/DirectLine.jsx'
 import TrustBand    from './components/TrustBand.jsx'
 import ProblemMatch from './components/ProblemMatch.jsx'
@@ -46,6 +47,7 @@ const AvisPage = lazy(() => import('./pages/AvisPage.jsx'))
 const LaisserAvis = lazy(() => import('./pages/LaisserAvis.jsx'))
 const References = lazy(() => import('./pages/References.jsx'))
 const Outils = lazy(() => import('./pages/Outils.jsx'))
+const Assistance = lazy(() => import('./pages/Assistance.jsx'))
 const Partenaires = lazy(() => import('./pages/Partenaires.jsx'))
 const AdminPage = lazy(() => import('./pages/admin/AdminPage.jsx'))
 const DepannageLeMansSEO = lazy(() => import('./pages/DepannageLeMansSEO.jsx'))
@@ -296,8 +298,20 @@ function Home() {
       }),
       { threshold: 0.08 }
     )
-    document.querySelectorAll('.rev').forEach(el => obs.observe(el))
-    return () => obs.disconnect()
+    const watch = (node) => {
+      if (!node || node.nodeType !== 1) return
+      if (node.matches?.('.rev') && !node.classList.contains('vis')) obs.observe(node)
+      node.querySelectorAll?.('.rev:not(.vis)').forEach(el => obs.observe(el))
+    }
+    watch(document.body)
+    const mo = new MutationObserver(mutations => {
+      mutations.forEach(m => m.addedNodes.forEach(watch))
+    })
+    mo.observe(document.body, { childList: true, subtree: true })
+    return () => {
+      obs.disconnect()
+      mo.disconnect()
+    }
   }, [])
 
   useEffect(() => {
@@ -324,6 +338,7 @@ function Home() {
       <Nav />
       <main>
         <Hero />
+        <AssistanceFront />
         <DirectLine />
         <TrustBand />
         <PortalTeaser />
@@ -386,6 +401,7 @@ export default function App() {
         <Route path="/"        element={<Home />} />
         <Route path="/galerie" element={<Galerie />} />
         <Route path="/outils" element={<Outils />} />
+        <Route path="/assistance" element={<Assistance />} />
         <Route path="/partenaires" element={<Partenaires />} />
         <Route path="/presse" element={<Presse />} />
         <Route path="/confidentialite-at72-ultimate" element={<ConfidentialiteAt72Ultimate />} />

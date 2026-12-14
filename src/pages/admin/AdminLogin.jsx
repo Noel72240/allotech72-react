@@ -38,21 +38,21 @@ export default function AdminLogin() {
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
           <div style={{
             width: 64, height: 64,
-            background: 'linear-gradient(135deg,#00CFFF,#2BFF9A)',
+            background: 'linear-gradient(135deg,#00B4E0,#14C98A)',
             borderRadius: 16, display: 'flex', alignItems: 'center',
             justifyContent: 'center', fontSize: '2rem',
             margin: '0 auto 20px',
-            boxShadow: '0 0 30px rgba(0,207,255,0.4)',
+            boxShadow: '0 0 30px rgba(0, 180, 224,0.4)',
           }}>🔐</div>
-          <h1 style={{ fontFamily: "'Orbitron',sans-serif", fontSize: '1.4rem', color: '#fff', marginBottom: 8 }}>
+          <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '1.4rem', color:'#152033', marginBottom: 8 }}>
             Espace Admin
           </h1>
           <p style={{ color: 'var(--dim)', fontSize: '.88rem' }}>{config.brand}</p>
         </div>
 
         <div style={{
-          background: 'rgba(5,14,28,0.85)',
-          border: '1px solid rgba(0,207,255,0.15)',
+          background: 'rgba(255, 255, 255, 0.85)',
+          border: '1px solid rgba(0, 180, 224,0.15)',
           borderRadius: 20, padding: 36,
           backdropFilter: 'blur(20px)',
         }}>

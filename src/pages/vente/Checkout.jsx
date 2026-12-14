@@ -440,7 +440,7 @@ export default function Checkout() {
                 </span>
                 <span>{shippingMode === SHIPPING_MONDIAL_RELAY ? formatPrice(amounts.shippingFee) : 'Gratuit'}</span>
               </div>
-              <div className="cart-summary-row" style={{ marginTop: 12, paddingTop: 16, borderTop: '1px solid rgba(0,207,255,0.15)' }}>
+              <div className="cart-summary-row" style={{ marginTop: 12, paddingTop: 16, borderTop: '1px solid rgba(0, 180, 224,0.15)' }}>
                 <span>Total</span>
                 <strong>{formatPrice(amounts.total)}</strong>
               </div>

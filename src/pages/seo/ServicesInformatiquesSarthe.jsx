@@ -39,7 +39,7 @@ export default function ServicesInformatiquesSarthe() {
             <span>Services informatiques Sarthe</span>
           </nav>
           <div className="stag">Référence locale — Sarthe (72)</div>
-          <h1 style={{ fontFamily: "'Orbitron',sans-serif", fontSize: 'clamp(1.8rem,4vw,3rem)', fontWeight: 900, color: '#fff', lineHeight: 1.1, marginBottom: 20 }}>
+          <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: 'clamp(1.8rem,4vw,3rem)', fontWeight: 900, color:'#152033', lineHeight: 1.1, marginBottom: 20 }}>
             Services <span style={{ color: 'var(--c)' }}>informatiques</span><br />en Sarthe
           </h1>
           <p style={{ color: 'var(--dim)', fontSize: '1rem', maxWidth: 640, margin: '0 auto 28px', lineHeight: 1.8 }}>
@@ -68,7 +68,7 @@ export default function ServicesInformatiquesSarthe() {
                   className="svc-card rev"
                   style={{ textDecoration: 'none', display: 'block' }}
                 >
-                  <h3 style={{ fontFamily: "'Orbitron',sans-serif", fontSize: '.9rem', color: 'var(--c)', marginBottom: 8 }}>
+                  <h3 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '.9rem', color: 'var(--c)', marginBottom: 8 }}>
                     {p.label} →
                   </h3>
                 </Link>
@@ -78,10 +78,10 @@ export default function ServicesInformatiquesSarthe() {
         ))}
 
         <div style={{
-          background: 'rgba(0,207,255,0.04)', border: '1px solid rgba(0,207,255,0.15)',
+          background: 'rgba(0, 180, 224,0.04)', border: '1px solid rgba(0, 180, 224,0.15)',
           borderRadius: 20, padding: '36px', marginBottom: 56,
         }}>
-          <h2 style={{ fontFamily: "'Orbitron',sans-serif", color: '#fff', fontSize: '1.2rem', marginBottom: 16 }}>
+          <h2 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", color:'#152033', fontSize: '1.2rem', marginBottom: 16 }}>
             Zone d&apos;intervention — <span style={{ color: 'var(--c)' }}>Sarthe</span>
           </h2>
           <p style={{ color: 'var(--dim)', fontSize: '.92rem', lineHeight: 1.8, marginBottom: 16 }}>
@@ -101,7 +101,7 @@ export default function ServicesInformatiquesSarthe() {
           </p>
         </div>
 
-        <div style={{ textAlign: 'center', background: 'linear-gradient(135deg,rgba(0,207,255,0.08),rgba(43,255,154,0.05))', border: '1px solid rgba(0,207,255,0.2)', borderRadius: 24, padding: '36px 24px' }}>
+        <div style={{ textAlign: 'center', background: 'linear-gradient(135deg,rgba(0, 180, 224,0.08),rgba(20, 201, 138,0.05))', border: '1px solid rgba(0, 180, 224,0.2)', borderRadius: 24, padding: '36px 24px' }}>
           <h2 style={{ marginBottom: 12 }}>Un besoin informatique en <span className="c">Sarthe</span> ?</h2>
           <p style={{ color: 'var(--dim)', marginBottom: 24 }}>Intervention à domicile — devis gratuit — {config.telephone}</p>
           <a href={`tel:${config.telBrut}`} className="bm bp">📞 Appeler maintenant</a>
